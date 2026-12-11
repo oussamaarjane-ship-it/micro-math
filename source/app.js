@@ -1,0 +1,522 @@
+/* ---------- outils ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k, d){try{return JSON.parse(localStorage.getItem(k)) ?? d}catch(e){return d}}, set(k, v){try{localStorage.setItem(k, JSON.stringify(v))}catch(e){}}};
+const dayKey = (off = 0) => { const d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+const STAR = c => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="${c ? '#ffd400' : 'var(--lock)'}" stroke="${c ? '#b38f00' : 'var(--line)'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+const starsHtml = n => `<span class="stars" aria-label="${n} étoile${n > 1 ? 's' : ''} sur 3">${[0, 1, 2].map(i => STAR(i < n)).join('')}</span>`;
+const mina = (s = 64, happy = true) => `<svg width="${s}" height="${s * 1.25}" viewBox="0 0 64 80" aria-hidden="true"><g transform="rotate(-12 32 40)"><rect x="20" y="4" width="24" height="12" rx="5" fill="#ff8fb1"/><rect x="20" y="14" width="24" height="6" fill="#b9c2d8"/><rect x="20" y="20" width="24" height="38" fill="#ffd23f"/><rect x="20" y="20" width="7" height="38" fill="#f2b705"/><path d="M20 58h24L32 76z" fill="#f4d3a1"/><path d="M28.5 69h7L32 76z" fill="#2b2b3a"/><circle cx="29" cy="33" r="3" fill="#141a3a"/><circle cx="38" cy="33" r="3" fill="#141a3a"/><circle cx="30" cy="32" r="1" fill="#fff"/><circle cx="39" cy="32" r="1" fill="#fff"/><path d="${happy ? 'M27 41q6 7 13 0' : 'M28 43q5-3 10 0'}" fill="none" stroke="#141a3a" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="39" r="2.4" fill="#ff8fb1" opacity=".7"/><circle cx="42" cy="39" r="2.4" fill="#ff8fb1" opacity=".7"/></g></svg>`;
+function toast(t){ const d = document.createElement('div'); d.className = 'toast pop'; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2600); }
+
+const normA = s => String(s).toLowerCase().replace(/[\s €]/g, '').replace(/,/g, '.').replace(/−/g, '-').replace(/\.$/, '');
+function numA(s){ const m = s.match(/^(-?\d+(?:\.\d+)?)(?:\/(-?\d+(?:\.\d+)?))?$/); if (!m) return null; return m[2] ? +m[1] / +m[2] : +m[1]; }
+function check(given, want){
+  const g = normA(given), w = normA(want);
+  if (!g) return false;
+  if (g === w) return true;
+  const b = numA(w); if (b === null) return false;
+  const a = numA(g.replace(/[a-zéèàûôç²³°%h]+$/i, ''));
+  return a !== null && Math.abs(a - b) < 1e-6 * Math.max(1, Math.abs(b));
+}
+
+/* ---------- leçons ajoutées (format texte) ---------- */
+function parse(src){
+  const out = []; let cur = null;
+  for (const raw of String(src).split(/\r?\n/)){
+    const l = raw.trim();
+    if (l.startsWith('#')){ cur = {title:l.replace(/^#+\s*/, '') || 'Sans titre', text:[], qs:[]}; out.push(cur); continue; }
+    if (!l && !cur) continue;
+    if (!cur){ cur = {title:'Sans titre', text:[], qs:[]}; out.push(cur); }
+    if (/^(th[èe]me|niveau)\s*:/i.test(l)) continue;
+    if (l.startsWith('?')){
+      const q = l.slice(1).trim(); const opts = [...q.matchAll(/\[(\*?)([^\]]+)\]/g)];
+      if (opts.length >= 2){ cur.qs.push({q:q.replace(/\[[^\]]*\]/g, '').trim(), opts:opts.map(o => ({t:o[2].trim(), ok:!!o[1]}))}); continue; }
+      let i = q.lastIndexOf('→'), w = 1; if (i < 0){ i = q.lastIndexOf('->'); w = 2; } if (i < 0){ i = q.lastIndexOf('='); w = 1; }
+      if (i > 0) cur.qs.push({q:q.slice(0, i).trim(), a:q.slice(i + w).trim()});
+      continue;
+    }
+    cur.text.push(l);
+  }
+  return out.filter(x => x.text.some(Boolean) || x.qs.length);
+}
+
+/* ---------- état ---------- */
+const COLORS = ['#1b2fa6', '#e0343f', '#0f8a5f', '#d9480f', '#7b2cbf', '#0077b6'];
+let profiles = store.get('mm-profiles', []);
+let cur = store.get('mm-cur', null);
+let mine = store.get('mm-mine2', []);              // {id, level, src}
+let db = null, uid = null, sampleFn = null;
+let unlocked = store.get('mm-unlock', {});
+const FREE = true; // site gratuit : tout est ouvert (mettre false pour réactiver les codes des manuels)
+const isOpen = id => FREE || !!unlocked[id];
+let CODES = null;
+fetch('codes.json').then(r => r.ok ? r.json() : null).then(j => { CODES = j; }).catch(() => {});
+async function tryCode(raw){
+  const c = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const m = c.match(/^MM(CP|CE1|CE2|CM1|CM2|6E)[A-Z0-9]{8}$/);
+  if (!m) return {ok:false, msg:'Ce code n\'a pas le bon format. Exemple : MM-CE2-AB3K-7QXT'};
+  if (!CODES || !crypto?.subtle) return {ok:false, msg:'Vérification impossible pour le moment. Réessaie dans un instant.'};
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(c));
+  const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 20);
+  const lv = {CP:'cp', CE1:'ce1', CE2:'ce2', CM1:'cm1', CM2:'cm2', '6E':'6e'}[m[1]];
+  if (!(CODES[lv] || []).includes(hex)) return {ok:false, msg:'Code inconnu. Vérifie les lettres et les chiffres au dos du manuel.'};
+  unlocked[lv] = dayKey(); store.set('mm-unlock', unlocked);
+  return {ok:true, lv, msg:`Manuel ${LV(lv).name} activé : toutes les leçons sont ouvertes.`};
+}
+const kid = () => profiles.find(p => p.id === cur) || null;
+const PDEF = () => ({xp:0, stars:{}, streak:{last:'', n:0}, daily:'', days:{}, hist:[]});
+const PK = id => ({...PDEF(), ...store.get('mm-p-' + id, {})});
+const P = () => PK(cur);
+const saveP = p => store.set('mm-p-' + cur, p);
+const ctrl = k => ({limit:0, from:0, to:24, lock:false, pause:'', ...(k && k.ctrl || {})});
+function logDay(f){ if (!cur) return; const p = P(); const d = p.days[dayKey()] || {sec:0, q:0, ok:0}; f(d); p.days[dayKey()] = d; const keys = Object.keys(p.days); if (keys.length > 40) delete p.days[keys[0]]; saveP(p); }
+const LV = id => LEVELS.find(l => l.id === id);
+const streakNow = p => (p.streak.last === dayKey() || p.streak.last === dayKey(-1)) ? p.streak.n : 0;
+function addXp(n){
+  if (!cur) return; const p = P(); p.xp += n;
+  if (p.streak.last !== dayKey()) p.streak = {last:dayKey(), n:p.streak.last === dayKey(-1) ? p.streak.n + 1 : 1};
+  saveP(p); renderChip();
+}
+/* toutes les étapes d'un niveau, unités du manuel + leçons ajoutées */
+function units(lv){
+  const U = lv.units.map((u, ui) => ({u:u.u, s:u.s, items:u.items.map((it, ii) => ({key:lv.id + ':' + ui + ':' + ii, n:it[0], title:it[1], gen:it[2], retiens:it[3], page:it[4], ui, locked:ui > 0 && !isOpen(lv.id)}))}));
+  const extra = mine.filter(m => m.level === lv.id).map(m => { const l = parse(m.src)[0]; return l && {key:'m:' + m.id, n:'+', title:l.title, custom:l, retiens:l.text.join('\n')}; }).filter(Boolean);
+  if (extra.length) U.push({u:'+', s:0, items:extra, custom:true});
+  return U;
+}
+const lessonCount = lv => units(lv).reduce((s, u) => s + u.items.length, 0);
+const starsOf = (lv, p) => units(lv).reduce((s, u) => s + u.items.reduce((t, it) => t + (p.stars[it.key] || 0), 0), 0);
+
+function renderChip(){
+  const k = kid(); const p = P();
+  $('chip-av').textContent = k ? k.name[0].toUpperCase() : '?'; $('chip-av').style.background = k ? k.color : '#ffffff33';
+  $('chip-name').textContent = k ? k.name : 'Qui joue ?';
+  $('chip-xp').textContent = k ? p.xp + ' pts' : '';
+}
+
+/* ---------- accueil ---------- */
+function renderHome(){
+  const k = kid(), p = P();
+  $('hello').textContent = k ? 'Bonjour ' + k.name + ' ! Choisis ton année' : 'Choisis ton année';
+  $('covers').innerHTML = LEVELS.map(lv => { const tot = lessonCount(lv), st = starsOf(lv, p);
+    const locked = k && ctrl(k).lock && k.level !== lv.id;
+    return `<button class="cover${locked ? ' locked' : ''}" style="--c:${lv.color}" data-lv="${lv.id}"${locked ? ' aria-disabled="true"' : ''}><span class="bg" aria-hidden="true">${esc(lv.short)}</span>${k && k.level === lv.id ? '<span class="mine">Mon année</span>' : locked ? '<span class="mine">Verrouillé</span>' : ''}<span class="lv">${esc(lv.short)}</span><span class="nm">${esc(lv.name)} du primaire</span><small>${lv.units.length} unités · ${tot} étapes · ${st} ★ sur ${tot * 3}</small><span class="meter"><i style="width:${Math.round(100 * st / (tot * 3))}%"></i></span></button>`; }).join('');
+  $('s-xp').textContent = p.xp; $('s-lvl').textContent = 'points · niveau ' + (Math.floor(p.xp / 100) + 1);
+  $('s-bar').style.width = (p.xp % 100) + '%';
+  $('s-streak').textContent = streakNow(p);
+  $('s-stars').textContent = LEVELS.reduce((s, lv) => s + starsOf(lv, p), 0);
+  renderDaily();
+}
+$('covers').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; if (b.classList.contains('locked')){ toast('Cette année est verrouillée par un adulte.'); return; } location.hash = b.dataset.lv; });
+
+function renderDaily(){
+  const box = $('daily'); box.removeAttribute('data-done');
+  const k = kid(); const lv = LV(k?.level) || LEVELS[0]; const p = P();
+  const items = units(lv).flatMap(u => u.items).filter(it => it.gen && !it.gen.startsWith('eval') && !it.locked);
+  if (cur && blockReason(kid())){ box.innerHTML = `<div class="row" style="gap:16px">${mina(56, false)}<div><p class="kicker">Défi du jour</p><p class="qbig" style="margin:0">Pause pour aujourd'hui.</p></div></div>`; return; }
+  if (p.daily === dayKey()){ box.innerHTML = `<div class="row" style="gap:16px">${mina(56)}<div><p class="kicker">Défi du jour</p><p class="qbig" style="margin:0">Fait ! Reviens demain.</p></div></div>`; return; }
+  let h = 0; for (const c of dayKey() + (cur || '')) h = (h * 31 + c.charCodeAt(0)) % 100003;
+  const it = items[h % items.length]; const q = generate(it.gen);
+  box.innerHTML = `<p class="kicker">Défi du jour · ${esc(lv.name)} · ${esc(it.title)} · +20 points</p>` + qHtml(q);
+  qWidget(q, box, ok => { if (!cur) return; const p2 = P(); p2.daily = dayKey(); saveP(p2); logDay(d => { d.q++; if (ok) d.ok++; }); if (ok){ addXp(20); box.classList.add('pop'); } });
+}
+
+/* ---------- questions ---------- */
+function qHtml(q){
+  return (q.svg ? `<div class="pic">${q.svg}</div>` : '') + (q.html ? `<div class="scroll">${q.html}</div>` : '') +
+    `<p class="qbig">${esc(q.q)}</p>` + (q.opts
+    ? `<div class="row">${q.opts.map(o => `<button class="opt">${esc(o.t)}</button>`).join('')}</div>`
+    : `<div class="row"><input type="text" class="ans" aria-label="Ta réponse" placeholder="?" autocomplete="off" inputmode="${/^[\d\s ,.−/-]+$/.test(q.a) ? 'decimal' : 'text'}">${q.unit ? `<span class="unitlab">${esc(q.unit)}</span>` : ''}<button class="go">Vérifier</button></div>`) +
+    `<p class="fb" aria-live="polite"></p>`;
+}
+const CHEERS = ['Bravo !', 'Super !', 'Génial !', 'Bien joué !', 'Exact !', 'Parfait !'];
+function qWidget(q, box, onDone){
+  const fb = box.querySelector('.fb');
+  const done = (ok, msg) => { fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.textContent = msg; onDone(ok); };
+  if (q.opts){
+    box.querySelectorAll('button.opt').forEach((b, i) => b.addEventListener('click', () => {
+      if (box.dataset.done) return; box.dataset.done = 1;
+      const ok = q.opts[i].ok;
+      box.querySelectorAll('button.opt').forEach((x, j) => { if (q.opts[j].ok) x.classList.add('good'); x.disabled = true; });
+      if (!ok) b.classList.add('bad');
+      done(ok, ok ? CHEERS[Math.floor(Math.random() * CHEERS.length)] + ' +10' : 'Presque ! La bonne réponse est surlignée.');
+    }));
+  } else {
+    const inp = box.querySelector('input'), go = box.querySelector('.go');
+    const submit = () => {
+      if (box.dataset.done || !inp.value.trim()) return; box.dataset.done = 1;
+      const ok = check(inp.value, q.a); inp.disabled = true; go.disabled = true;
+      done(ok, ok ? CHEERS[Math.floor(Math.random() * CHEERS.length)] + ' +10' : 'Presque ! La réponse était : ' + q.a + (q.unit ? ' ' + q.unit : ''));
+    };
+    go.addEventListener('click', submit);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+  }
+}
+
+/* ---------- niveau : chemin ---------- */
+const WAVE = [0, 6, 10, 6, 0, -6, -10, -6];
+let curLevel = null;
+function renderLevel(id){
+  const lv = LV(id); curLevel = lv; const p = P();
+  document.documentElement.style.setProperty('--lv', lv.color);
+  $('lv-title').textContent = lv.short + ' · ' + lv.name + ' du primaire';
+  const tot = lessonCount(lv);
+  $('lv-act').classList.toggle('hide', isOpen(lv.id));
+  $('act-fb').textContent = '';
+  $('lv-sub').textContent = `${tot} étapes · ${starsOf(lv, p)} étoiles sur ${tot * 3}. Lis « Je retiens », puis gagne jusqu'à 3 étoiles par leçon.`;
+  const U = units(lv);
+  $('lv-jump').innerHTML = U.map((u, i) => `<a href="#${lv.id}" data-jump="u${i}">${u.custom ? 'Leçons ajoutées' : 'Unité ' + esc(u.u)}</a>`).join('');
+  let nextSet = false, k = 0;
+  $('lv-units').innerHTML = U.map((u, ui) => `<div class="unit" id="u${ui}"><div class="unit-h"><h3>${u.custom ? 'Leçons ajoutées' : 'Unité ' + esc(u.u)}</h3><small>${u.custom ? 'depuis l\'espace adulte' : u.s === 1 ? '1er semestre' : '2e semestre'}</small></div><div class="path">` +
+    u.items.map((it, ii) => {
+      const st = p.stars[it.key]; const isEv = it.gen && it.gen.startsWith('eval');
+      const next = !st && !nextSet && !it.locked; if (next) nextSet = true;
+      const cls = (isEv ? 'ev' : '') + (it.locked ? ' lockd' : '');
+      return `<div class="stone" style="--x:${WAVE[(k++) % WAVE.length]}">
+        <button class="node ${cls} ${next ? 'next' : st === undefined && !isEv ? 'todo' : ''}" data-u="${ui}" data-i="${ii}" aria-label="${esc(it.title)}${it.locked ? ' (manuel à activer)' : ''}">${it.locked ? LOCK : isEv ? '★' : esc(it.n)}</button>
+        ${starsHtml(st || 0)}
+        <div class="lab">${esc(it.title)}${it.page ? `<small>Manuel p. ${it.page}</small>` : ''}</div>
+        ${next ? `<div class="bubble">${mina(44)}<span>${Object.keys(p.stars).some(x => x.startsWith(lv.id)) ? 'À toi !' : 'On commence ?'}</span></div>` : ''}
+      </div>`; }).join('') + '</div></div>').join('');
+}
+const LOCK = `<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>`;
+$('act-form').addEventListener('submit', async e => { e.preventDefault(); const r = await tryCode($('act-code').value); const fb = $('act-fb'); fb.className = 'fb ' + (r.ok ? 'ok' : 'no'); fb.textContent = r.msg;
+  if (r.ok){ $('act-code').value = ''; toast(r.msg); if (r.lv !== curLevel.id) location.hash = r.lv; else renderLevel(r.lv); } });
+$('lv-jump').addEventListener('click', e => { const a = e.target.closest('[data-jump]'); if (!a) return; e.preventDefault(); $(a.dataset.jump)?.scrollIntoView({behavior:'smooth'}); });
+$('lv-units').addEventListener('click', e => { const b = e.target.closest('.node'); if (!b) return; const U = units(curLevel);
+  if (U[+b.dataset.u].items[+b.dataset.i].locked){ toast('Cette leçon s\'ouvre avec le code de ton manuel.'); window.scrollTo(0, 0); $('act-code').focus(); return; } openLesson(U[+b.dataset.u].items[+b.dataset.i], U[+b.dataset.u], curLevel); });
+
+/* ---------- leçon ---------- */
+let backHash = 'accueil';
+const ideaHtml = t => String(t).split('\n').filter(Boolean).map(l => /^exemple/i.test(l) ? `<p><span class="ex">${esc(l)}</span></p>` : `<p>${esc(l)}</p>`).join('');
+function makeQs(it, unit, lv){
+  if (it.custom) return it.custom.qs.map(q => q.opts ? {...q, opts:shuf(q.opts)} : q);
+  let keys = [it.gen], n = 5;
+  if (it.gen.startsWith('eval')){
+    n = 8; const all = units(lv).filter(u => !u.custom);
+    const pool = it.gen === 'eval' ? unit.items : it.gen === 'evalS' ? all.filter(u => u.s === unit.s).flatMap(u => u.items) : all.flatMap(u => u.items);
+    keys = pool.filter(x => x.gen && !x.gen.startsWith('eval')).map(x => x.gen);
+  }
+  const out = [], seen = new Set();
+  for (let t = 0; out.length < n && t < 60; t++){ const q = generate(keys[(out.length + t) % keys.length]); if (seen.has(q.q) && t < 50) continue; seen.add(q.q); out.push(q); }
+  if (it.gen.startsWith('eval')) return shuf(out);
+  return out;
+}
+let curView = '';
+function show(v){
+  curView = v;
+  for (const k of ['accueil', 'level', 'lesson', 'profils', 'adulte', 'pause']) $('v-' + k).classList.toggle('hide', k !== v);
+  for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
+}
+function openLesson(it, unit, lv){
+  if (!it.preview && cur && blockReason(kid())){ showPause(); return; }
+  show('lesson'); window.scrollTo(0, 0);
+  document.documentElement.style.setProperty('--lv', lv.color);
+  backHash = lv.id;
+  const box = $('lesson-box'); const res = []; let qs = [];
+  const isEv = it.gen && it.gen.startsWith('eval');
+  const meta = `${esc(lv.short)} · ${unit.custom ? 'Leçon ajoutée' : 'Unité ' + esc(unit.u)}${isEv ? '' : ' · Leçon ' + esc(it.n)}${it.page ? ' · Manuel p. ' + it.page : ''}`;
+  const start = () => { qs = makeQs(it, unit, lv); res.length = 0; step(0); };
+  const step = i => {
+    const dots = `<div class="dots">${qs.map((_, j) => `<i class="${j < i ? (res[j] ? 'ok' : 'no') : j === i ? 'cur' : ''}"></i>`).join('')}</div>`;
+    if (i === -1){
+      box.innerHTML = `<p class="kicker">${meta}</p><h2>${esc(it.title)}</h2>` + (isEv
+        ? `<div class="idea"><p>Un mélange de questions sur ${it.gen === 'eval' ? 'toute l\'unité' : it.gen === 'evalS' ? 'tout le semestre' : 'toute l\'année'}. Prends ton temps !</p></div><button id="start" style="margin-top:8px">Je commence (8 questions)</button>`
+        : `<span class="retiens">Je retiens</span><div class="idea">${ideaHtml(it.retiens)}</div>` + (it.custom && !it.custom.qs.length ? '' : `<button id="start" style="margin-top:8px">Je m'entraîne (${it.custom ? it.custom.qs.length : 5} questions)</button>`));
+      $('start')?.addEventListener('click', start); return;
+    }
+    if (i >= qs.length){
+      const sc = res.filter(Boolean).length, n = qs.length, stars = sc >= n ? 3 : sc >= Math.ceil(n * .75) ? 2 : sc >= Math.ceil(n / 2) ? 1 : 0;
+      let bonus = 0;
+      if (cur && !it.preview){ const p = P(); p.stars[it.key] = Math.max(p.stars[it.key] || 0, stars); p.hist.unshift({key:it.key, lv:lv.id, title:it.title, sc, n, stars, at:Date.now()}); p.hist = p.hist.slice(0, 40); saveP(p); if (sc === n){ bonus = 5; addXp(5); } }
+      box.innerHTML = `<div class="end pop">${mina(110, sc * 2 >= n)}<div><p class="kicker">${esc(it.title)}</p>${starsHtml(stars)}
+        <p class="qbig" style="margin:8px 0">${sc} / ${n} · ${sc === n ? 'Parfait !' : sc * 2 >= n ? 'Bien joué !' : 'On réessaie ?'}</p>
+        <p class="xp">${cur ? '+' + (sc * 10 + bonus) + ' points' + (bonus ? ' (dont 5 de bonus sans faute)' : '') : 'Crée un profil pour garder tes étoiles.'}</p></div></div>${dots}
+        <div class="row"><button id="cont">${it.preview ? 'Retour à l\'espace adulte' : 'Continuer le chemin'}</button><button class="ghost" id="again">Recommencer</button>${isEv ? '' : '<button class="ghost" id="reread">Relire « Je retiens »</button>'}</div>`;
+      $('cont').addEventListener('click', () => { if (location.hash.slice(1) === backHash) route(); else location.hash = backHash; });
+      $('again').addEventListener('click', start);
+      $('reread')?.addEventListener('click', () => step(-1)); return;
+    }
+    box.removeAttribute('data-done');
+    box.innerHTML = `<p class="kicker">${esc(it.title)} · question ${i + 1} sur ${qs.length}</p>${dots}` + qHtml(qs[i]) + `<button class="hide" id="next" style="margin-top:6px">${i + 1 < qs.length ? 'Question suivante' : 'Voir mon score'}</button>`;
+    qWidget(qs[i], box, ok => { res[i] = ok; if (!it.preview) logDay(d => { d.q++; if (ok) d.ok++; }); if (ok && !it.preview) addXp(10); $('next').classList.remove('hide'); $('next').focus(); });
+    $('next').addEventListener('click', () => step(i + 1));
+    box.querySelector('input')?.focus();
+  };
+  step(-1);
+}
+$('back').addEventListener('click', () => { if (location.hash.slice(1) === backHash) route(); else location.hash = backHash; });
+
+/* ---------- profils ---------- */
+let newColor = COLORS[0];
+const levelOpts = sel => LEVELS.map(l => `<option value="${l.id}"${l.id === sel ? ' selected' : ''}>${esc(l.name)} (${esc(l.short)})</option>`).join('');
+$('kid-level').innerHTML = levelOpts('cp'); $('ad-level').innerHTML = levelOpts('cp');
+function renderKids(){
+  $('kids').innerHTML = profiles.map(k => { const p = store.get('mm-p-' + k.id, {xp:0}); const lv = LV(k.level);
+    return `<div class="kidwrap"><button class="kid" data-k="${esc(k.id)}"><span class="av" style="background:${esc(k.color)}">${esc(k.name[0].toUpperCase())}</span>${esc(k.name)}<small>${esc(lv ? lv.name : '')} · ${p.xp} points</small></button></div>`; }).join('') +
+    `<button class="kid add" id="add-kid"><span class="av" style="background:var(--lock);color:var(--soft)">+</span>Ajouter un enfant<small>prénom, année, couleur</small></button>`;
+  $('swatches').innerHTML = COLORS.map(c => `<button type="button" style="background:${c}" aria-label="Couleur" aria-pressed="${c === newColor}" data-c="${c}"></button>`).join('');
+}
+$('kids').addEventListener('click', e => {
+  if (e.target.closest('#add-kid')){ $('newkid').classList.remove('hide'); $('kid-name').focus(); return; }
+  const b = e.target.closest('[data-k]'); if (b){ cur = b.dataset.k; store.set('mm-cur', cur); renderChip(); if (location.hash.slice(1) === kid().level) route(); else location.hash = kid().level; }
+});
+$('swatches').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b){ newColor = b.dataset.c; renderKids(); } });
+$('kid-cancel').addEventListener('click', () => $('newkid').classList.add('hide'));
+$('newkid').addEventListener('submit', e => {
+  e.preventDefault(); const name = $('kid-name').value.trim(); if (!name){ $('kid-name').focus(); return; }
+  const k = {id:'k' + Date.now().toString(36), name, color:newColor, level:$('kid-level').value}; profiles.push(k); store.set('mm-profiles', profiles);
+  cur = k.id; store.set('mm-cur', cur); $('kid-name').value = ''; $('newkid').classList.add('hide');
+  newColor = COLORS[profiles.length % COLORS.length]; renderChip(); location.hash = k.level;
+});
+
+/* ---------- espace adulte ---------- */
+const src = $('src');
+src.value = store.get('mm-draft2', null) ?? `# Le double et la moitié
+Le double d'un nombre, c'est ce nombre + lui-même. La moitié, c'est le partager en 2 parts égales.
+Exemple : le double de 6 est 12 ; la moitié de 12 est 6
+
+? Le double de 8 → 16
+? La moitié de 20 → 10
+? Le double de 15 ? [*30] [25] [20]`;
+function renderPreview(){
+  store.set('mm-draft2', src.value);
+  const L = parse(src.value);
+  $('preview').innerHTML = L.length ? L.map(l => `<div><span><b>${esc(l.title)}</b> · ${l.qs.length} question${l.qs.length > 1 ? 's' : ''}${l.text.some(Boolean) ? '' : ' · « Je retiens » manquant'}</span></div>`).join('') : '<p class="note">Commence une leçon par une ligne « # Titre ».</p>';
+}
+function renderMine(){
+  const L = mine.map(d => ({d, l:parse(d.src)[0]})).filter(x => x.l);
+  $('mylist').innerHTML = L.length ? '<b>Leçons ajoutées</b>' + L.map(x => `<div><span>${esc(LV(x.d.level)?.short || '')} · ${esc(x.l.title)} · ${x.l.qs.length} q.</span><button class="del" data-del="${esc(x.d.id)}">Supprimer</button></div>`).join('') : '';
+}
+$('mylist').addEventListener('click', e => { const d = e.target.closest('[data-del]'); if (!d) return; if (!d.dataset.sure){ d.dataset.sure = 1; d.textContent = 'Confirmer'; return; } removeMine(d.dataset.del); });
+src.addEventListener('input', renderPreview);
+let photo = null;
+function setPhoto(f){
+  if (!f || !f.type.startsWith('image/')) return;
+  photo = f; const img = $('ph-img'); img.src = URL.createObjectURL(f); img.classList.remove('hide'); $('ph-txt').classList.add('hide');
+  $('transcribe').disabled = !sampleFn; if (sampleFn) $('tr-msg').textContent = '';
+}
+$('photo').addEventListener('change', e => setPhoto(e.target.files[0]));
+const drop = $('drop');
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); setPhoto(e.dataTransfer.files[0]); });
+async function shrink(f){
+  try { const bmp = await createImageBitmap(f); const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); return await new Promise(r => c.toBlob(b => r(b || f), 'image/jpeg', .85));
+  } catch (e) { return f; }
+}
+$('transcribe').addEventListener('click', async () => {
+  if (!sampleFn || !photo) return;
+  const btn = $('transcribe'), msg = $('tr-msg'); btn.disabled = true; msg.textContent = 'Claude lit la page…';
+  try {
+    const prompt = `Tu transcris une photo de notes manuscrites de mathématiques (école primaire, programme marocain) en leçons pour l'application Micro Math.
+Réponds UNIQUEMENT avec le texte au format ci-dessous, en français, sans commentaire ni bloc de code.
+# Titre de la leçon
+<1 à 3 lignes courtes : l'essentiel à retenir, adapté aux enfants>
+Exemple : <un exemple résolu>
+? <question à réponse libre> → <réponse courte>
+? <question QCM> [*bonne réponse] [mauvaise] [mauvaise]
+Plusieurs leçons se suivent, chacune commence par #.
+Règles : garde le contenu de l'auteur, corrige seulement l'orthographe évidente. Maths en texte simple (×, ÷, −, ², fractions a/b). Transforme les exercices en lignes « ? ». Si une réponse manque, calcule-la. 3 à 6 questions par leçon. Passage illisible : [illisible].`;
+    const r = await sampleFn(prompt, {images:[await shrink(photo)], onText:({text}) => { if (text && text !== 'Thinking...'){ src.value = text; renderPreview(); } }});
+    src.value = r.text.replace(/^```\w*\n?|```$/g, '').trim(); renderPreview();
+    msg.textContent = 'Transcription terminée. Relis, corrige si besoin, puis ajoute au chemin.';
+  } catch (e) {
+    msg.textContent = e?.code === 'rate_limited' ? 'Trop de demandes, réessaie dans une minute.' : e?.code === 'not_granted' ? 'Accès à Claude refusé : recopie le texte à droite.' : 'La transcription a échoué. Réessaie ou recopie le texte.';
+  }
+  btn.disabled = false;
+});
+async function saveMine(list){
+  store.set('mm-mine2', mine);
+  if (db && uid) for (const d of list) await db.doc('data/users/' + uid + '/lessons/' + d.id).set({src:d.src, level:d.level, at:Date.now()});
+}
+async function removeMine(id){
+  mine = mine.filter(d => d.id !== id); store.set('mm-mine2', mine); renderMine();
+  try { if (db && uid) await db.doc('data/users/' + uid + '/lessons/' + id).delete(); } catch (e) {}
+}
+const block = l => ['# ' + l.title, ...l.text, '', ...l.qs.map(q => '? ' + q.q + (q.opts ? ' ' + q.opts.map(o => '[' + (o.ok ? '*' : '') + o.t + ']').join(' ') : ' → ' + q.a))].join('\n');
+$('save').addEventListener('click', async () => {
+  const L = parse(src.value), m = $('save-msg'), level = $('ad-level').value;
+  if (!L.length){ m.className = 'fb no'; m.textContent = 'Rien à ajouter : écris au moins « # Titre » et une question.'; return; }
+  const add = L.map(l => ({id:'m' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), level, src:block(l)}));
+  mine = mine.concat(add);
+  try { await saveMine(add); m.className = 'fb ok'; m.textContent = `${add.length} leçon${add.length > 1 ? 's ajoutées' : ' ajoutée'} au chemin de la ${LV(level).name}.`; }
+  catch (e) { m.className = 'fb no'; m.textContent = 'Ajoutée sur cet appareil seulement (la sauvegarde en ligne a échoué).'; }
+  renderMine();
+});
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(src.value); $('save-msg').className = 'fb ok'; $('save-msg').textContent = 'Texte copié.'; }
+  catch (e) { src.select(); $('save-msg').className = 'fb'; $('save-msg').textContent = 'Texte sélectionné : copie-le avec Ctrl+C.'; }
+});
+$('try').addEventListener('click', () => { const l = parse(src.value)[0]; if (!l) return; const lv = LV($('ad-level').value);
+  openLesson({key:'preview', n:'+', title:l.title, custom:l, retiens:l.text.join('\n'), preview:true}, {u:'+', custom:true, items:[]}, lv); backHash = 'adulte'; });
+
+/* ---------- contrôle parental ---------- */
+function blockReason(k){
+  if (!k) return null; const c = ctrl(k); const h = new Date().getHours();
+  if (c.pause === dayKey()) return {t:'Pause décidée par un adulte', m:`Les maths reprennent demain. Bravo pour ton travail, ${k.name} !`};
+  if (!(c.from === 0 && c.to === 24) && (h < c.from || h >= c.to)) return {t:'Ce n\'est pas l\'heure des maths', m:`Tu peux jouer entre ${c.from} h et ${c.to} h.`};
+  if (c.limit){ const d = PK(k.id).days[dayKey()]; if (d && d.sec >= c.limit * 60) return {t:'C\'est l\'heure de la pause !', m:`Tu as fait tes ${c.limit} minutes de maths aujourd'hui. À demain, ${k.name} !`}; }
+  return null;
+}
+let fromPause = false;
+function showPause(){ const r = blockReason(kid()) || {t:'Pause', m:''}; $('pause-title').textContent = r.t; $('pause-msg').textContent = r.m; $('pause-mina').innerHTML = mina(90, true); fromPause = true; show('pause'); }
+let lastAct = Date.now(), warned = '';
+for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, () => { lastAct = Date.now(); }, true);
+setInterval(() => {
+  if (!cur || document.hidden || Date.now() - lastAct > 90000) return;
+  if (!['lesson', 'level', 'accueil'].includes(curView)) return;
+  logDay(d => { d.sec += 5; });
+  const r = blockReason(kid());
+  if (r && curView !== 'lesson') showPause();
+  else if (r && warned !== dayKey()){ warned = dayKey(); toast('Temps terminé : finis cette leçon, puis c\'est la pause.'); }
+}, 5000);
+
+/* ---------- espace adulte ---------- */
+let adultOpen = false, adultTab = 'suivi', adultKid = null, gateMode = '', resetAns = 0;
+const updKid = (id, patch) => { profiles = profiles.map(p => p.id === id ? {...p, ...patch, ctrl:{...ctrl(p), ...(patch.ctrl || {})}} : p); store.set('mm-profiles', profiles); renderChip(); };
+const mins = s => Math.round((s || 0) / 60);
+function renderGate(){
+  const has = !!store.get('mm-pin', null);
+  gateMode = gateMode === 'reset' ? 'reset' : has ? 'enter' : 'create';
+  $('pin').value = ''; $('pin2').value = ''; $('gate-fb').textContent = '';
+  $('pin2').classList.toggle('hide', gateMode !== 'create');
+  $('forgot').classList.toggle('hide', gateMode !== 'enter');
+  $('pin').maxLength = gateMode === 'reset' ? 5 : 4;
+  if (gateMode === 'create'){ $('gate-msg').textContent = 'Première visite : choisis un code parent à 4 chiffres. Il empêche les enfants d\'entrer ici.'; $('gate-btn').textContent = 'Créer le code'; }
+  else if (gateMode === 'enter'){ $('gate-msg').textContent = 'Entre ton code parent à 4 chiffres.'; $('gate-btn').textContent = 'Entrer'; }
+  else { const a = R(12, 19), b = R(12, 19); resetAns = a * b; $('gate-msg').textContent = `Pour créer un nouveau code, réponds à ce calcul : ${a} × ${b} = ?`; $('gate-btn').textContent = 'Valider'; }
+  setTimeout(() => $('pin').focus(), 0);
+}
+$('forgot').addEventListener('click', () => { gateMode = 'reset'; renderGate(); });
+$('gate-form').addEventListener('submit', e => {
+  e.preventDefault(); const v = $('pin').value.trim(), fb = $('gate-fb'); fb.className = 'fb no';
+  if (gateMode === 'reset'){ if (+v === resetAns){ store.set('mm-pin', null); gateMode = 'create'; renderGate(); } else fb.textContent = 'Ce n\'est pas le bon résultat.'; return; }
+  if (!/^\d{4}$/.test(v)){ fb.textContent = 'Le code doit avoir 4 chiffres.'; return; }
+  if (gateMode === 'create'){ if (v !== $('pin2').value.trim()){ fb.textContent = 'Les deux codes ne sont pas identiques.'; return; } store.set('mm-pin', v); }
+  else if (v !== store.get('mm-pin', null)){ fb.textContent = 'Code incorrect.'; $('pin').value = ''; return; }
+  adultOpen = true; if (fromPause && cur){ adultTab = 'regles'; adultKid = cur; } fromPause = false; renderAdult();
+});
+$('lock').addEventListener('click', () => { adultOpen = false; location.hash = 'accueil'; });
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b){ adultTab = b.dataset.tab; renderAdult(); } });
+$('kidpick').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b){ adultKid = b.dataset.pick; renderAdult(); } });
+
+function renderAdult(){
+  $('gate').classList.toggle('hide', adultOpen); $('adult').classList.toggle('hide', !adultOpen);
+  if (!adultOpen){ renderGate(); return; }
+  document.querySelectorAll('.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === adultTab));
+  for (const t of ['suivi', 'regles', 'manuels', 'ajout']) $('tab-' + t).classList.toggle('hide', t !== adultTab);
+  if (!profiles.some(p => p.id === adultKid)) adultKid = cur && profiles.some(p => p.id === cur) ? cur : profiles[0]?.id || null;
+  $('kidpick').classList.toggle('hide', adultTab === 'ajout' || adultTab === 'manuels');
+  $('kidpick').innerHTML = profiles.map(k => `<button data-pick="${esc(k.id)}" aria-pressed="${k.id === adultKid}"><span class="av" style="background:${esc(k.color)}">${esc(k.name[0].toUpperCase())}</span>${esc(k.name)}</button>`).join('') + `<a class="btnlink ghost" href="#profils">+ Ajouter un enfant</a>`;
+  if (adultTab === 'ajout'){ renderPreview(); renderMine(); return; }
+  if (adultTab === 'manuels'){ renderManuels(); return; }
+  const k = profiles.find(p => p.id === adultKid);
+  const box = $('tab-' + adultTab);
+  if (!k){ box.innerHTML = '<div class="box"><p>Aucun profil enfant pour l\'instant. Ajoute un enfant pour voir son suivi et régler son temps de jeu.</p></div>'; return; }
+  if (adultTab === 'suivi') renderSuivi(k, box); else renderRegles(k, box);
+}
+
+function renderManuels(){
+  $('tab-manuels').innerHTML = `<p class="sub">Chaque manuel Micro Math contient un code personnel imprimé. Sans code, seule l'unité I de chaque année est ouverte. Avec le code, toutes les leçons et évaluations de l'année sont disponibles sur cet appareil.</p>
+    <form class="row" id="ad-act"><input type="text" id="ad-code" placeholder="MM-CE2-AB3K-7QXT" autocomplete="off" aria-label="Code du manuel" style="width:15em;text-transform:uppercase"><button>Activer</button></form><p class="fb" id="ad-fb"></p>
+    <ul class="list" style="max-width:560px">${LEVELS.map(lv => `<li><span><b>${esc(lv.short)}</b> · ${esc(lv.name)}</span><span>${isOpen(lv.id) ? 'Activé' : 'Unité I seulement'}</span></li>`).join('')}</ul>`;
+  $('ad-act').addEventListener('submit', async e => { e.preventDefault(); const r = await tryCode($('ad-code').value); if (r.ok){ renderManuels(); } $('ad-fb').className = 'fb ' + (r.ok ? 'ok' : 'no'); $('ad-fb').textContent = r.msg; });
+}
+function renderSuivi(k, box){
+  const p = PK(k.id), c = ctrl(k), lv = LV(k.level);
+  const days = []; for (let i = 6; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); const key = dayKey(-i); days.push({lab:i === 0 ? 'Aujourd\'hui' : i === 1 ? 'Hier' : d.toLocaleDateString('fr-FR', {weekday:'short', day:'numeric'}), ...(p.days[key] || {sec:0, q:0, ok:0})}); }
+  const today = days[6], wk = days.reduce((a, d) => ({sec:a.sec + d.sec, q:a.q + d.q, ok:a.ok + d.ok}), {sec:0, q:0, ok:0});
+  const tot = lessonCount(lv), st = starsOf(lv, p);
+  const maxS = Math.max(c.limit * 60, ...days.map(d => d.sec), 60);
+  const U = units(lv); const byKey = {}; U.forEach(u => u.items.forEach(it => { byKey[it.key] = it; }));
+  const review = Object.entries(p.stars).filter(([key, s]) => s <= 1 && byKey[key]).map(([key]) => byKey[key]).slice(0, 6);
+  const when = t => { const d = new Date(t), diff = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); return diff === 0 ? 'aujourd\'hui' : diff === 1 ? 'hier' : d.toLocaleDateString('fr-FR', {day:'numeric', month:'short'}); };
+  const rate = wk.q ? Math.round(100 * wk.ok / wk.q) : null;
+  const advice = !wk.q ? `${k.name} n'a pas encore joué cette semaine. Dix minutes par jour suffisent pour progresser.` : rate >= 80 ? `${k.name} réussit très bien (${rate} %). Vous pouvez l'encourager à passer aux leçons suivantes.` : rate >= 50 ? `${k.name} progresse. Les leçons « à revoir » ci-dessous sont un bon point de départ.` : `${k.name} rencontre des difficultés. Relisez ensemble les « Je retiens » des leçons à revoir.`;
+  box.innerHTML = `<div class="tiles">
+      <div class="tile"><b>${mins(today.sec)} min</b><span>aujourd'hui${c.limit ? ' sur ' + c.limit + ' min permises' : ''}</span></div>
+      <div class="tile"><b>${mins(wk.sec)} min</b><span>sur les 7 derniers jours</span></div>
+      <div class="tile"><b>${rate === null ? '–' : rate + ' %'}</b><span>de bonnes réponses (${wk.q} questions)</span></div>
+      <div class="tile"><b>${st} ★</b><span>sur ${tot * 3} en ${esc(lv.name)}</span></div>
+    </div>
+    <p class="box" style="margin:0 0 18px"><b>En bref :</b> ${esc(advice)}</p>
+    <div class="cols">
+      <div class="box"><h3>Temps de jeu, 7 derniers jours</h3><div class="days">${days.map(d => `<div><span>${esc(d.lab)}</span><i class="${c.limit && d.sec >= c.limit * 60 ? 'lim' : ''}" style="width:${Math.round(100 * d.sec / maxS)}%"></i><em>${mins(d.sec)} min</em></div>`).join('')}</div>${c.limit ? `<p class="note">En rouge : limite de ${c.limit} min atteinte.</p>` : ''}</div>
+      <div class="box"><h3>Dernières leçons</h3>${p.hist.length ? `<ul class="list">${p.hist.slice(0, 7).map(h => `<li><span>${esc(LV(h.lv)?.short || '')} · ${esc(h.title)}<br><small class="note">${when(h.at)} · ${h.sc}/${h.n}</small></span>${starsHtml(h.stars)}</li>`).join('')}</ul>` : '<p class="note">Aucune leçon terminée pour l\'instant.</p>'}</div>
+      <div class="box"><h3>À revoir</h3>${review.length ? `<ul class="list">${review.map(it => `<li><span>${esc(it.title)}${it.page ? `<br><small class="note">Manuel p. ${it.page}</small>` : ''}</span>${starsHtml(p.stars[it.key])}</li>`).join('')}</ul>` : '<p class="note">Rien à revoir : toutes les leçons faites ont au moins 2 étoiles.</p>'}</div>
+      <div class="box"><h3>Progression en ${esc(lv.name)}</h3><div class="days">${U.map(u => { const n = u.items.length, s = u.items.reduce((a, it) => a + (p.stars[it.key] || 0), 0); return `<div><span>${u.custom ? 'Ajoutées' : 'Unité ' + esc(u.u)}</span><i style="width:${Math.round(100 * s / (n * 3))}%"></i><em>${s}/${n * 3} ★</em></div>`; }).join('')}</div></div>
+    </div>`;
+}
+
+function renderRegles(k, box){
+  const c = ctrl(k), p = PK(k.id), used = mins(p.days[dayKey()]?.sec);
+  const hours = (sel, from) => Array.from({length:from ? 24 : 24}, (_, i) => from ? i : i + 1).map(h => `<option value="${h}"${h === sel ? ' selected' : ''}>${h} h</option>`).join('');
+  box.innerHTML = `<div class="form">
+    <div class="field"><label for="r-name">Prénom</label><input type="text" id="r-name" maxlength="20" value="${esc(k.name)}"></div>
+    <div class="field"><label for="r-level">Année</label><select id="r-level">${levelOpts(k.level)}</select></div>
+    <div class="field"><span>Temps maximum par jour</span><div class="seg" id="r-limit">${[0, 15, 20, 30, 45, 60].map(v => `<button type="button" data-v="${v}" aria-pressed="${c.limit === v}">${v ? v + ' min' : 'Sans limite'}</button>`).join('')}</div><small>Aujourd'hui : ${used} min utilisées.</small></div>
+    <div class="field"><span>Heures autorisées</span><div class="row"><label for="r-from">de</label><select id="r-from">${hours(c.from, true)}</select><label for="r-to">à</label><select id="r-to">${hours(c.to, false)}</select><button type="button" class="ghost" id="r-allday">Toute la journée</button></div><small>${c.from === 0 && c.to === 24 ? 'Actuellement : toute la journée.' : `Actuellement : de ${c.from} h à ${c.to} h.`}</small></div>
+    <label class="switch"><input type="checkbox" id="r-lock"${c.lock ? ' checked' : ''}> Rester sur son année (les autres années sont verrouillées)</label>
+    <div class="field"><span>Aujourd'hui</span><div class="row">
+      <button type="button" id="r-pause" class="${c.pause === dayKey() ? '' : 'ghost'}">${c.pause === dayKey() ? 'Reprendre aujourd\'hui' : 'Mettre en pause aujourd\'hui'}</button>
+      ${c.limit ? '<button type="button" class="ghost" id="r-bonus">Offrir 15 minutes de plus</button>' : ''}</div>
+      <small>${blockReason(k) ? 'Accès bloqué en ce moment : ' + esc(blockReason(k).t.toLowerCase()) + '.' : `Accès ouvert en ce moment pour ${esc(k.name)}.`}</small></div>
+    <div class="danger"><button type="button" id="r-reset">Remettre à zéro la progression</button><button type="button" id="r-del">Supprimer le profil</button></div>
+    <div class="field" style="border-top:2px dashed var(--line);padding-top:14px"><label for="r-pin">Changer le code parent</label><div class="row"><input type="password" id="r-pin" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Nouveau code"><button type="button" class="ghost" id="r-pinbtn">Enregistrer le code</button></div></div>
+  </div>`;
+  const saved = () => { toast('Enregistré'); renderAdult(); };
+  $('r-name').addEventListener('change', e => { const v = e.target.value.trim(); if (v){ updKid(k.id, {name:v}); saved(); } });
+  $('r-level').addEventListener('change', e => { updKid(k.id, {level:e.target.value}); saved(); });
+  $('r-limit').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b){ updKid(k.id, {ctrl:{limit:+b.dataset.v}}); saved(); } });
+  $('r-from').addEventListener('change', e => { const f = +e.target.value; updKid(k.id, {ctrl:{from:f, to:Math.max(f + 1, ctrl(k).to)}}); saved(); });
+  $('r-to').addEventListener('change', e => { const t = +e.target.value; updKid(k.id, {ctrl:{to:t, from:Math.min(t - 1, ctrl(k).from)}}); saved(); });
+  $('r-allday').addEventListener('click', () => { updKid(k.id, {ctrl:{from:0, to:24}}); saved(); });
+  $('r-lock').addEventListener('change', e => { updKid(k.id, {ctrl:{lock:e.target.checked}}); saved(); });
+  $('r-pause').addEventListener('click', () => { updKid(k.id, {ctrl:{pause:ctrl(k).pause === dayKey() ? '' : dayKey()}}); saved(); });
+  $('r-bonus')?.addEventListener('click', () => { const q = PK(k.id); const d = q.days[dayKey()]; if (d){ d.sec = Math.max(0, d.sec - 900); store.set('mm-p-' + k.id, q); } saved(); });
+  $('r-reset').addEventListener('click', e => { const b = e.target; if (!b.dataset.sure){ b.dataset.sure = 1; b.textContent = 'Confirmer : tout remettre à zéro'; return; } store.set('mm-p-' + k.id, PDEF()); saved(); });
+  $('r-del').addEventListener('click', e => { const b = e.target; if (!b.dataset.sure){ b.dataset.sure = 1; b.textContent = `Confirmer : supprimer ${k.name}`; return; }
+    profiles = profiles.filter(x => x.id !== k.id); store.set('mm-profiles', profiles); try { localStorage.removeItem('mm-p-' + k.id); } catch (err) {}
+    if (cur === k.id){ cur = null; store.set('mm-cur', null); } adultKid = null; saved(); });
+  $('r-pinbtn').addEventListener('click', () => { const v = $('r-pin').value.trim(); if (!/^\d{4}$/.test(v)){ toast('Le code doit avoir 4 chiffres.'); return; } store.set('mm-pin', v); $('r-pin').value = ''; toast('Nouveau code enregistré'); });
+}
+
+/* ---------- navigation ---------- */
+function route(){
+  const h = location.hash.slice(1);
+  renderChip();
+  if (h !== 'adulte') adultOpen = false;
+  if (h === 'adulte'){ renderAdult(); show('adulte'); return; }
+  if (h === 'profils' || (!kid() && !profiles.length && h !== 'accueil' && !LV(h))){ renderKids(); show('profils'); if (!profiles.length) $('newkid').classList.remove('hide'); return; }
+  const k = kid();
+  if (k && blockReason(k)){ showPause(); return; }
+  if (LV(h)){ if (k && ctrl(k).lock && k.level !== h){ toast('Cette année est verrouillée par un adulte.'); location.hash = k.level; return; } renderLevel(h); show('level'); return; }
+  renderHome(); show('accueil');
+}
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+route();
+$('tr-msg').textContent = 'Ajoute une photo pour activer la transcription.';
+
+(async () => {
+  const c = window.claude; if (!c?.use){ $('tr-msg').textContent = 'Transcription automatique indisponible ici : recopie le texte.'; return; }
+  c.use('sample').then(s => { sampleFn = s; if (!s) $('tr-msg').textContent = 'Transcription automatique indisponible ici : recopie le texte.'; else if (photo) $('transcribe').disabled = false; }).catch(() => {});
+  try {
+    const [d, u] = await Promise.all([c.use('db'), c.use('user')]);
+    if (!d || !u) return;
+    const id = await u.id(); if (!id) return;
+    db = d; uid = id;
+    const snap = await db.collection('data/users/' + uid + '/lessons').get();
+    if (snap.metadata?.fromCache && !snap.docs.length) return;
+    const remote = snap.docs.map(x => ({id:x.id, src:x.data().src, level:x.data().level || 'cp', at:x.data().at || 0})).sort((a, b) => a.at - b.at);
+    const known = new Set(remote.map(r => r.id));
+    const localOnly = mine.filter(m => !known.has(m.id));
+    mine = remote.map(r => ({id:r.id, level:r.level, src:r.src})).concat(localOnly);
+    store.set('mm-mine2', mine);
+    if (localOnly.length) await saveMine(localOnly).catch(() => {});
+    if (!$('v-lesson').classList.contains('hide')) return;
+    route();
+  } catch (e) {}
+})();

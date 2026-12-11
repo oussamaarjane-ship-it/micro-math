@@ -1,0 +1,18 @@
+# Micro Math
+
+Site d'entraînement de la collection **Micro Math** : mathématiques de l'enseignement primaire, de la 1re à la 6e année, adapté au programme marocain.
+
+- Parcours par année, unité et leçon, avec « Je retiens », renvoi à la page du manuel et exercices corrigés.
+- Profils enfants, points, étoiles, série de jours, défi du jour.
+- Espace adulte protégé par un code : suivi de chaque enfant, limite de temps, heures autorisées, pause, verrouillage sur l'année.
+
+## Structure
+
+- `index.html` : le site complet (un seul fichier, aucune dépendance serveur).
+- `source/` : les sources (`data.js` contenu des manuels, `gen.js` générateurs d'exercices, `app.js` application, `shell.html` mise en page). Reconstruire avec `python3 source/build.py`.
+
+## Mise en ligne
+
+Hébergé avec GitHub Pages. Pour un nom de domaine personnalisé, ajouter un fichier `CNAME` contenant le domaine (ex. `micromath.ma`) et configurer le DNS chez le registraire.
+
+© 2025 Dar Ouma. Tous droits réservés. Toute reproduction ou diffusion, même partielle, est interdite sans l'autorisation écrite de l'éditeur.

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Micro Math</title>
+<meta name="claude:search" content="Micro Math est le site de la collection de manuels de mathématiques pour l'enseignement primaire, de la 1re à la 6e année, adaptée au programme marocain. Chaque enfant a son profil, suit le chemin des leçons de son niveau unité par unité, lit l'essentiel « Je retiens » puis s'entraîne avec des exercices corrigés, gagne des points, des étoiles et une série de jours. Un espace adulte transforme une photo de notes manuscrites en leçon. Le style rappelle un cahier d'écolier, encre bleue et surligneur jaune, avec une mascotte crayon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful learning for children aged 6 to 12, clear and encouraging, never punishing
+   IDEA the Micro Math textbooks turned into a game: each level is a coloured book cover, each lesson a stone on a notebook path
+   PICTURE the six level covers on the home page; inside a level, the winding path of lesson stones with Mina the pencil beside the next one
+   COLOUR bic-blue band #1b2fa6, white paper, highlighter #ffe94d, red margin #e0343f, one colour per level
+   TYPE Caveat (handwriting) for titles, questions and numbers + Lexend for reading
+   LAYOUT blue band with title and child chip; content below on a 1240px column; phone stacks everything in one column */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fb,#0c1129);--paper:light-dark(#fff,#161d3f);--ink:light-dark(#141a3a,#e9ecff);--soft:light-dark(#5a628a,#a6aed6);--blue:#1b2fa6;--blue2:light-dark(#1b2fa6,#9fb0ff);--band:light-dark(#1b2fa6,#101a66);--line:light-dark(#c9d3f5,#2a3468);--lock:light-dark(#dfe3f2,#262e57);--red:#e0343f;--hl:#ffe94d;--ok:light-dark(#127a4a,#5fd69a);--lv:#1b2fa6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff;padding-bottom:18px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-content:space-between}
+.logo{font:700 clamp(36px,5vw,52px)/1.05 Caveat,cursive;margin:0;color:#fff;text-decoration:none}
+.logo span{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 88%,transparent 88%);padding:0 4px}
+.pub{font-size:13px;opacity:.85;margin:2px 0 0}
+nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav a{color:#fff;text-decoration:none;padding:6px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid #ffffff55}
+nav a[aria-current=page]{background:#fff;color:var(--blue);border-color:#fff;font-weight:600}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.av{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;font:700 22px/1 Caveat,cursive;color:#fff;flex:none;border:2px solid #fff}
+.xpchip{font:700 22px/1 Caveat,cursive;white-space:nowrap}
+.paper{background:var(--paper);color:var(--ink);border-radius:16px;position:relative;padding:22px 22px 22px 72px;box-shadow:0 3px 0 #0002}
+.paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:56px;border-radius:16px 0 0 16px;background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 8px),repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 32px)}
+.paper::after{content:"";position:absolute;left:56px;top:0;bottom:0;width:2px;background:var(--red)}
+.kicker{color:var(--soft);font-size:14px;margin:0 0 4px}
+.qbig{font:700 clamp(30px,4.2vw,50px)/1.1 Caveat,cursive;margin:4px 0 14px;color:var(--blue2);overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text],select,textarea{font:16px Lexend,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+input.ans{width:11em;font:700 26px Caveat,cursive}
+button{font:600 16px Lexend,sans-serif;min-height:44px;padding:10px 20px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer;box-shadow:0 3px 0 #0b1660}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #0b1660}
+button:disabled{opacity:.5;cursor:default}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+button.opt{background:var(--bg);color:var(--ink);border:2px solid var(--line);font:700 26px Caveat,cursive;padding:6px 20px;box-shadow:0 3px 0 var(--line)}
+button.opt.good{background:var(--hl);color:#141a3a;border-color:#d9c200}
+button.opt.bad{border-color:var(--red);color:var(--red)}
+.fb{min-height:1.6em;margin:12px 0 0;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.pic{background:#fff;border-radius:12px;border:1.5px solid var(--line);padding:10px;margin:0 0 14px;max-width:420px}
+.pic svg{display:block;width:100%;height:auto;max-height:260px}
+table.dt{border-collapse:collapse;margin:0 0 14px;background:var(--paper);font-size:15px}
+.dt th,.dt td{border:1.5px solid var(--line);padding:6px 12px;text-align:center;font-variant-numeric:tabular-nums}
+.dt thead th{background:color-mix(in srgb,var(--lv) 14%,transparent)}
+.scroll{overflow-x:auto}
+h2{font:700 clamp(32px,3.6vw,46px)/1.05 Caveat,cursive;margin:0 0 4px}
+h3{font:700 30px/1.1 Caveat,cursive;margin:0}
+.sub{color:var(--soft);margin:0 0 18px}
+/* home */
+.covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cover{all:unset;box-sizing:border-box;cursor:pointer;border-radius:10px 18px 18px 10px;min-height:200px;padding:18px 18px 16px 30px;color:#fff;background:var(--c);position:relative;display:flex;flex-direction:column;gap:6px;box-shadow:inset 10px 0 0 #0003,0 6px 0 color-mix(in srgb,var(--c) 55%,#000);overflow:hidden}
+.cover:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
+.cover:hover{filter:brightness(1.07)}
+.cover .lv{font:700 64px/0.9 Caveat,cursive}
+.cover .nm{font-weight:600;font-size:18px}
+.cover small{opacity:.9;font-size:13px}
+.cover .bg{position:absolute;right:-6px;bottom:-26px;font:700 150px/1 Caveat,cursive;opacity:.16;pointer-events:none}
+.cover .meter{margin-top:auto;height:8px;border-radius:9px;background:#ffffff40;overflow:hidden}
+.cover .meter i{display:block;height:100%;background:var(--hl)}
+.cover .mine{position:absolute;top:12px;right:12px;background:var(--hl);color:#141a3a;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px}
+.homegrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:26px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px}
+.stat b{display:block;font:700 40px/1 Caveat,cursive;white-space:nowrap}
+.stat span{font-size:13px;color:var(--soft)}
+.lvl{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}
+.lvl i{display:block;height:100%;background:var(--hl)}
+/* level */
+.lvhead{background:var(--lv);color:#fff}
+.lvhead .sub{color:#ffffffd0;margin:4px 0 0}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.jump a{color:#fff;border:1.5px solid #ffffff66;border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+.unit{margin:0 auto 26px;max-width:640px}
+.unit-h{display:flex;align-items:baseline;gap:12px;border-bottom:3px solid var(--lv);padding-bottom:4px;margin-bottom:12px}
+.unit-h small{color:var(--soft)}
+.path{display:grid;gap:4px}
+.stone{justify-self:center;transform:translateX(calc(var(--x) * min(1.6vw,11px)));display:grid;justify-items:center;gap:3px;position:relative;width:min(220px,70vw)}
+.node{width:84px;height:78px;border-radius:50%;display:grid;place-items:center;font:700 32px/1 Caveat,cursive;color:#fff;background:var(--lv);box-shadow:0 7px 0 color-mix(in srgb,var(--lv) 60%,#000);padding:0}
+.node.ev{border-radius:18px;background:#f2b705;color:#141a3a;box-shadow:0 7px 0 #a37a00}
+.node.todo{background:var(--lock);color:var(--soft);box-shadow:0 7px 0 color-mix(in srgb,var(--lock) 70%,#000)}
+.node.next{width:100px;height:92px;outline:6px solid color-mix(in srgb,var(--lv) 30%,transparent);outline-offset:4px;background:var(--lv);color:#fff}
+.stone .lab{font-weight:600;font-size:14px;text-align:center;line-height:1.25}
+.stone .lab small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.stars{display:flex;gap:2px;height:22px}
+.stars svg{width:22px;height:22px}
+.bubble{position:absolute;left:calc(50% + 62px);top:0;display:flex;align-items:center;gap:6px;width:max-content}
+.bubble span{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:4px 10px;font:700 22px/1.1 Caveat,cursive}
+/* lesson */
+.lesson{max-width:860px;margin:0 auto}
+.idea p{margin:0 0 10px;font-size:18px}
+.idea .ex{font:700 28px/1.25 Caveat,cursive;color:var(--blue2);background:linear-gradient(transparent 60%,color-mix(in srgb,var(--hl) 70%,transparent) 60%)}
+.retiens{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:2px 12px;border-radius:999px;margin-bottom:10px}
+.dots{display:flex;gap:6px;margin:12px 0 16px}
+.dots i{flex:1;max-width:60px;height:10px;border-radius:9px;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.no{background:var(--red)}.dots i.cur{background:var(--blue2)}
+.end{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.end .stars{height:52px}.end .stars svg{width:52px;height:52px}
+.xp{font:700 30px Caveat,cursive;color:var(--ok);margin:0}
+.unitlab{margin-left:6px;font-weight:600;color:var(--soft)}
+/* profiles */
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px;margin-top:8px}
+.kidwrap{position:relative}
+.kid{width:100%;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px 10px;display:grid;justify-items:center;gap:6px;color:var(--ink);box-shadow:none;font:600 18px Lexend,sans-serif}
+.kid .av{width:84px;height:84px;font-size:52px;border:0}
+.kid small{font-weight:400;color:var(--soft);font-size:13px}
+.kid.add{border-style:dashed}
+.kidwrap .del{position:absolute;top:6px;right:6px}
+.newkid{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px;margin-top:22px;max-width:620px;display:grid;gap:12px}
+.newkid label{font-weight:600}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;padding:0;box-shadow:none;border:3px solid transparent}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.del{background:var(--paper);color:var(--red);border:1.5px solid var(--red);box-shadow:none;padding:4px 10px;min-height:32px;font-size:13px}
+/* adult */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:20px;text-align:center;background:var(--paper);display:grid;gap:12px;place-items:center;min-height:200px;cursor:pointer}
+.drop img{max-width:100%;max-height:380px;border-radius:8px}
+.drop.over{border-color:var(--blue2)}
+textarea{width:100%;min-height:300px;font:15px/1.6 ui-monospace,Menlo,monospace;resize:vertical}
+.guide{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;font-size:15px}
+.guide code{background:var(--bg);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.guide ul{margin:6px 0 0;padding-left:20px}
+.prev{display:grid;gap:8px;margin-top:12px}
+.prev div,.mylist div{background:var(--paper);border-left:4px solid var(--blue2);padding:8px 12px;border-radius:6px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.mylist{display:grid;gap:8px;margin-top:18px}
+.note{font-size:13px;color:var(--soft)}
+.hand{font-family:Caveat,cursive;line-height:1.1}
+.toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:9;max-width:calc(100% - 32px)}
+footer{border-top:3px solid var(--line);margin-top:20px;font-size:13px;color:var(--soft)}
+footer p{margin:0 0 6px;max-width:900px}
+footer b{color:var(--ink)}
+/* adult */
+.gate{max-width:520px;margin:0 auto}
+input[type=password]{font:700 28px Lexend,sans-serif;letter-spacing:.3em;width:7em;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;min-height:52px;text-align:center}
+button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-decoration:underline;padding:0;min-height:32px;font-weight:400}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:16px}
+.tabs button{background:none;color:var(--ink);box-shadow:none;border-radius:12px 12px 0 0;border:2px solid transparent;border-bottom:0;margin-bottom:-2px}
+.tabs button[aria-selected=true]{background:var(--paper);border-color:var(--line);color:var(--blue2)}
+.kidpick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.kidpick button{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:none;display:inline-flex;gap:8px;align-items:center;padding:6px 14px 6px 6px}
+.kidpick button[aria-pressed=true]{border-color:var(--ink)}
+.kidpick .av{width:30px;height:30px;font-size:20px;border:0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.tile{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px}
+.tile b{display:block;font:700 38px/1 Caveat,cursive;white-space:nowrap}
+.tile span{font-size:13px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.box{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.box h3{font-size:26px;margin-bottom:8px}
+.days{display:grid;gap:6px}
+.days div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px}
+.days i{display:block;height:14px;border-radius:7px;background:var(--blue2);min-width:2px}
+.days em{font-style:normal;text-align:right;white-space:nowrap;color:var(--soft)}
+.days .lim{background:var(--red)}
+.list{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:14px}
+.list li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
+.list .stars{height:16px}.list .stars svg{width:16px;height:16px}
+.form{display:grid;gap:16px;max-width:640px}
+.field{display:grid;gap:6px}
+.field>label,.field>span{font-weight:600}
+.field small{color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 14px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.switch{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}
+.switch input{width:22px;height:22px}
+.danger{border-top:2px dashed var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+.danger button{background:var(--paper);color:var(--red);border:1.5px solid var(--red);box-shadow:none}
+.pausebox{max-width:720px;margin:0 auto}
+.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600}
+.btnlink.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.act{background:#ffffff1f;border:1.5px solid #ffffff55;border-radius:16px;padding:12px 16px;margin-top:14px;max-width:720px}
+.act p{margin:0 0 8px}
+.act input{width:15em;text-transform:uppercase;background:#fff;color:#141a3a}
+.act button{background:var(--hl);color:#141a3a;box-shadow:0 3px 0 #b39d00}
+.act .fb{color:#fff;margin:6px 0 0}
+.node.lockd{background:var(--lock);color:var(--soft);box-shadow:0 7px 0 color-mix(in srgb,var(--lock) 70%,#000)}
+.cover.locked{filter:grayscale(.8);opacity:.6}
+@media(max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
+.hide{display:none!important}
+@media(max-width:900px){.covers{grid-template-columns:repeat(2,minmax(0,1fr))}.homegrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.covers{gap:12px}.cover{min-height:160px;padding:14px 12px 12px 24px}.cover .lv{font-size:48px}.cover .nm{font-size:15px}.paper{padding:18px 14px 18px 40px}.paper::before{width:26px}.paper::after{left:26px}.bubble{display:none}.end{grid-template-columns:minmax(0,1fr)}.stat{padding:10px}.stat b{font-size:30px}}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .4s ease-out}@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}.node.next{animation:breathe 2.2s ease-in-out infinite}@keyframes breathe{50%{outline-offset:9px}}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap bar">
+    <div><a href="#accueil" class="logo">Micro <span>Math</span></a><p class="pub">Mathématiques · enseignement primaire · Dar Ouma</p></div>
+    <nav>
+      <a href="#accueil" id="nav-accueil">Accueil</a>
+      <a href="#adulte" id="nav-adulte">Espace adulte</a>
+      <a href="#profils" id="chip"><span class="av" id="chip-av">?</span><span id="chip-name">Qui joue ?</span><span class="xpchip" id="chip-xp"></span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="v-accueil" class="band hide"><div class="wrap">
+    <h2 id="hello">Choisis ton année</h2>
+    <p class="sub">Six manuels, de la 1re à la 6e année du primaire. Chaque leçon : l'essentiel à retenir, puis des exercices corrigés tout de suite.</p>
+    <div class="covers" id="covers"></div>
+    <div class="homegrid">
+      <div class="paper" id="daily"></div>
+      <div>
+        <div class="stats">
+          <div class="stat"><b id="s-xp">0</b><span id="s-lvl">points · niveau 1</span><div class="lvl"><i id="s-bar"></i></div></div>
+          <div class="stat"><b id="s-streak">0</b><span>jours d'affilée</span></div>
+          <div class="stat"><b id="s-stars">0</b><span>étoiles gagnées</span></div>
+        </div>
+        <p class="note" style="margin-top:12px">Une bonne réponse rapporte 10 points, une leçon sans faute 5 de plus, le défi du jour 20. Trois étoiles pour un sans-faute.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="v-level" class="hide">
+    <div class="lvhead band"><div class="wrap">
+      <h2 id="lv-title"></h2>
+      <p class="sub" id="lv-sub"></p>
+      <div class="act" id="lv-act">
+        <p><b>Version découverte :</b> l'unité I est gratuite. Entre le code imprimé dans ton manuel Micro Math pour ouvrir toute l'année.</p>
+        <form class="row" id="act-form"><input type="text" id="act-code" placeholder="MM-CE2-AB3K-7QXT" autocomplete="off" aria-label="Code du manuel"><button>Activer</button></form>
+        <p class="fb" id="act-fb" aria-live="polite"></p>
+      </div>
+      <div class="jump" id="lv-jump"></div>
+    </div></div>
+    <div class="band"><div class="wrap" id="lv-units"></div></div>
+  </section>
+
+  <section id="v-lesson" class="band hide"><div class="wrap lesson">
+    <button class="ghost" id="back">← Retour au chemin</button>
+    <div class="paper" style="margin-top:16px" id="lesson-box"></div>
+  </div></section>
+
+  <section id="v-profils" class="band hide"><div class="wrap">
+    <h2>Qui joue aujourd'hui ?</h2>
+    <p class="sub">Chaque enfant a son profil, son année, ses points et ses étoiles. Les profils restent sur cet appareil.</p>
+    <div class="kids" id="kids"></div>
+    <form class="newkid hide" id="newkid">
+      <label for="kid-name">Prénom</label>
+      <input type="text" id="kid-name" maxlength="20" autocomplete="off">
+      <label for="kid-level">Année</label>
+      <select id="kid-level"></select>
+      <span style="font-weight:600">Couleur</span>
+      <div class="sw" id="swatches" role="group" aria-label="Couleur"></div>
+      <div class="row"><button type="submit">Créer le profil</button><button type="button" class="ghost" id="kid-cancel">Annuler</button></div>
+    </form>
+    <p class="note" style="margin-top:18px">Pour modifier ou supprimer un profil, passe par l'espace adulte.</p>
+  </div></section>
+
+  <section id="v-adulte" class="band hide"><div class="wrap">
+    <div id="gate" class="gate paper">
+      <h2>Espace adulte</h2>
+      <p class="sub" id="gate-msg">Cet espace est réservé aux parents et aux enseignants.</p>
+      <form id="gate-form" class="row">
+        <input type="password" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Code parent" placeholder="••••">
+        <input type="password" id="pin2" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Confirmer le code" placeholder="Confirmer" class="hide">
+        <button type="submit" id="gate-btn">Entrer</button>
+      </form>
+      <p class="fb" id="gate-fb"></p>
+      <p><button class="link" id="forgot" type="button">Code oublié ?</button></p>
+    </div>
+
+    <div id="adult" class="hide">
+      <div class="bar" style="margin-bottom:14px">
+        <h2>Espace adulte</h2>
+        <button class="ghost" id="lock">Verrouiller et quitter</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="suivi" aria-selected="true">Suivi des enfants</button>
+        <button role="tab" data-tab="regles" aria-selected="false">Règles et contrôle</button>
+        <button role="tab" data-tab="manuels" aria-selected="false" class="hide">Codes des manuels</button>
+        <button role="tab" data-tab="ajout" aria-selected="false">Ajouter une leçon</button>
+      </div>
+      <div class="kidpick" id="kidpick"></div>
+
+      <div id="tab-suivi" class="tabp"></div>
+
+      <div id="tab-regles" class="tabp hide"></div>
+      <div id="tab-manuels" class="tabp hide"></div>
+
+      <div id="tab-ajout" class="tabp hide">
+        <p class="sub">Photographie une page de notes, laisse Claude la transcrire, corrige le texte, puis ajoute la leçon au chemin de l'année choisie.</p>
+        <div class="split">
+          <div style="display:grid;gap:16px">
+            <label class="drop" id="drop" for="photo">
+              <img id="ph-img" class="hide" alt="Aperçu du manuscrit">
+              <span id="ph-txt" class="hand" style="font-size:28px">Dépose une photo de tes notes<br>ou clique pour la choisir</span>
+              <input type="file" id="photo" accept="image/*" class="hide">
+            </label>
+            <div class="row"><button id="transcribe" disabled>Transcrire avec Claude</button><span id="tr-msg" class="note"></span></div>
+            <div class="guide">
+              <b>Le format d'une leçon</b>
+              <ul>
+                <li><code># Titre</code> commence une leçon</li>
+                <li>Les lignes simples forment le « Je retiens ». Une ligne qui commence par <code>Exemple</code> est surlignée.</li>
+                <li><code>? 2 + 3 × 4 → 14</code> question à réponse libre</li>
+                <li><code>? 1/2 = ? [*2/4] [2/3] [3/5]</code> QCM, l'étoile marque la bonne réponse</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="row" style="margin-bottom:10px"><label for="ad-level" style="font-weight:600">Année :</label><select id="ad-level"></select></div>
+            <label for="src" class="kicker">Texte de la leçon</label>
+            <textarea id="src" spellcheck="false"></textarea>
+            <div class="row" style="margin-top:12px">
+              <button id="save">Ajouter au chemin</button>
+              <button class="ghost" id="try">Essayer</button>
+              <button class="ghost" id="copy">Copier le texte</button>
+            </div>
+            <p class="fb" id="save-msg"></p>
+            <div class="prev" id="preview"></div>
+            <div class="mylist" id="mylist"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="v-pause" class="band hide"><div class="wrap">
+    <div class="paper pausebox">
+      <div class="row" style="gap:20px;align-items:center">
+        <span id="pause-mina"></span>
+        <div><h2 id="pause-title">C'est l'heure de la pause !</h2><p class="sub" id="pause-msg" style="margin:6px 0 0"></p></div>
+      </div>
+      <div class="row" style="margin-top:18px"><a class="btnlink" href="#adulte">Un adulte peut débloquer</a><a class="btnlink ghost" href="#profils">Changer de profil</a></div>
+    </div>
+  </div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p><b>Micro Math</b> · Mathématiques, enseignement primaire de la 1re à la 6e année · Adapté au programme marocain.</p>
+  <p>Auteurs : équipe d'inspecteurs pédagogiques et de professeurs. Éditeur : Dar Ouma.</p>
+  <p>© 2025 Dar Ouma. Tous droits réservés. Toute reproduction ou diffusion, même partielle, du contenu de ce site est interdite sans l'autorisation écrite de l'éditeur.</p>
+</div></footer>
+
+<script>
+{
+/*DATA*/
+/*GEN*/
+/*APP*/
+}
+</script>
+</body>
+</html>
