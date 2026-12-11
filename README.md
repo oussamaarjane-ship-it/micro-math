@@ -16,3 +16,7 @@ Site d'entraînement de la collection **Micro Math** : mathématiques de l'ensei
 Hébergé avec GitHub Pages. Pour un nom de domaine personnalisé, ajouter un fichier `CNAME` contenant le domaine (ex. `micromath.ma`) et configurer le DNS chez le registraire.
 
 © 2025 Dar Ouma. Tous droits réservés. Toute reproduction ou diffusion, même partielle, est interdite sans l'autorisation écrite de l'éditeur.
+
+## QR codes
+
+`python3 outils/qr.py https://votre-domaine` génère un QR code par année (dossier `qr/`, PNG + planche PDF A4). Chaque QR ouvre directement l'année : `https://votre-domaine/#ce2`.
