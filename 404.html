@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Micro Math</title>
+<base href="/">
+<meta name="description" content="Micro Math : exercices de mathématiques gratuits pour l'école primaire au Maroc, de la 1re à la 6e année (CP, CE1, CE2, CM1, CM2, 6e). Leçons, questions lues à voix haute, suivi parental. Collection Micro, Les Juniors.">
+<link rel="canonical" href="https://micromath.ma/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Micro Math">
+<meta property="og:locale" content="fr_MA">
+<meta property="og:title" content="Micro Math">
+<meta property="og:description" content="Micro Math : exercices de mathématiques gratuits pour l'école primaire au Maroc, de la 1re à la 6e année (CP, CE1, CE2, CM1, CM2, 6e). Leçons, questions lues à voix haute, suivi parental. Collection Micro, Les Juniors.">
+<meta property="og:url" content="https://micromath.ma/">
+<meta property="og:image" content="https://micromath.ma/logo-micro.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Micro Math", "url": "https://micromath.ma/", "inLanguage": "fr-MA", "description": "Micro Math : exercices de mathématiques gratuits pour l'école primaire au Maroc, de la 1re à la 6e année (CP, CE1, CE2, CM1, CM2, 6e). Leçons, questions lues à voix haute, suivi parental. Collection Micro, Les Juniors.", "publisher": {"@type": "Organization", "name": "Les Juniors, Édition et Diffusion", "logo": "https://micromath.ma/logo-micro.png"}}</script>
+<link rel="icon" type="image/svg+xml" href="logo-micro.svg">
+<link rel="apple-touch-icon" href="logo-micro.png">
+<meta name="claude:search" content="Micro Math est le site de la collection de manuels de mathématiques pour l'enseignement primaire, de la 1re à la 6e année, adaptée au programme marocain. Chaque enfant a son profil, suit le chemin des leçons de son niveau unité par unité, lit l'essentiel « Je retiens » puis s'entraîne avec des exercices corrigés, gagne des points, des étoiles et une série de jours. Un espace adulte transforme une photo de notes manuscrites en leçon. Le style rappelle un cahier d'écolier, encre bleue et surligneur jaune, avec une mascotte crayon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful learning for children aged 6 to 12, clear and encouraging, never punishing
+   IDEA the Micro Math textbooks turned into a game: each level is a coloured book cover, each lesson a stone on a notebook path
+   PICTURE the six level covers on the home page; inside a level, the winding path of lesson stones with Mina the pencil beside the next one
+   COLOUR bic-blue band #1b2fa6, white paper, highlighter #ffe94d, red margin #e0343f, one colour per level
+   TYPE Caveat (handwriting) for titles, questions and numbers + Lexend for reading
+   LAYOUT blue band with title and child chip; content below on a 1240px column; phone stacks everything in one column */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fb,#0c1129);--paper:light-dark(#fff,#161d3f);--ink:light-dark(#141a3a,#e9ecff);--soft:light-dark(#5a628a,#a6aed6);--blue:#1b2fa6;--blue2:light-dark(#1b2fa6,#9fb0ff);--band:light-dark(#1b2fa6,#101a66);--line:light-dark(#c9d3f5,#2a3468);--lock:light-dark(#dfe3f2,#262e57);--red:#e0343f;--hl:#ffe94d;--ok:light-dark(#127a4a,#5fd69a);--lv:#1b2fa6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff;padding-bottom:18px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-content:space-between}
+.logo{font:700 clamp(36px,5vw,52px)/1.05 Caveat,cursive;margin:0;color:#fff;text-decoration:none}
+.logo span{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 88%,transparent 88%);padding:0 4px}
+.brand{display:flex;align-items:center;gap:14px}
+.mlogo{height:clamp(64px,8vw,92px);width:auto;flex:none}
+.fjun{display:inline-block;margin-bottom:10px}
+.fjun img{height:90px;width:auto;display:block}
+.edlogo{height:clamp(56px,7vw,84px);width:auto;border-radius:12px;border:2px solid #ffffff55;flex:none}
+.pub{font-size:13px;opacity:.85;margin:2px 0 0}
+nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav a{color:#fff;text-decoration:none;padding:6px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid #ffffff55}
+nav a[aria-current=page]{background:#fff;color:var(--blue);border-color:#fff;font-weight:600}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.av{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;font:700 22px/1 Caveat,cursive;color:#fff;flex:none;border:2px solid #fff}
+.xpchip{font:700 22px/1 Caveat,cursive;white-space:nowrap}
+.paper{background:var(--paper);color:var(--ink);border-radius:16px;position:relative;padding:22px 22px 22px 72px;box-shadow:0 3px 0 #0002}
+.paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:56px;border-radius:16px 0 0 16px;background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 8px),repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 32px)}
+.paper::after{content:"";position:absolute;left:56px;top:0;bottom:0;width:2px;background:var(--red)}
+.kicker{color:var(--soft);font-size:14px;margin:0 0 4px}
+.qbig{font:700 clamp(30px,4.2vw,50px)/1.1 Caveat,cursive;margin:4px 0 14px;color:var(--blue2);overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text],select,textarea{font:16px Lexend,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+input.ans{width:11em;font:700 26px Caveat,cursive}
+button{font:600 16px Lexend,sans-serif;min-height:44px;padding:10px 20px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer;box-shadow:0 3px 0 #0b1660}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #0b1660}
+button:disabled{opacity:.5;cursor:default}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+button.opt{background:var(--bg);color:var(--ink);border:2px solid var(--line);font:700 26px Caveat,cursive;padding:6px 20px;box-shadow:0 3px 0 var(--line)}
+button.opt.good{background:var(--hl);color:#141a3a;border-color:#d9c200}
+button.opt.bad{border-color:var(--red);color:var(--red)}
+.qline{display:flex;gap:12px;align-items:flex-start}
+.qline .qbig{flex:1}
+button.say{flex:none;width:56px;height:56px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--hl);color:#141a3a;box-shadow:0 4px 0 #b39d00;margin-top:4px}
+button.say.small{width:40px;height:40px;vertical-align:middle;margin:0 0 10px 6px;box-shadow:0 3px 0 #b39d00}
+button.say.small svg{width:20px;height:20px}
+.fb{min-height:1.6em;margin:12px 0 0;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.pic{background:#fff;border-radius:12px;border:1.5px solid var(--line);padding:10px;margin:0 0 14px;max-width:420px}
+.pic svg{display:block;width:100%;height:auto;max-height:260px}
+table.dt{border-collapse:collapse;margin:0 0 14px;background:var(--paper);font-size:15px}
+.dt th,.dt td{border:1.5px solid var(--line);padding:6px 12px;text-align:center;font-variant-numeric:tabular-nums}
+.dt thead th{background:color-mix(in srgb,var(--lv) 14%,transparent)}
+.scroll{overflow-x:auto}
+h2{font:700 clamp(32px,3.6vw,46px)/1.05 Caveat,cursive;margin:0 0 4px}
+h3{font:700 30px/1.1 Caveat,cursive;margin:0}
+.sub{color:var(--soft);margin:0 0 18px}
+/* home */
+.covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cover{all:unset;box-sizing:border-box;cursor:pointer;border-radius:10px 18px 18px 10px;min-height:200px;padding:18px 18px 16px 30px;color:#fff;background:var(--c);position:relative;display:flex;flex-direction:column;gap:6px;box-shadow:inset 10px 0 0 #0003,0 6px 0 color-mix(in srgb,var(--c) 55%,#000);overflow:hidden}
+.cover:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
+.cover:hover{filter:brightness(1.07)}
+.cover .lv{font:700 64px/0.9 Caveat,cursive}
+.cover .nm{font-weight:600;font-size:18px}
+.cover small{opacity:.9;font-size:13px}
+.cover .bg{position:absolute;right:-6px;bottom:-26px;font:700 150px/1 Caveat,cursive;opacity:.16;pointer-events:none}
+.cover .meter{margin-top:auto;height:8px;border-radius:9px;background:#ffffff40;overflow:hidden}
+.cover .meter i{display:block;height:100%;background:var(--hl)}
+.cover .mine{position:absolute;top:12px;right:12px;background:var(--hl);color:#141a3a;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px}
+.homegrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:26px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px}
+.stat b{display:block;font:700 40px/1 Caveat,cursive;white-space:nowrap}
+.stat span{font-size:13px;color:var(--soft)}
+.lvl{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}
+.lvl i{display:block;height:100%;background:var(--hl)}
+/* level */
+.lvhead{background:var(--lv);color:#fff}
+.lvhead .sub{color:#ffffffd0;margin:4px 0 0}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.jump a{color:#fff;border:1.5px solid #ffffff66;border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+.unit{margin:0 auto 26px;max-width:640px}
+.unit-h{display:flex;align-items:baseline;gap:12px;border-bottom:3px solid var(--lv);padding-bottom:4px;margin-bottom:12px}
+.unit-h small{color:var(--soft)}
+.path{display:grid;gap:4px}
+.stone{justify-self:center;transform:translateX(calc(var(--x) * min(1.6vw,11px)));display:grid;justify-items:center;gap:3px;position:relative;width:min(220px,70vw)}
+.node{width:84px;height:78px;border-radius:50%;display:grid;place-items:center;font:700 32px/1 Caveat,cursive;color:#fff;background:var(--lv);box-shadow:0 7px 0 color-mix(in srgb,var(--lv) 60%,#000);padding:0}
+.node.ev{border-radius:18px;background:#f2b705;color:#141a3a;box-shadow:0 7px 0 #a37a00}
+.node.todo{background:var(--lock);color:var(--soft);box-shadow:0 7px 0 color-mix(in srgb,var(--lock) 70%,#000)}
+.node.next{width:100px;height:92px;outline:6px solid color-mix(in srgb,var(--lv) 30%,transparent);outline-offset:4px;background:var(--lv);color:#fff}
+.stone .lab{font-weight:600;font-size:14px;text-align:center;line-height:1.25}
+.stone .lab small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.stars{display:flex;gap:2px;height:22px}
+.stars svg{width:22px;height:22px}
+.bubble{position:absolute;left:calc(50% + 62px);top:0;display:flex;align-items:center;gap:6px;width:max-content}
+.bubble span{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:4px 10px;font:700 22px/1.1 Caveat,cursive}
+/* lesson */
+.lesson{max-width:860px;margin:0 auto}
+.idea p{margin:0 0 10px;font-size:18px}
+.idea .ex{font:700 28px/1.25 Caveat,cursive;color:var(--blue2);background:linear-gradient(transparent 60%,color-mix(in srgb,var(--hl) 70%,transparent) 60%)}
+.retiens{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:2px 12px;border-radius:999px;margin-bottom:10px}
+.dots{display:flex;gap:6px;margin:12px 0 16px}
+.dots i{flex:1;max-width:60px;height:10px;border-radius:9px;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.no{background:var(--red)}.dots i.cur{background:var(--blue2)}
+.end{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.end .stars{height:52px}.end .stars svg{width:52px;height:52px}
+.xp{font:700 30px Caveat,cursive;color:var(--ok);margin:0}
+.unitlab{margin-left:6px;font-weight:600;color:var(--soft)}
+/* profiles */
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px;margin-top:8px}
+.kidwrap{position:relative}
+.kid{width:100%;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px 10px;display:grid;justify-items:center;gap:6px;color:var(--ink);box-shadow:none;font:600 18px Lexend,sans-serif}
+.av.big{width:84px;height:84px;font-size:52px;border:0;cursor:default}
+.kid .av{width:84px;height:84px;font-size:52px;border:0}
+.kid small{font-weight:400;color:var(--soft);font-size:13px}
+.kid.add{border-style:dashed}
+.kidwrap .del{position:absolute;top:6px;right:6px}
+.newkid{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px;margin-top:22px;max-width:620px;display:grid;gap:12px}
+.newkid label{font-weight:600}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;padding:0;box-shadow:none;border:3px solid transparent}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.del{background:var(--paper);color:var(--red);border:1.5px solid var(--red);box-shadow:none;padding:4px 10px;min-height:32px;font-size:13px}
+/* adult */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:20px;text-align:center;background:var(--paper);display:grid;gap:12px;place-items:center;min-height:200px;cursor:pointer}
+.drop img{max-width:100%;max-height:380px;border-radius:8px}
+.drop.over{border-color:var(--blue2)}
+textarea{width:100%;min-height:300px;font:15px/1.6 ui-monospace,Menlo,monospace;resize:vertical}
+.guide{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;font-size:15px}
+.guide code{background:var(--bg);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.guide ul{margin:6px 0 0;padding-left:20px}
+.prev{display:grid;gap:8px;margin-top:12px}
+.prev div,.mylist div{background:var(--paper);border-left:4px solid var(--blue2);padding:8px 12px;border-radius:6px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.mylist{display:grid;gap:8px;margin-top:18px}
+.note{font-size:13px;color:var(--soft)}
+.hand{font-family:Caveat,cursive;line-height:1.1}
+.fab{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:8;display:inline-flex;align-items:center;gap:4px;min-height:60px;padding:8px 20px 8px 12px;border-radius:999px;background:var(--hl);color:#141a3a;font:700 18px Lexend,sans-serif;box-shadow:0 4px 0 #b39d00,0 6px 18px #0003}
+.toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:9;max-width:calc(100% - 32px)}
+footer{padding-bottom:96px!important;border-top:3px solid var(--line);margin-top:20px;font-size:13px;color:var(--soft)}
+footer p{margin:0 0 6px;max-width:900px}
+footer b{color:var(--ink)}
+/* adult */
+.gate{max-width:520px;margin:0 auto}
+input[type=password]{font:700 28px Lexend,sans-serif;letter-spacing:.3em;width:7em;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;min-height:52px;text-align:center}
+button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-decoration:underline;padding:0;min-height:32px;font-weight:400}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:16px}
+.tabs button{background:none;color:var(--ink);box-shadow:none;border-radius:12px 12px 0 0;border:2px solid transparent;border-bottom:0;margin-bottom:-2px}
+.tabs button[aria-selected=true]{background:var(--paper);border-color:var(--line);color:var(--blue2)}
+.kidpick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.kidpick button{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:none;display:inline-flex;gap:8px;align-items:center;padding:6px 14px 6px 6px}
+.kidpick button[aria-pressed=true]{border-color:var(--ink)}
+.kidpick .av{width:30px;height:30px;font-size:20px;border:0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.tile{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px}
+.tile b{display:block;font:700 38px/1 Caveat,cursive;white-space:nowrap}
+.tile span{font-size:13px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.box{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.box h3{font-size:26px;margin-bottom:8px}
+.days{display:grid;gap:6px}
+.days div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px}
+.days i{display:block;height:14px;border-radius:7px;background:var(--blue2);min-width:2px}
+.days em{font-style:normal;text-align:right;white-space:nowrap;color:var(--soft)}
+.days .lim{background:var(--red)}
+.list{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:14px}
+.list li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
+.list .stars{height:16px}.list .stars svg{width:16px;height:16px}
+.form{display:grid;gap:16px;max-width:640px}
+.field{display:grid;gap:6px}
+.field>label,.field>span{font-weight:600}
+.field small{color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 14px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.switch{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}
+.switch input{width:22px;height:22px}
+.danger{border-top:2px dashed var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+.danger button{background:var(--paper);color:var(--red);border:1.5px solid var(--red);box-shadow:none}
+.pausebox{max-width:720px;margin:0 auto}
+.btnlink{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600}
+.btnlink.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.act{background:#ffffff1f;border:1.5px solid #ffffff55;border-radius:16px;padding:12px 16px;margin-top:14px;max-width:720px}
+.act p{margin:0 0 8px}
+.act input{width:15em;text-transform:uppercase;background:#fff;color:#141a3a}
+.act button{background:var(--hl);color:#141a3a;box-shadow:0 3px 0 #b39d00}
+.act .fb{color:#fff;margin:6px 0 0}
+.node.lockd{background:var(--lock);color:var(--soft);box-shadow:0 7px 0 color-mix(in srgb,var(--lock) 70%,#000)}
+.cover.locked{filter:grayscale(.8);opacity:.6}
+@media(max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
+.hide{display:none!important}
+@media(max-width:900px){.covers{grid-template-columns:repeat(2,minmax(0,1fr))}.homegrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.covers{gap:12px}.cover{min-height:160px;padding:14px 12px 12px 24px}.cover .lv{font-size:48px}.cover .nm{font-size:15px}.paper{padding:18px 14px 18px 40px}.paper::before{width:26px}.paper::after{left:26px}.bubble{display:none}.end{grid-template-columns:minmax(0,1fr)}.stat{padding:10px}.stat b{font-size:30px}}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .4s ease-out}@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}.node.next{animation:breathe 2.2s ease-in-out infinite}@keyframes breathe{50%{outline-offset:9px}}}
+</style>
+</head>
+<body>
+<noscript><h1>Micro Math</h1><p>Micro Math : exercices de mathématiques gratuits pour l'école primaire au Maroc, de la 1re à la 6e année (CP, CE1, CE2, CM1, CM2, 6e). Leçons, questions lues à voix haute, suivi parental. Collection Micro, Les Juniors.</p></noscript>
+<header class="top band">
+  <div class="wrap bar">
+    <div class="brand"><img src="logo-micro-blanc.svg" alt="Collection Micro" class="mlogo" width="120" height="120"><div><a href="#accueil" class="logo">Micro <span>Math</span></a><p class="pub">Mathématiques · enseignement primaire · Les Juniors, Édition et Diffusion</p></div></div>
+    <nav>
+      <a href="#accueil" id="nav-accueil">Accueil</a>
+      <a href="#adulte" id="nav-adulte">Espace adulte</a>
+      <a href="#profils" id="chip"><span class="av" id="chip-av">?</span><span id="chip-name">Qui joue ?</span><span class="xpchip" id="chip-xp"></span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="v-accueil" class="band hide"><div class="wrap">
+    <h2 id="hello">Choisis ton année</h2>
+    <p class="sub">Six manuels, de la 1re à la 6e année du primaire. Chaque leçon : l'essentiel à retenir, puis des exercices corrigés tout de suite.</p>
+    <div class="covers" id="covers"></div>
+    <div class="homegrid">
+      <div class="paper" id="daily"></div>
+      <div>
+        <div class="stats">
+          <div class="stat"><b id="s-xp">0</b><span id="s-lvl">points · niveau 1</span><div class="lvl"><i id="s-bar"></i></div></div>
+          <div class="stat"><b id="s-streak">0</b><span>jours d'affilée</span></div>
+          <div class="stat"><b id="s-stars">0</b><span>étoiles gagnées</span></div>
+        </div>
+        <p class="note" style="margin-top:12px">Chaque leçon compte 10 questions. Une bonne réponse rapporte 10 points, une leçon sans faute 5 de plus, le défi du jour 20. Le bouton jaune lit la question à voix haute. Trois étoiles pour un sans-faute.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="v-level" class="hide">
+    <div class="lvhead band"><div class="wrap">
+      <h2 id="lv-title"></h2>
+      <p class="sub" id="lv-sub"></p>
+      <div class="act" id="lv-act">
+        <p><b>Version découverte :</b> l'unité I est gratuite. Entre le code imprimé dans ton manuel Micro Math pour ouvrir toute l'année.</p>
+        <form class="row" id="act-form"><input type="text" id="act-code" placeholder="MM-CE2-AB3K-7QXT" autocomplete="off" aria-label="Code du manuel"><button>Activer</button></form>
+        <p class="fb" id="act-fb" aria-live="polite"></p>
+      </div>
+      <div class="jump" id="lv-jump"></div>
+    </div></div>
+    <div class="band"><div class="wrap" id="lv-units"></div></div>
+  </section>
+
+  <section id="v-lesson" class="band hide"><div class="wrap lesson">
+    <button class="ghost" id="back">← Retour au chemin</button>
+    <div class="paper" style="margin-top:16px" id="lesson-box"></div>
+  </div></section>
+
+  <section id="v-profils" class="band hide"><div class="wrap">
+    <h2>Qui joue aujourd'hui ?</h2>
+    <p class="sub">Chaque enfant a son profil, son année, ses points et ses étoiles. Les profils restent sur cet appareil.</p>
+    <div class="kids" id="kids"></div>
+    <form class="newkid hide" id="newkid">
+      <label for="kid-name">Prénom</label>
+      <input type="text" id="kid-name" maxlength="20" autocomplete="off">
+      <span style="font-weight:600">Photo de l'enfant (facultatif)</span>
+      <div class="row"><span class="av big" id="kid-photo-prev" style="background:var(--lock);color:var(--soft)">+</span><label class="btnlink ghost" for="kid-photo">Choisir ou prendre une photo</label><input type="file" id="kid-photo" accept="image/*" class="hide"><button type="button" class="ghost hide" id="kid-photo-del">Retirer</button></div>
+      <small class="note">La photo reste sur cet appareil, elle n'est envoyée nulle part.</small>
+      <label for="kid-level">Année</label>
+      <select id="kid-level"></select>
+      <span style="font-weight:600">Couleur</span>
+      <div class="sw" id="swatches" role="group" aria-label="Couleur"></div>
+      <div class="row"><button type="submit">Créer le profil</button><button type="button" class="ghost" id="kid-cancel">Annuler</button></div>
+    </form>
+    <p class="note" style="margin-top:18px">Pour modifier ou supprimer un profil, passe par l'espace adulte.</p>
+  </div></section>
+
+  <section id="v-adulte" class="band hide"><div class="wrap">
+    <div id="gate" class="gate paper">
+      <h2>Espace adulte</h2>
+      <p class="sub" id="gate-msg">Cet espace est réservé aux parents et aux enseignants.</p>
+      <form id="gate-form" class="row">
+        <input type="password" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Code parent" placeholder="••••">
+        <input type="password" id="pin2" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Confirmer le code" placeholder="Confirmer" class="hide">
+        <button type="submit" id="gate-btn">Entrer</button>
+      </form>
+      <p class="fb" id="gate-fb"></p>
+      <p><button class="link" id="forgot" type="button">Code oublié ?</button></p>
+    </div>
+
+    <div id="adult" class="hide">
+      <div class="bar" style="margin-bottom:14px">
+        <h2>Espace adulte</h2>
+        <button class="ghost" id="lock">Verrouiller et quitter</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="suivi" aria-selected="true">Suivi des enfants</button>
+        <button role="tab" data-tab="regles" aria-selected="false">Règles et contrôle</button>
+        <button role="tab" data-tab="manuels" aria-selected="false" class="hide">Codes des manuels</button>
+        <button role="tab" data-tab="ajout" aria-selected="false">Ajouter une leçon</button>
+      </div>
+      <div class="kidpick" id="kidpick"></div>
+
+      <div id="tab-suivi" class="tabp"></div>
+
+      <div id="tab-regles" class="tabp hide"></div>
+      <div id="tab-manuels" class="tabp hide"></div>
+
+      <div id="tab-ajout" class="tabp hide">
+        <p class="sub">Photographie une page de notes, laisse Claude la transcrire, corrige le texte, puis ajoute la leçon au chemin de l'année choisie.</p>
+        <div class="split">
+          <div style="display:grid;gap:16px">
+            <label class="drop" id="drop" for="photo">
+              <img id="ph-img" class="hide" alt="Aperçu du manuscrit">
+              <span id="ph-txt" class="hand" style="font-size:28px">Dépose une photo de tes notes<br>ou clique pour la choisir</span>
+              <input type="file" id="photo" accept="image/*" class="hide">
+            </label>
+            <div class="row"><button id="transcribe" disabled>Transcrire avec Claude</button><span id="tr-msg" class="note"></span></div>
+            <div class="guide">
+              <b>Le format d'une leçon</b>
+              <ul>
+                <li><code># Titre</code> commence une leçon</li>
+                <li>Les lignes simples forment le « Je retiens ». Une ligne qui commence par <code>Exemple</code> est surlignée.</li>
+                <li><code>? 2 + 3 × 4 → 14</code> question à réponse libre</li>
+                <li><code>? 1/2 = ? [*2/4] [2/3] [3/5]</code> QCM, l'étoile marque la bonne réponse</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="row" style="margin-bottom:10px"><label for="ad-level" style="font-weight:600">Année :</label><select id="ad-level"></select></div>
+            <label for="src" class="kicker">Texte de la leçon</label>
+            <textarea id="src" spellcheck="false"></textarea>
+            <div class="row" style="margin-top:12px">
+              <button id="save">Ajouter au chemin</button>
+              <button class="ghost" id="try">Essayer</button>
+              <button class="ghost" id="copy">Copier le texte</button>
+            </div>
+            <p class="fb" id="save-msg"></p>
+            <div class="prev" id="preview"></div>
+            <div class="mylist" id="mylist"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="v-pause" class="band hide"><div class="wrap">
+    <div class="paper pausebox">
+      <div class="row" style="gap:20px;align-items:center">
+        <span id="pause-mina"></span>
+        <div><h2 id="pause-title">C'est l'heure de la pause !</h2><p class="sub" id="pause-msg" style="margin:6px 0 0"></p></div>
+      </div>
+      <div class="row" style="margin-top:18px"><a class="btnlink" href="#adulte">Un adulte peut débloquer</a><a class="btnlink ghost" href="#profils">Changer de profil</a></div>
+    </div>
+  </div></section>
+</main>
+
+<button id="fab-back" class="fab hide" aria-label="Retour"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Retour</span></button>
+<footer class="band"><div class="wrap">
+  <div class="fjun"><img src="logo-juniors.png" alt="Les Juniors, Édition et Diffusion" width="480" height="327"></div>
+  <p><b>Micro Math</b> · Mathématiques, enseignement primaire de la 1re à la 6e année · Adapté au programme marocain.</p>
+  <p>Auteurs : équipe d'inspecteurs pédagogiques et de professeurs. Éditeur : Dar Ouma.</p>
+  <p>© 2025 Dar Ouma. Tous droits réservés. Toute reproduction ou diffusion, même partielle, du contenu de ce site est interdite sans l'autorisation écrite de l'éditeur.</p>
+</div></footer>
+
+<script>
+{
+/* Contenu des manuels Micro Math : niveaux, unités, leçons.
+   Chaque leçon : [n°, titre, générateur, je retiens, page du manuel]
+   Une évaluation : ['E', titre, 'eval' | 'evalS' | 'evalA', '', page] */
+const LEVELS = [
+{id:'cp', name:'1re année', short:'CP', color:'#e0343f', units:[
+ {u:'I', s:1, items:[
+  [1,'Classement des objets (couleur, forme, volume, longueur)','tri','On peut ranger ensemble les objets qui ont la même couleur, la même forme, la même taille ou la même longueur.',7],
+  [2,'Correspondance terme à terme','corresp','Pour savoir s\'il y a autant d\'objets, on relie chaque objet à un seul autre. S\'il en reste d\'un côté, ce côté en a plus.',12],
+  [3,'Les nombres de 1 à 5 : représentation, lecture, écriture','compte:5','Chaque nombre a un nom et un chiffre : 1 un, 2 deux, 3 trois, 4 quatre, 5 cinq.',17],
+  [4,'Comparaison et rangement des nombres de 1 à 5','cmp:5','Le signe < veut dire « plus petit que », le signe > « plus grand que ».\nExemple : 2 < 4 et 5 > 3',22],
+  ['E','Évaluation, soutien et enrichissement U.D 1','eval','',27]]},
+ {u:'II', s:1, items:[
+  [5,'Positionnement dans l\'espace','pos','Pour dire où se trouve un objet, on utilise : dans, sur, sous, au-dessus, au-dessous, devant, derrière, entre.',30],
+  [6,'Écritures additives de 1 à 5','add:5','Un nombre peut s\'écrire de plusieurs façons.\nExemple : 5 = 4 + 1 = 3 + 2',35],
+  [7,'Les nombres de 6 à 9 : représentation, lecture, écriture','compte:9','6 six, 7 sept, 8 huit, 9 neuf.\nExemple : 6 c\'est 5 et encore 1',40],
+  [8,'Comparaison et rangement des nombres de 1 à 9','cmp:9','Ranger dans l\'ordre croissant, c\'est aller du plus petit au plus grand.\nExemple : 2 < 5 < 8',45],
+  ['E','Évaluation, soutien et enrichissement U.D 2','eval','',50]]},
+ {u:'III', s:1, items:[
+  [9,'Calcul d\'une somme de deux nombres sans dépasser 9','add:9','Additionner, c\'est réunir deux quantités.\nExemple : 3 + 4 = 7, on lit « trois plus quatre égale sept »',53],
+  [10,'Comparaison des longueurs','long','Pour comparer deux longueurs, on place les objets côte à côte, en partant du même point.',58],
+  [11,'Les nombres 0 et 10 : représentation, lecture, écriture','compte:10','0 zéro : il n\'y a rien. 10 dix : c\'est 9 et encore 1, c\'est une dizaine.',63],
+  [12,'Comparaison et rangement des nombres de 0 à 10','cmp:10','0 est le plus petit nombre.\nExemple : 0 < 3 < 7 < 10',68],
+  ['E','Évaluation, soutien et enrichissement U.D 3','eval','',73],
+  ['E','Évaluation et soutien du 1er semestre','evalS','',76]]},
+ {u:'IV', s:2, items:[
+  [13,'Les nombres de 11 à 20 : représentation, lecture, écriture','num:20','12, c\'est 1 dizaine et 2 unités : 10 + 2. On lit « douze ».',80],
+  [14,'Comparaison et rangement des nombres de 0 à 20','cmp:20','On compare d\'abord les dizaines, puis les unités.\nExemple : 17 > 14',85],
+  [15,'Formes géométriques et classification des solides','formes:1','Le triangle a 3 côtés, le carré 4 côtés égaux, le rectangle 4 côtés, le cercle est rond.',90],
+  [16,'L\'addition des nombres de 0 à 20 : technique usuelle','add:20','On pose les unités sous les unités, les dizaines sous les dizaines, et on commence par les unités.\nExemple : 12 + 5 = 17',95],
+  ['E','Évaluation, soutien et enrichissement U.D 4','eval','',100]]},
+ {u:'V', s:2, items:[
+  [17,'Les nombres de 21 à 50 : représentation, lecture, écriture','num:50','Dans 34, il y a 3 dizaines et 4 unités : trente-quatre.',103],
+  [18,'Les nombres de 51 à 99 : représentation, lecture, écriture','num:99','Dans 73, il y a 7 dizaines et 3 unités : soixante-treize.',105],
+  [19,'Comparaison des nombres de 0 à 99','cmp:99','Le nombre qui a le plus de dizaines est le plus grand. Si les dizaines sont égales, on compare les unités.\nExemple : 58 < 62',108],
+  [20,'Utilisation de la règle : tracer une ligne entre deux points','regle:1','On pose la règle sur les deux points, on la tient bien et on trace d\'un seul trait.',110],
+  [21,'L\'addition des nombres de 0 à 99 sans retenue','add:99n','On additionne les unités, puis les dizaines.\nExemple : 34 + 25 = 59',113],
+  [22,'Mesure de masses : lourd, léger, aussi lourd que','balance','Sur une balance, le plateau le plus lourd descend. Si les plateaux sont au même niveau, les objets sont aussi lourds.',115],
+  [23,'L\'addition des nombres de 0 à 99 avec retenue (1)','add:99r','Quand les unités font 10 ou plus, on écrit les unités et on retient 1 dizaine.\nExemple : 27 + 15 = 42',118],
+  [24,'Classification des objets selon un critère','tri','Pour classer, on choisit un critère (couleur, forme, taille) et on met ensemble les objets qui se ressemblent.',120],
+  ['E','Évaluation, soutien et enrichissement U.D 5','eval','',123]]},
+ {u:'VI', s:2, items:[
+  [25,'L\'addition des nombres de 0 à 99 avec retenue (2)','add:99r','N\'oublie pas d\'ajouter la retenue aux dizaines.\nExemple : 48 + 36 = 84',126],
+  [26,'Le temps : le jour, la semaine, le mois, l\'année','cal:1','Une semaine a 7 jours. Une année a 12 mois.',128],
+  [27,'Vers la soustraction','sub:10','Soustraire, c\'est enlever.\nExemple : j\'ai 7 billes, j\'en donne 3, il m\'en reste 7 − 3 = 4',131],
+  [28,'Organisation et présentation des données dans un tableau','tableau:1','Un tableau range les informations en lignes et en colonnes. On lit la case où la ligne et la colonne se croisent.',133],
+  [29,'La soustraction sans retenue : la technique usuelle','sub:99n','On soustrait les unités, puis les dizaines.\nExemple : 58 − 23 = 35',136],
+  [30,'Figures géométriques : dessin sur quadrillage','quad:1','Sur un quadrillage, on repère une case par sa colonne (lettre) et sa ligne (nombre).',138],
+  [31,'Calcul de la différence de deux nombres sans retenue','sub:99n','La différence entre deux nombres, c\'est le résultat de la soustraction.\nExemple : 76 − 45 = 31',141],
+  [32,'L\'heure sans minutes','heure:1','Quand la grande aiguille est sur le 12, la petite aiguille indique l\'heure juste.',143],
+  ['E','Évaluation, soutien et enrichissement U.D 6','eval','',146],
+  ['E','Évaluation et soutien du 2e semestre','evalS','',149],
+  ['E','Activités de fin d\'année','evalA','',153]]}
+]},
+{id:'ce1', name:'2e année', short:'CE1', color:'#d9480f', units:[
+ {u:'I', s:1, items:[
+  [1,'Les nombres de 0 à 99','num:99','Un nombre à deux chiffres = dizaines et unités.\nExemple : 87 = 8 d et 7 u = 80 + 7, quatre-vingt-sept',12],
+  [2,'Le nombre 100 : la centaine','decomp:100','10 dizaines = 1 centaine = 100.\nExemple : 100 = 90 + 10 = 50 + 50',17],
+  [3,'Les figures planes simples','formes:1','Le carré, le rectangle, le triangle et le cercle sont des figures planes.',22],
+  [4,'Les nombres de 101 à 999','num:999','Un nombre à trois chiffres = centaines, dizaines et unités.\nExemple : 354 = 3 c + 5 d + 4 u',27],
+  ['E','Évaluation, soutien et enrichissement U.D 1','eval','',32]]},
+ {u:'II', s:1, items:[
+  [5,'Comparer et ranger les nombres de 0 à 999','cmp:999','On compare d\'abord les centaines, puis les dizaines, puis les unités.\nExemple : 482 > 467',37],
+  [6,'Mesurer des longueurs : le mètre, le centimètre','regle:2','1 m = 100 cm. On mesure avec une règle graduée en centimètres, en partant du 0.',42],
+  [7,'Technique de l\'addition sans et avec retenue de 0 à 999','add:999','On aligne les chiffres en colonnes (c, d, u) et on commence par les unités, sans oublier les retenues.\nExemple : 258 + 136 = 394',47],
+  [8,'Technique de la soustraction sans retenue de 0 à 999','sub:999n','On soustrait colonne par colonne en commençant par les unités.\nExemple : 587 − 243 = 344',52],
+  ['E','Évaluation, soutien et enrichissement U.D 2','eval','',57]]},
+ {u:'III', s:1, items:[
+  [9,'Mesurer une masse : g et kg','conv:mass1','1 kg = 1 000 g.\nExemple : 2 kg = 2 000 g',62],
+  [10,'Technique de la soustraction avec retenue','sub:999','Quand le chiffre du haut est plus petit, on ajoute 10 en haut et on retient 1 en bas dans la colonne suivante.\nExemple : 352 − 128 = 224',67],
+  [11,'La multiplication : additions répétées et écriture multiplicative','mulrep','Une addition répétée s\'écrit avec ×.\nExemple : 4 + 4 + 4 = 3 × 4 = 12',72],
+  [12,'Multiplier par 2, par 5 et par 10','mul:2,5,10','Multiplier par 10, c\'est ajouter un 0 à droite.\nExemple : 7 × 10 = 70 ; 6 × 5 = 30',77],
+  ['E','Évaluation, soutien et enrichissement U.D 3','eval','',82],
+  ['E','Activités d\'évaluation et de soutien du 1er semestre','evalS','',87]]},
+ {u:'IV', s:2, items:[
+  [13,'Multiplier par 3 et par 4','mul:3,4','Multiplier par 4, c\'est doubler deux fois.\nExemple : 6 × 4 = 12 + 12 = 24',92],
+  [14,'Se repérer et se déplacer sur un quadrillage','quad:2','Un trajet se code avec des flèches. Une case se repère par une lettre et un nombre, comme B3.',97],
+  [15,'Multiplier par 6 et par 7','mul:6,7','On peut s\'appuyer sur les tables connues.\nExemple : 7 × 6 = 7 × 5 + 7 = 42',102],
+  [16,'Résoudre des problèmes et utiliser des tableaux','prob:2','Je lis l\'énoncé, je cherche la question, je choisis l\'opération, je calcule et je rédige la réponse.',107],
+  ['E','Évaluation, soutien et enrichissement U.D 4','eval','',112]]},
+ {u:'V', s:2, items:[
+  [17,'Multiplier par 8 et par 9','mul:8,9','Astuce : 9 × n = 10 × n − n.\nExemple : 9 × 7 = 70 − 7 = 63',117],
+  [18,'L\'horloge numérique et analogique : 15, 30 et 45 minutes','heure:2','Un quart d\'heure = 15 min, une demi-heure = 30 min, trois quarts d\'heure = 45 min.',119],
+  [19,'Multiplication : technique usuelle','mulpose:2','On multiplie d\'abord les unités, puis les dizaines.\nExemple : 23 × 3 = 69',122],
+  [20,'Dessiner des frises','frise','Une frise est un motif qui se répète toujours dans le même ordre.',124],
+  [21,'Les solides','solides:1','Le cube, le pavé, la boule, le cylindre et le cône sont des solides.',127],
+  [22,'Mesurer la capacité : cl et l','conv:cap1','1 l = 100 cl.\nExemple : une bouteille de 1 l contient 100 cl',129],
+  [23,'Technique usuelle de la multiplication sans retenue de 0 à 999','mulpose:2','On multiplie chaque chiffre, des unités vers les centaines.\nExemple : 312 × 3 = 936',132],
+  [24,'Construire des formes géométriques : droite, segment et triangle','ligne','Un segment a deux extrémités. Une droite n\'a pas de fin. Un triangle est formé de 3 segments.',134],
+  ['E','Évaluation, soutien et enrichissement U.D 5','eval','',137]]},
+ {u:'VI', s:2, items:[
+  [25,'L\'addition, la soustraction et la multiplication (1)','ops:2','Pour bien calculer, on pose l\'opération en colonnes et on n\'oublie pas les retenues.',143],
+  [26,'Le temps : le jour, la semaine, le mois','cal:2','1 jour = 24 heures, 1 semaine = 7 jours, 1 an = 12 mois.',145],
+  [27,'L\'addition, la soustraction et la multiplication (2) de 0 à 999','ops:2','Je vérifie une soustraction par une addition.\nExemple : 500 − 175 = 325 car 325 + 175 = 500',148],
+  [28,'Utiliser la monnaie','monnaie:1','Au Maroc, on paie en dirhams (DH).\nExemple : 1 billet de 20 DH + 2 pièces de 5 DH = 30 DH',150],
+  [29,'L\'angle droit','angle:1','L\'angle droit est l\'angle du coin d\'un carré. On le vérifie avec l\'équerre.',153],
+  [30,'Lire et interpréter les données d\'un tableau','tableau:2','Pour répondre, on trouve la bonne ligne et la bonne colonne, puis on lit la case.',155],
+  [31,'Résoudre des problèmes','prob:2','Ajouter, retirer, partager ou répéter : je choisis l\'opération qui correspond à l\'histoire.',158],
+  [32,'Construire des figures géométriques','formes:2','Le carré a 4 côtés égaux et 4 angles droits. Le rectangle a 4 angles droits et ses côtés opposés égaux.',160],
+  ['E','Évaluation, soutien et enrichissement U.D 6','eval','',163],
+  ['E','Activités d\'évaluation et de soutien du 2e semestre','evalS','',168],
+  ['E','Activités de fin d\'année','evalA','',171]]}
+]},
+{id:'ce2', name:'3e année', short:'CE2', color:'#0f8a5f', units:[
+ {u:'I', s:1, items:[
+  [1,'Les nombres de 0 à 999 : lecture et écriture','num:999','On lit un nombre de gauche à droite : centaines, dizaines, unités.\nExemple : 897 = 8 c 9 d 7 u',10],
+  [1,'Les nombres de 0 à 999 : ordre et comparaison','cmp:999','Pour comparer, on regarde d\'abord les centaines.\nExemple : 712 > 698',12],
+  [2,'L\'addition des nombres de 0 à 999','add:999','On aligne les unités sous les unités et on additionne en commençant par la droite.\nExemple : 456 + 278 = 734',14],
+  [2,'La soustraction des nombres de 0 à 999','sub:999','On peut vérifier une soustraction avec une addition.\nExemple : 734 − 278 = 456',16],
+  [3,'Figures géométriques : droites perpendiculaires','droites','Deux droites perpendiculaires se coupent en formant 4 angles droits.',18],
+  [3,'Figures géométriques : droites parallèles','droites','Deux droites parallèles ne se coupent jamais, l\'écart entre elles reste le même.',20],
+  [4,'La multiplication par un nombre à un chiffre (0 à 999)','mulpose:3','On multiplie les unités, puis les dizaines, puis les centaines, en ajoutant les retenues.\nExemple : 127 × 4 = 508',22],
+  ['E','Évaluation et soutien de l\'unité 1','eval','',26]]},
+ {u:'II', s:1, items:[
+  [5,'Les mesures de longueurs : le mètre et ses sous-multiples','conv:len2','1 m = 10 dm = 100 cm = 1 000 mm.\nExemple : 3 m = 300 cm',28],
+  [6,'Les nombres de 0 à 9 999 : lecture et écriture','num:9999','Le 4e chiffre en partant de la droite est celui des unités de mille.\nExemple : 4 052 = quatre mille cinquante-deux',32],
+  [6,'Les nombres de 0 à 9 999 : ordre et comparaison','cmp:9999','On compare d\'abord les milliers, puis les centaines…\nExemple : 5 210 > 5 129',34],
+  [7,'Les angles','angle:2','Un angle peut être droit, aigu (plus petit que l\'angle droit) ou obtus (plus grand).',36],
+  [8,'Nombres de 0 à 9 999 : technique usuelle de l\'addition (1)','add:9999','Les retenues passent d\'une colonne à la suivante.\nExemple : 2 476 + 1 385 = 3 861',40],
+  [8,'Nombres de 0 à 9 999 : technique usuelle de l\'addition (2)','add:9999','On peut additionner plusieurs nombres à la fois en les alignant bien.',42],
+  ['E','Évaluation et soutien de l\'unité 2','eval','',44]]},
+ {u:'III', s:1, items:[
+  [9,'Les nombres de 0 à 9 999 : la soustraction posée sans retenue','sub:9999n','Chaque chiffre du haut est plus grand que celui du bas.\nExemple : 5 876 − 2 351 = 3 525',46],
+  [9,'Les nombres de 0 à 9 999 : la soustraction posée avec retenue','sub:9999','On ajoute 10 en haut et 1 en bas dans la colonne suivante.\nExemple : 6 302 − 2 457 = 3 845',48],
+  [10,'Organisation et présentation des données','graph:3','Un diagramme en barres permet de comparer des quantités d\'un seul coup d\'œil.',50],
+  [11,'Le temps : heures et durées','heure:3','1 h = 60 min. La petite aiguille donne les heures, la grande les minutes.',54],
+  [11,'Le temps : le calendrier','cal:3','Une année a 12 mois et 365 jours (366 les années bissextiles).',56],
+  [12,'Les nombres de 0 à 9 999 : technique de la multiplication','mulpose:3','On multiplie chaque chiffre par le multiplicateur, en ajoutant les retenues.\nExemple : 1 204 × 3 = 3 612',58],
+  [12,'Multiplication à 2 chiffres au multiplicateur','mulpose:4','On multiplie par les unités, puis par les dizaines (on décale d\'un rang), puis on additionne.\nExemple : 23 × 14 = 92 + 230 = 322',60],
+  ['E','Évaluation et soutien de l\'unité 3','eval','',62],
+  ['E','Évaluation et soutien du premier semestre','evalS','',64]]},
+ {u:'IV', s:2, items:[
+  [13,'Les partages : préparation à la division','partage','Partager en parts égales, c\'est chercher combien chacun reçoit.\nExemple : 12 bonbons pour 3 enfants : 4 chacun',68],
+  [14,'Périmètre du carré et du rectangle','perim:1','Périmètre du carré = côté × 4. Périmètre du rectangle = (longueur + largeur) × 2.',72],
+  [15,'Division : calcul du quotient exact','div:3','Diviser, c\'est chercher combien de fois un nombre est contenu dans un autre.\nExemple : 56 ÷ 7 = 8 car 7 × 8 = 56',76],
+  [16,'Les fractions','frac:1','Une fraction indique des parts égales : le dénominateur (en bas) dit en combien de parts on coupe, le numérateur (en haut) combien on en prend.',80],
+  ['E','Évaluation et soutien de l\'unité 4','eval','',84]]},
+ {u:'V', s:2, items:[
+  [17,'Mesure des masses : les sous-multiples du kg','conv:mass2','1 kg = 10 hg = 100 dag = 1 000 g.\nExemple : 3 kg = 3 000 g',86],
+  [18,'Lecture et interprétation de données pour résoudre un problème','tableau:3','On cherche dans le tableau les nombres utiles, puis on calcule.',88],
+  [19,'Les fractions : comparaison et rangement','fraccmp:1','Avec le même dénominateur, la plus grande fraction est celle qui a le plus grand numérateur.\nExemple : 3/8 < 5/8',90],
+  [20,'Cubes et pavés droits','solides:2','Le cube et le pavé ont 6 faces, 12 arêtes et 8 sommets. Les faces du cube sont des carrés.',92],
+  [21,'L\'addition des fractions','fracadd:1','Avec le même dénominateur, on additionne les numérateurs.\nExemple : 2/7 + 3/7 = 5/7',94],
+  [22,'Mesure des masses : multiples et sous-multiples du kg','conv:mass3','1 t = 10 q = 1 000 kg ; 1 kg = 1 000 g.\nExemple : 2 t = 2 000 kg',96],
+  [23,'Les triangles','triangles','Triangle équilatéral : 3 côtés égaux. Isocèle : 2 côtés égaux. Rectangle : un angle droit.',98],
+  [24,'Mesure des longueurs : le mètre, ses multiples et sous-multiples','conv:len3','km, hm, dam, m, dm, cm, mm : chaque unité vaut 10 fois la suivante.\nExemple : 1 km = 1 000 m',100],
+  ['E','Évaluation et soutien de l\'unité 5','eval','',102]]},
+ {u:'VI', s:2, items:[
+  [25,'Soustraction des fractions','fracsub:1','Avec le même dénominateur, on soustrait les numérateurs.\nExemple : 7/9 − 4/9 = 3/9',104],
+  [26,'Axe de symétrie','sym','Un axe de symétrie partage une figure en deux parties qui se superposent quand on plie.',106],
+  [27,'Division par un nombre à un seul chiffre','div:3','On divise de gauche à droite et on vérifie : dividende = diviseur × quotient + reste.\nExemple : 84 ÷ 4 = 21',108],
+  [28,'Mesure de contenances','conv:cap2','1 l = 10 dl = 100 cl = 1 000 ml.\nExemple : 2 l = 200 cl',110],
+  [29,'Vers la proportionnalité : les relations numériques','prop:1','Si 1 cahier coûte 6 DH, 3 cahiers coûtent 3 fois plus : 18 DH.',112],
+  [30,'Le cercle et le disque','cercle:1','Le diamètre vaut 2 fois le rayon. Le cercle est la ligne, le disque est la surface à l\'intérieur.',114],
+  [31,'Présentation de la proportionnalité : tableau de nombres proportionnels','prop:1','Dans un tableau de proportionnalité, on passe d\'une ligne à l\'autre en multipliant toujours par le même nombre.',116],
+  [32,'Mesure de longueurs, de masses et de contenances','conv:mix','Pour convertir, on utilise le tableau des unités et on place un chiffre par colonne.',118],
+  ['E','Évaluation et soutien de l\'unité 6','eval','',120],
+  ['E','Évaluation et soutien du 2e semestre','evalS','',123]]}
+]},
+{id:'cm1', name:'4e année', short:'CM1', color:'#0077b6', units:[
+ {u:'I', s:1, items:[
+  [1,'Les nombres de 0 à 9 999','num:9999','Un nombre à 4 chiffres : unités de mille, centaines, dizaines, unités.\nExemple : 3 654 = trois mille six cent cinquante-quatre',null],
+  [2,'Quadrilatères usuels','formes:3','Un quadrilatère a 4 côtés, 4 sommets et 4 angles. Carré, rectangle, losange et parallélogramme sont des quadrilatères particuliers.',null],
+  [3,'Les nombres de 0 à 999 999','num:999999','Les grands nombres se lisent par classes de 3 chiffres.\nExemple : 514 068 = cinq cent quatorze mille soixante-huit',20],
+  [3,'Comparer les nombres de 0 à 999 999','cmp:999999','Le nombre qui a le plus de chiffres est le plus grand. S\'ils ont autant de chiffres, on compare chiffre à chiffre en partant de la gauche.\nExemple : 275 000 > 255 900',22],
+  [4,'Organisation et traitement des données (1)','graph:4','On peut représenter des données par un tableau, un diagramme en barres ou une courbe.',24],
+  ['E','Évaluation et soutien de l\'unité 1','eval','',null]]},
+ {u:'II', s:1, items:[
+  [5,'Technique usuelle de l\'addition et de la soustraction','ops:4','On commence par les unités, puis les dizaines, et ainsi de suite, sans oublier les retenues.\nExemple : 26 875 + 24 746 = 51 621',32],
+  [6,'Mesure des aires : le mètre carré','aire:1','L\'aire mesure l\'étendue d\'une surface. On peut compter des carreaux ou utiliser le m².',36],
+  [7,'Les multiples et les diviseurs','multdiv','Un multiple de 8 est dans la table de 8 : 8, 16, 24… Les diviseurs de 20 sont 1, 2, 4, 5, 10 et 20.',40],
+  [8,'Les fractions (1)','frac:2','Une fraction a/b : on partage l\'unité en b parts égales et on en prend a.',null],
+  ['E','Évaluation et soutien de l\'unité 2','eval','',null]]},
+ {u:'III', s:1, items:[
+  [9,'Technique usuelle de multiplication des nombres de 0 à 999 999','mulpose:5','On multiplie par chaque chiffre du multiplicateur en décalant d\'un rang, puis on additionne.\nExemple : 245 × 32 = 7 840',null],
+  [10,'Les translations et les rotations','transl','Une translation fait glisser une figure sans la tourner. Une rotation la fait tourner autour d\'un point.',null],
+  [11,'Les fractions (2)','fraccmp:2','Une fraction est plus petite que 1 quand le numérateur est plus petit que le dénominateur.\nExemple : 3/4 < 1 < 5/4',null],
+  [12,'Mesure de masses (1)','conv:mass3','1 t = 10 q = 1 000 kg. Le tableau des unités aide à convertir.\nExemple : 6 045 g = 6 kg 45 g',null],
+  ['E','Évaluation et soutien de l\'unité 3','eval','',null],
+  ['E','Évaluation et soutien du 1er semestre','evalS','',null]]},
+ {u:'IV', s:2, items:[
+  [13,'La division (1)','div:4','Dividende = diviseur × quotient + reste, avec reste < diviseur.\nExemple : 157 = 12 × 13 + 1',74],
+  [14,'Organisation et traitement des données (2)','graph:4','Pour lire un diagramme, on regarde la hauteur de chaque barre sur l\'axe gradué.',78],
+  [15,'Les nombres décimaux (1)','dec:1','Un nombre décimal a une partie entière et une partie décimale séparées par une virgule.\nExemple : 3,25 = 3 unités, 2 dixièmes, 5 centièmes',82],
+  [16,'Aires du rectangle et du carré','aire:1','Aire du rectangle = longueur × largeur. Aire du carré = côté × côté.\nExemple : 14 m × 14 m = 196 m²',86],
+  ['E','Évaluation et soutien de l\'unité 4','eval','',90]]},
+ {u:'V', s:2, items:[
+  [17,'Les nombres décimaux (2)','deccmp','Pour comparer deux décimaux, on compare les parties entières, puis les dixièmes, puis les centièmes.\nExemple : 4,7 > 4,65',94],
+  [18,'Périmètres du carré, du rectangle et du triangle','perim:2','Le périmètre est la longueur du tour de la figure : on additionne les côtés.',96],
+  [19,'La division (2)','div:5','On divise en commençant par la gauche, chiffre par chiffre.\nExemple : 936 ÷ 4 = 234',98],
+  [20,'Présentation et traitement des données (3)','tableau:4','On lit, on compare et on calcule à partir des données d\'un tableau.',100],
+  [21,'Agrandissement - réduction','agrand:1','Agrandir, c\'est multiplier toutes les longueurs par le même nombre. Réduire, c\'est les diviser par le même nombre.',102],
+  [22,'Les fractions : addition et soustraction','fracadd:2','Pour additionner ou soustraire des fractions de même dénominateur, on calcule avec les numérateurs.\nExemple : 5/6 − 2/6 = 3/6',104],
+  [23,'Mesure de l\'aire du carré et du rectangle','aire:2','1 m² = 100 dm² = 10 000 cm². Dans le tableau des aires, il y a deux chiffres par colonne.',106],
+  [24,'Pyramide et prisme','solides:3','Une pyramide a une base et des faces triangulaires qui se rejoignent au sommet. Un prisme a deux bases identiques.',108],
+  ['E','Évaluation et soutien de l\'unité 5','eval','',110]]},
+ {u:'VI', s:2, items:[
+  [25,'La proportionnalité','prop:2','Deux grandeurs sont proportionnelles si on passe de l\'une à l\'autre en multipliant par un même nombre.',116],
+  [26,'Le cube et le parallélépipède','solfaces','Cube et parallélépipède : 6 faces, 12 arêtes, 8 sommets.',118],
+  [27,'Les nombres décimaux (3) : addition','decadd','On aligne les virgules les unes sous les autres, puis on additionne.\nExemple : 12,5 + 3,75 = 16,25',120],
+  [28,'Mesure de capacités','conv:cap3','1 hl = 100 l ; 1 l = 100 cl = 1 000 ml.\nExemple : 3 hl = 300 l',122],
+  [29,'Les nombres décimaux (4) : soustraction','decsub','On aligne les virgules et on complète avec des zéros si besoin.\nExemple : 8,4 − 2,75 = 5,65',124],
+  [30,'Mesure des distances sur un plan','echelle:1','L\'échelle indique combien représente 1 cm du plan dans la réalité.\nExemple : 1 cm pour 50 m',126],
+  [31,'Le cercle - le disque','cercle:1','Tous les points du cercle sont à la même distance du centre : c\'est le rayon. Diamètre = 2 × rayon.',128],
+  [32,'Le temps : lire l\'heure','heure:4','1 h = 60 min ; 1 min = 60 s. On lit l\'heure à la minute près.',130],
+  ['E','Évaluation et soutien de l\'unité 6','eval','',132],
+  ['E','Évaluation et soutien du 2e semestre','evalS','',136]]}
+]},
+{id:'cm2', name:'5e année', short:'CM2', color:'#7b2cbf', units:[
+ {u:'1', s:1, items:[
+  [1,'Les grands nombres','num:1e9','Les classes se lisent de gauche à droite : millions, mille, unités.\nExemple : 2 405 300 = deux millions quatre cent cinq mille trois cents',10],
+  [2,'Les angles','angle:3','Angle aigu < 90°, angle droit = 90°, angle obtus > 90°. On mesure un angle avec un rapporteur.',14],
+  [3,'Mesure de longueurs, de masses et d\'aires','conv:mix2','Longueurs et masses : un chiffre par colonne. Aires : deux chiffres par colonne.',18],
+  [4,'Entiers et décimaux : la somme et la différence','decaddsub','L\'addition est commutative et associative : on peut changer l\'ordre des termes. Pas la soustraction.',22],
+  ['E','Évaluation et soutien de l\'unité 1','eval','',26]]},
+ {u:'2', s:1, items:[
+  [5,'Les multiples et les diviseurs : divisibilité par 2, 3, 4, 5, 6 et 9','divis','Divisible par 2 : se termine par 0, 2, 4, 6, 8. Par 3 (ou 9) : la somme des chiffres est dans la table de 3 (ou 9). Par 5 : se termine par 0 ou 5.',30],
+  [6,'Les triangles','triangles','La somme des angles d\'un triangle est 180°. Il y a des triangles équilatéraux, isocèles et rectangles.',34],
+  [7,'Les quadrilatères : parallélogramme, trapèze, losange','formes:3','Parallélogramme : côtés opposés parallèles. Trapèze : deux côtés parallèles. Losange : 4 côtés égaux.',38],
+  [8,'Les nombres entiers : la division','div:5','Dans une division euclidienne : dividende = diviseur × quotient + reste.',42],
+  ['E','Évaluation et soutien de l\'unité 2','eval','',46]]},
+ {u:'3', s:1, items:[
+  [9,'Les nombres décimaux : le produit','decmul','On multiplie sans s\'occuper de la virgule, puis on place autant de chiffres après la virgule qu\'il y en a dans les deux facteurs.\nExemple : 2,5 × 1,2 = 3,00',50],
+  [10,'Les nombres décimaux : la division','decdiv','Pour diviser par 10, 100, 1 000, on déplace la virgule de 1, 2, 3 rangs vers la gauche.\nExemple : 45,6 ÷ 10 = 4,56',54],
+  [11,'Polygones (triangle, losange) : périmètre et aire','airepoly:1','Aire du triangle = base × hauteur ÷ 2. Aire du losange = grande diagonale × petite diagonale ÷ 2.',58],
+  [12,'Aires des polygones usuels : triangle, parallélogramme, losange, trapèze','airepoly:2','Parallélogramme : base × hauteur. Trapèze : (grande base + petite base) × hauteur ÷ 2.',62],
+  ['E','Évaluation et soutien de l\'unité 3','eval','',66],
+  ['E','Évaluation et soutien du 1er semestre','evalS','',68]]},
+ {u:'4', s:2, items:[
+  [13,'Les puissances 2 et 3 (carré et cube)','puiss','Le carré de 5 : 5² = 5 × 5 = 25. Le cube de 3 : 3³ = 3 × 3 × 3 = 27.',71],
+  [14,'Organisation et traitement des données (1)','graph:5','Un diagramme permet de comparer des données et de repérer la plus grande ou la plus petite.',75],
+  [15,'Le cercle et le disque : caractéristiques, périmètre, aire (1)','cercle:2','Périmètre du cercle = diamètre × 3,14.\nExemple : d = 10 cm, P = 31,4 cm',79],
+  [16,'Périmètre du cercle et aire du disque (2)','cercle:3','Aire du disque = rayon × rayon × 3,14.\nExemple : r = 2 cm, A = 12,56 cm²',83],
+  ['E','Évaluation et soutien de l\'unité 4','eval','',87]]},
+ {u:'5', s:2, items:[
+  [17,'Les fractions : produit et quotient','fracmul','Produit : on multiplie les numérateurs entre eux et les dénominateurs entre eux.\nExemple : 2/3 × 4/5 = 8/15',91],
+  [18,'Agrandissement et réduction des formes géométriques','agrand:2','Le coefficient d\'agrandissement est plus grand que 1, celui de réduction plus petit que 1.',93],
+  [19,'Mesure de durées : addition et soustraction des nombres sexagésimaux','sexa','1 h = 60 min. Quand on dépasse 60 min, on convertit en heures.\nExemple : 1 h 45 min + 30 min = 2 h 15 min',95],
+  [20,'Organisation et traitement des données (2)','moyenne','La moyenne = somme des valeurs ÷ nombre de valeurs.\nExemple : (12 + 14 + 16) ÷ 3 = 14',97],
+  [21,'Entiers et décimaux : le produit, caractéristiques et technique usuelle','decmul','Multiplier par 10, 100, 1 000, c\'est déplacer la virgule de 1, 2, 3 rangs vers la droite.\nExemple : 3,75 × 100 = 375',99],
+  [22,'La symétrie axiale et la translation','sym','Le symétrique d\'un point est à la même distance de l\'axe, de l\'autre côté, sur une perpendiculaire.',101],
+  [23,'Proportionnalité : coefficient, pourcentage','pct','Prendre 20 % d\'un nombre, c\'est le multiplier par 20 puis diviser par 100.\nExemple : 20 % de 150 = 30',103],
+  [24,'Unités agraires : conversion, ordre et comparaison','conv:agr','1 ha = 100 a = 10 000 ca. 1 a = 100 m², 1 ca = 1 m².',105],
+  ['E','Évaluation et soutien de l\'unité 5','eval','',107]]},
+ {u:'6', s:2, items:[
+  [25,'Parallélogramme et trapèze : périmètre et aire','airepoly:2','Aire du parallélogramme = base × hauteur. Aire du trapèze = (B + b) × h ÷ 2.',110],
+  [26,'Mesure de capacités','conv:cap3','1 hl = 100 l, 1 l = 1 000 ml. Un chiffre par colonne dans le tableau.',112],
+  [27,'Prisme droit et cylindre','solides:4','Le prisme droit a deux bases polygonales identiques ; le cylindre a deux bases en forme de disque.',114],
+  [28,'Organisation et traitement des données (3)','moyenne','Pour comparer deux séries, on peut comparer leurs moyennes.',116],
+  [29,'Les fractions : addition, soustraction, multiplication et division','fracops','Diviser par une fraction, c\'est multiplier par son inverse.\nExemple : 2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12',118],
+  [30,'Cylindre et prisme droit','solides:4','Le patron d\'un cylindre : un rectangle et deux disques.',120],
+  [31,'La proportionnalité : vitesse moyenne, échelle','vitesse','Vitesse moyenne = distance ÷ durée.\nExemple : 120 km en 2 h, v = 60 km/h',122],
+  [32,'Aire latérale et aire totale d\'un prisme droit et d\'un cylindre droit','airelat','Aire latérale = périmètre de la base × hauteur. Aire totale = aire latérale + aire des 2 bases.',124],
+  ['E','Évaluation et soutien de l\'unité 6','eval','',126],
+  ['E','Évaluation et soutien du 2e semestre','evalS','',128],
+  ['E','Activités de fin d\'année','evalA','',132]]}
+]},
+{id:'6e', name:'6e année', short:'6e', color:'#1b2fa6', units:[
+ {u:'1', s:1, items:[
+  [1,'Les nombres entiers naturels (millions, milliards)','num:1e12','Classes : milliards, millions, mille, unités.\nExemple : 3 000 000 000 = trois milliards',10],
+  [2,'Parallélisme et orthogonalité','droites','Deux droites perpendiculaires à une même droite sont parallèles entre elles.',14],
+  [3,'Capacité de stockage numérique, longueurs, masses et aires','conv:data','1 Ko = 1 000 octets, 1 Mo = 1 000 Ko, 1 Go = 1 000 Mo, 1 To = 1 000 Go.',18],
+  [4,'Les nombres décimaux : addition, soustraction et multiplication','decops','On aligne les virgules pour additionner et soustraire. Pour multiplier, on compte les chiffres après la virgule.',22],
+  ['E','Évaluation et soutien de l\'unité 1','eval','',26]]},
+ {u:'2', s:1, items:[
+  [5,'Multiples et diviseurs : divisibilité, nombres pairs, impairs et premiers','premier','Un nombre premier a exactement deux diviseurs : 1 et lui-même.\nExemple : 2, 3, 5, 7, 11, 13',30],
+  [6,'La division (1) : dividende et diviseur entiers ou décimaux','decdiv','Pour diviser par un décimal, on multiplie le dividende et le diviseur par 10, 100… pour rendre le diviseur entier.\nExemple : 7,5 ÷ 0,5 = 75 ÷ 5 = 15',34],
+  [7,'Périmètres et aires des polygones usuels','airepoly:2','Chaque polygone a sa formule d\'aire : rectangle L × l, triangle b × h ÷ 2, trapèze (B + b) × h ÷ 2.',38],
+  [8,'Entiers et décimaux : addition, soustraction et multiplication','decops','Une estimation (arrondi) permet de vérifier si un résultat est vraisemblable.',42],
+  ['E','Évaluation et soutien de l\'unité 2','eval','',46]]},
+ {u:'3', s:1, items:[
+  [9,'Unités de mesure de volume et de capacité (m³)','conv:vol','1 m³ = 1 000 dm³ ; 1 dm³ = 1 l. Dans le tableau des volumes : 3 chiffres par colonne.',50],
+  [10,'Le cube et le parallélépipède : le volume','volume:1','Volume du pavé = L × l × h. Volume du cube = c × c × c.\nExemple : 5 × 4 × 3 = 60 cm³',54],
+  [11,'Les fractions : addition, soustraction, multiplication et division','fracops','Pour additionner deux fractions, on les met au même dénominateur.\nExemple : 1/2 + 1/3 = 3/6 + 2/6 = 5/6',58],
+  [12,'Organisation et traitement des données (1)','moyenne','Moyenne, effectif, fréquence : des outils pour résumer une série de données.',62],
+  ['E','Évaluation et soutien de l\'unité 3','eval','',66],
+  ['E','Évaluation et soutien du 1er semestre','evalS','',70]]},
+ {u:'4', s:2, items:[
+  [13,'La proportionnalité (1) : le capital et le taux d\'intérêt','interet','Intérêt annuel = capital × taux ÷ 100.\nExemple : 2 000 DH à 5 % : 100 DH par an',74],
+  [14,'Les angles','angle:4','Deux angles complémentaires font 90°, deux angles supplémentaires font 180°.',78],
+  [15,'Constructions géométriques (1)','triangles','Pour construire un triangle, on utilise la règle, l\'équerre et le compas.',82],
+  [16,'La proportionnalité (2) : masse volumique et échelle','massevol','Masse volumique = masse ÷ volume. Échelle = distance sur le plan ÷ distance réelle.',86],
+  ['E','Évaluation et soutien de l\'unité 4','eval','',90]]},
+ {u:'5', s:2, items:[
+  [17,'La puissance 2 et la puissance 3','puiss','n² = n × n et n³ = n × n × n.\nExemple : 4² = 16 ; 2³ = 8',94],
+  [18,'La symétrie axiale','sym','La symétrie axiale conserve les longueurs, les angles et les aires.',96],
+  [19,'Constructions géométriques (2)','formes:3','Pour construire un quadrilatère, on vérifie les côtés, les angles droits et les côtés parallèles.',98],
+  [20,'Calcul du périmètre du cercle et de l\'aire du disque','cercle:3','P = 2 × r × 3,14 et A = r × r × 3,14.',100],
+  [21,'Les nombres sexagésimaux : addition et soustraction','sexa','On calcule séparément les heures, les minutes et les secondes, puis on convertit : 60 s = 1 min, 60 min = 1 h.',102],
+  [22,'Prisme droit et cylindre droit (1) : surface latérale et totale','airelat','Aire latérale du cylindre = 2 × r × 3,14 × h.',104],
+  [23,'Prisme droit et cylindre droit (2) : volume','volume:2','Volume = aire de la base × hauteur.',106],
+  [24,'Organisation et traitement des données (2)','graph:5','Un diagramme circulaire montre la part de chaque catégorie dans le tout.',108],
+  ['E','Évaluation et soutien de l\'unité 5','eval','',110]]},
+ {u:'6', s:2, items:[
+  [25,'La division (2) : la division euclidienne','diveu','a = b × q + r avec r < b.\nExemple : 250 = 12 × 20 + 10',114],
+  [26,'Prisme droit et cylindre droit : volume et capacité','volume:2','1 dm³ = 1 l. Un cylindre de 1 000 cm³ contient 1 litre.',116],
+  [27,'La relation entre les angles des figures géométriques usuelles','angle:4','Somme des angles : 180° dans un triangle, 360° dans un quadrilatère.',118],
+  [28,'Organisation et traitement des données (3)','moyenne','Une moyenne peut être un nombre décimal.',120],
+  [29,'La division (3) : quotient décimal exact et quotient approché','quotapp','Quotient approché à 0,1 près par défaut : on garde un chiffre après la virgule sans arrondir.\nExemple : 10 ÷ 3 ≈ 3,3',122],
+  [30,'Agrandissement et réduction, translation et glissement','agrand:2','Dans un agrandissement de coefficient k, les longueurs sont multipliées par k et les aires par k × k.',124],
+  [31,'La proportionnalité (3) : le pourcentage et la vitesse moyenne','pctv','Pourcentage : part ÷ total × 100. Vitesse = distance ÷ durée.',126],
+  [32,'Organisation et traitement des données (4)','tableau:6','On interprète un tableau pour comparer, calculer un total ou une moyenne.',128],
+  ['E','Évaluation et soutien de l\'unité 6','eval','',130],
+  ['E','Évaluation et soutien du 2e semestre','evalS','',134]]}
+]}
+];
+
+/* Générateurs d'exercices Micro Math.
+   Chaque générateur renvoie {q, a} (réponse libre) ou {q, opts:[{t,ok}]} (QCM),
+   avec éventuellement svg (dessin) ou html (tableau). */
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuf = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const NB = ' ';
+const fmt = n => { const s = String(Math.abs(n)); return (n < 0 ? '−' : '') + s.replace(/\B(?=(\d{3})+(?!\d))/g, NB); };
+const fmtD = (x, d = 3) => { const r = Math.round(x * 10 ** d) / 10 ** d; const [i, f] = String(Math.abs(r)).split('.'); return (r < 0 ? '−' : '') + fmt(+i) + (f ? ',' + f : ''); };
+const NAMES = ['Réda', 'Salma', 'Yassine', 'Imane', 'Amine', 'Nadia', 'Karim', 'Hiba', 'Omar', 'Sara', 'Ilyas', 'Aya'];
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+function mcq(q, good, bads, extra = {}) {
+  const seen = new Set([String(good)]); const opts = [{t: String(good), ok: true}];
+  for (const b of bads) { const s = String(b); if (!seen.has(s) && opts.length < 4) { seen.add(s); opts.push({t: s, ok: false}); } }
+  return {q, opts: shuf(opts), ...extra};
+}
+const free = (q, a, extra = {}) => ({q, a: String(a), ...extra});
+
+/* ---- nombres en lettres ---- */
+const U20 = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
+const T10 = ['','dix','vingt','trente','quarante','cinquante','soixante','soixante','quatre-vingt','quatre-vingt'];
+function w99(n, fin = true) {
+  if (n < 20) return U20[n];
+  const t = Math.floor(n / 10), u = n % 10;
+  if (t === 7 || t === 9) return T10[t] + (t === 7 && u === 1 ? ' et onze' : '-' + U20[10 + u]);
+  if (u === 0) return t === 8 ? (fin ? 'quatre-vingts' : 'quatre-vingt') : T10[t];
+  if (u === 1 && t !== 8) return T10[t] + ' et un';
+  return T10[t] + '-' + U20[u];
+}
+function w999(n, fin = true) {
+  const h = Math.floor(n / 100), r = n % 100;
+  const rest = r ? w99(r, fin) : '';
+  if (!h) return rest;
+  const c = h === 1 ? 'cent' : U20[h] + ' cent' + (!r && fin ? 's' : '');
+  return r ? c + ' ' + rest : c;
+}
+function words(n) {
+  if (n === 0) return 'zéro';
+  const parts = []; const G = [[1e9, 'milliard'], [1e6, 'million']];
+  for (const [v, name] of G) { const g = Math.floor(n / v) % 1000; if (g) parts.push(w999(g, true) + ' ' + name + (g > 1 ? 's' : '')); }
+  const th = Math.floor(n / 1000) % 1000; if (th) parts.push(th === 1 ? 'mille' : w999(th, false) + ' mille');
+  const u = n % 1000; if (u) parts.push(w999(u, true));
+  return parts.join(' ');
+}
+
+/* ---- petits dessins ---- */
+const COL = {rouge: '#e0343f', bleu: '#1b6fd1', vert: '#1f9d55', jaune: '#f2b705', violet: '#7b2cbf'};
+const svg = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-hidden="true">${body}</svg>`;
+function shapeSvg(kind, x, y, s, fill) {
+  const st = `fill="${fill}" stroke="#141a3a" stroke-width="2"`;
+  switch (kind) {
+    case 'carré': return `<rect x="${x - s}" y="${y - s}" width="${2 * s}" height="${2 * s}" ${st}/>`;
+    case 'rectangle': return `<rect x="${x - s * 1.5}" y="${y - s * .8}" width="${3 * s}" height="${1.6 * s}" ${st}/>`;
+    case 'triangle': return `<path d="M${x} ${y - s}L${x + s * 1.1} ${y + s * .9}L${x - s * 1.1} ${y + s * .9}Z" ${st}/>`;
+    case 'cercle': case 'rond': return `<circle cx="${x}" cy="${y}" r="${s}" ${st}/>`;
+    case 'losange': return `<path d="M${x} ${y - s * 1.2}L${x + s * .9} ${y}L${x} ${y + s * 1.2}L${x - s * .9} ${y}Z" ${st}/>`;
+    case 'parallélogramme': return `<path d="M${x - s * 1.5} ${y + s * .8}L${x - s * .7} ${y - s * .8}L${x + s * 1.5} ${y - s * .8}L${x + s * .7} ${y + s * .8}Z" ${st}/>`;
+    case 'trapèze': return `<path d="M${x - s * 1.6} ${y + s * .8}L${x - s * .7} ${y - s * .8}L${x + s * .7} ${y - s * .8}L${x + s * 1.6} ${y + s * .8}Z" ${st}/>`;
+  }
+  return '';
+}
+const dots = (n, color = '#f2b705', star = true) => { let b = ''; for (let i = 0; i < n; i++) { const x = 30 + (i % 5) * 52, y = 30 + Math.floor(i / 5) * 52; b += star ? `<path transform="translate(${x} ${y}) scale(1.4)" d="M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="${color}" stroke="#b38f00" stroke-width="1"/>` : `<circle cx="${x}" cy="${y}" r="15" fill="${color}"/>`; } return svg(270, 30 + Math.ceil(Math.max(n, 1) / 5) * 52, b); };
+
+function clock(h, m) {
+  let b = `<circle cx="100" cy="100" r="92" fill="#fff" stroke="#141a3a" stroke-width="5"/>`;
+  for (let i = 1; i <= 12; i++) { const a = i * Math.PI / 6; b += `<text x="${100 + 72 * Math.sin(a)}" y="${100 - 72 * Math.cos(a) + 7}" text-anchor="middle" font-size="20" font-family="Lexend,sans-serif" fill="#141a3a">${i}</text>`; }
+  for (let i = 0; i < 60; i++) { const a = i * Math.PI / 30, r1 = i % 5 ? 86 : 82; b += `<line x1="${100 + r1 * Math.sin(a)}" y1="${100 - r1 * Math.cos(a)}" x2="${100 + 90 * Math.sin(a)}" y2="${100 - 90 * Math.cos(a)}" stroke="#141a3a" stroke-width="${i % 5 ? 1 : 2.5}"/>`; }
+  const ah = ((h % 12) + m / 60) * Math.PI / 6, am = m * Math.PI / 30;
+  b += `<line x1="100" y1="100" x2="${100 + 45 * Math.sin(ah)}" y2="${100 - 45 * Math.cos(ah)}" stroke="#e0343f" stroke-width="8" stroke-linecap="round"/>`;
+  b += `<line x1="100" y1="100" x2="${100 + 70 * Math.sin(am)}" y2="${100 - 70 * Math.cos(am)}" stroke="#1b2fa6" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#141a3a"/>`;
+  return svg(200, 200, b);
+}
+const hm = (h, m) => h + ' h' + (m ? ' ' + String(m).padStart(2, '0') : '');
+
+function grid(n, marks, extra = '') {
+  const c = 40, o = 30; let b = '';
+  for (let i = 0; i < n; i++) { b += `<text x="${o + i * c + c / 2}" y="20" text-anchor="middle" font-size="16" font-family="Lexend" fill="#141a3a">${'ABCDEFGH'[i]}</text><text x="12" y="${o + i * c + c / 2 + 6}" text-anchor="middle" font-size="16" font-family="Lexend" fill="#141a3a">${i + 1}</text>`; }
+  for (let i = 0; i <= n; i++) b += `<line x1="${o}" y1="${o + i * c}" x2="${o + n * c}" y2="${o + i * c}" stroke="#9fb0e0"/><line x1="${o + i * c}" y1="${o}" x2="${o + i * c}" y2="${o + n * c}" stroke="#9fb0e0"/>`;
+  b += `<rect x="${o}" y="${o}" width="${n * c}" height="${n * c}" fill="none" stroke="#141a3a" stroke-width="2"/>`;
+  for (const [col, row, fill] of marks) b += `<path transform="translate(${o + col * c + c / 2} ${o + row * c + c / 2})" d="M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="${fill || '#f2b705'}" stroke="#141a3a"/>`;
+  return svg(o + n * c + 10, o + n * c + 10, b + extra);
+}
+const cell = (c, r) => 'ABCDEFGH'[c] + (r + 1);
+
+function angleSvg(deg) {
+  const a = deg * Math.PI / 180, x0 = 40, y0 = 150, L = 130;
+  let b = `<line x1="${x0}" y1="${y0}" x2="${x0 + L}" y2="${y0}" stroke="#141a3a" stroke-width="4" stroke-linecap="round"/><line x1="${x0}" y1="${y0}" x2="${x0 + L * Math.cos(a)}" y2="${y0 - L * Math.sin(a)}" stroke="#141a3a" stroke-width="4" stroke-linecap="round"/>`;
+  b += deg === 90 ? `<path d="M${x0 + 22} ${y0}V${y0 - 22}H${x0}" fill="none" stroke="#e0343f" stroke-width="3"/>` : `<path d="M${x0 + 30} ${y0}A30 30 0 0 0 ${x0 + 30 * Math.cos(a)} ${y0 - 30 * Math.sin(a)}" fill="none" stroke="#e0343f" stroke-width="3"/>`;
+  return svg(200 + (deg > 90 ? 0 : 0), 170, `<g transform="translate(${deg > 90 ? 60 : 0} 0)">${b}</g>`).replace('viewBox="0 0 200 170"', `viewBox="0 0 ${deg > 90 ? 260 : 200} 170"`);
+}
+
+function barChart(labels, vals, unit) {
+  const max = Math.max(...vals), top = Math.ceil(max / 5) * 5 || 5, W = 320, H = 200, o = 34;
+  let b = '';
+  for (let t = 0; t <= 5; t++) { const v = top / 5 * t, y = H - 30 - (H - 50) * v / top; b += `<line x1="${o}" x2="${W - 6}" y1="${y}" y2="${y}" stroke="#c9d3f5"/><text x="${o - 6}" y="${y + 5}" text-anchor="end" font-size="12" font-family="Lexend" fill="#141a3a">${v}</text>`; }
+  const bw = (W - o - 20) / labels.length;
+  labels.forEach((l, i) => { const h = (H - 50) * vals[i] / top, x = o + 10 + i * bw; b += `<rect x="${x + 6}" y="${H - 30 - h}" width="${bw - 16}" height="${h}" fill="${Object.values(COL)[i]}" rx="3"/><text x="${x + bw / 2 - 2}" y="${H - 10}" text-anchor="middle" font-size="13" font-family="Lexend" fill="#141a3a">${l}</text>`; });
+  return svg(W, H, `<rect width="${W}" height="${H}" fill="#fff"/>` + b + (unit ? `<text x="${o}" y="12" font-size="12" font-family="Lexend" fill="#5a628a">${unit}</text>` : ''));
+}
+function tableHtml(head, rows) { return `<table class="dt"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`; }
+
+function fracSvg(n, d) {
+  let b = '';
+  if (Math.random() < .5 && d <= 12) {
+    for (let i = 0; i < d; i++) { const a1 = i / d * 2 * Math.PI - Math.PI / 2, a2 = (i + 1) / d * 2 * Math.PI - Math.PI / 2; b += `<path d="M90 90L${90 + 80 * Math.cos(a1)} ${90 + 80 * Math.sin(a1)}A80 80 0 0 1 ${90 + 80 * Math.cos(a2)} ${90 + 80 * Math.sin(a2)}Z" fill="${i < n ? '#1b6fd1' : '#fff'}" stroke="#141a3a" stroke-width="2"/>`; }
+    return svg(180, 180, d === 1 ? `<circle cx="90" cy="90" r="80" fill="${n ? '#1b6fd1' : '#fff'}" stroke="#141a3a" stroke-width="2"/>` : b);
+  }
+  const w = 300 / d; for (let i = 0; i < d; i++) b += `<rect x="${10 + i * w}" y="20" width="${w}" height="60" fill="${i < n ? '#f2b705' : '#fff'}" stroke="#141a3a" stroke-width="2"/>`;
+  return svg(320, 100, b);
+}
+const fr = (n, d) => n + '/' + d;
+function simp(n, d) { const g = gcd(Math.abs(n), Math.abs(d)); return [n / g, d / g]; }
+
+function solidSvg(k) {
+  const s = 'stroke="#141a3a" stroke-width="2.5" stroke-linejoin="round"';
+  switch (k) {
+    case 'cube': return svg(200, 170, `<path d="M40 60h90v90H40z" fill="#f2b705" ${s}/><path d="M40 60l35-35h90l-35 35z" fill="#ffe38a" ${s}/><path d="M130 60l35-35v90l-35 35z" fill="#d29b00" ${s}/>`);
+    case 'pavé': return svg(240, 170, `<path d="M30 70h140v70H30z" fill="#1b6fd1" ${s}/><path d="M30 70l35-35h140l-35 35z" fill="#7fb0ec" ${s}/><path d="M170 70l35-35v70l-35 35z" fill="#124f99" ${s}/>`);
+    case 'boule': return svg(200, 170, `<circle cx="100" cy="85" r="70" fill="#e0343f" ${s}/><ellipse cx="75" cy="60" rx="18" ry="11" fill="#fff" opacity=".5"/>`);
+    case 'cylindre': return svg(200, 190, `<path d="M45 40v110a55 18 0 0 0 110 0V40" fill="#1f9d55" ${s}/><ellipse cx="100" cy="40" rx="55" ry="18" fill="#7ed3a3" ${s}/>`);
+    case 'cône': return svg(200, 190, `<path d="M100 15L40 155a60 18 0 0 0 120 0z" fill="#7b2cbf" ${s}/><ellipse cx="100" cy="155" rx="60" ry="18" fill="#a66ad9" ${s}/>`);
+    case 'pyramide': return svg(220, 180, `<path d="M110 15L30 140l70 25z" fill="#f2b705" ${s}/><path d="M110 15l-10 150 90-30z" fill="#d29b00" ${s}/>`);
+    case 'prisme': return svg(240, 180, `<path d="M30 150l40-110 40 110z" fill="#e0343f" ${s}/><path d="M70 40h110l40 110H110z" fill="#ff8b8b" ${s}/><path d="M110 150h110" ${s}/>`);
+  }
+}
+
+/* ---- conversions ---- */
+const CONV = {
+  len1: [['m', 100], ['cm', 1]],
+  mass1: [['kg', 1000], ['g', 1]],
+  cap1: [['l', 100], ['cl', 1]],
+  len2: [['m', 1000], ['dm', 100], ['cm', 10], ['mm', 1]],
+  len3: [['km', 1e6], ['hm', 1e5], ['dam', 1e4], ['m', 1000], ['dm', 100], ['cm', 10], ['mm', 1]],
+  mass2: [['kg', 1000], ['hg', 100], ['dag', 10], ['g', 1]],
+  mass3: [['t', 1e6], ['q', 1e5], ['kg', 1000], ['g', 1]],
+  cap2: [['l', 1000], ['dl', 100], ['cl', 10], ['ml', 1]],
+  cap3: [['hl', 1e5], ['l', 1000], ['dl', 100], ['cl', 10], ['ml', 1]],
+  area: [['m²', 1e4], ['dm²', 100], ['cm²', 1]],
+  agr: [['ha', 1e4], ['a', 100], ['ca', 1], ['m²', 1]],
+  vol: [['m³', 1e6], ['dm³', 1000], ['l', 1000], ['cm³', 1], ['ml', 1]],
+  data: [['To', 1e12], ['Go', 1e9], ['Mo', 1e6], ['Ko', 1e3]]
+};
+function conv(kind) {
+  if (kind === 'mix') kind = pick(['len3', 'mass2', 'cap2']);
+  if (kind === 'mix2') kind = pick(['len3', 'mass3', 'area']);
+  const T = CONV[kind]; let i, j;
+  do { i = R(0, T.length - 1); j = R(0, T.length - 1); } while (T[i][1] === T[j][1]);
+  const [u1, f1] = T[i], [u2, f2] = T[j];
+  let v;
+  if (f1 > f2) v = R(2, 30);                       // grande → petite unité : entier
+  else { const k = f2 / f1; v = k * R(1, 12); }     // petite → grande : multiple exact
+  return free(`${fmt(v)} ${u1} = ? ${u2}`, fmtD(v * f1 / f2, 6), {unit: u2});
+}
+
+/* ---- générateurs ---- */
+const GEN = {
+  tri() {
+    const kinds = ['carré', 'triangle', 'rond', 'rectangle'], cols = Object.keys(COL);
+    const byColor = Math.random() < .5; const odd = R(0, 3);
+    const k = pick(kinds), c = pick(cols); const ok = pick(byColor ? cols.filter(x => x !== c) : []) || null;
+    const k2 = pick(kinds.filter(x => x !== k));
+    let b = ''; for (let i = 0; i < 4; i++) { const kk = !byColor && i === odd ? k2 : k, cc = byColor && i === odd ? ok : c; b += shapeSvg(kk, 50 + i * 90, 55, 28, COL[cc]) + `<text x="${50 + i * 90}" y="120" text-anchor="middle" font-size="20" font-family="Lexend" fill="#141a3a">${i + 1}</text>`; }
+    return mcq(byColor ? 'Quel objet n\'a pas la même couleur que les autres ?' : 'Quel objet n\'a pas la même forme que les autres ?', odd + 1, [1, 2, 3, 4].filter(x => x !== odd + 1), {svg: svg(370, 130, b)});
+  },
+  corresp() {
+    const a = R(1, 8), b = Math.random() < .25 ? a : R(1, 8);
+    let s = ''; for (let i = 0; i < a; i++) s += `<circle cx="${25 + i * 40}" cy="30" r="14" fill="#e0343f"/>`; for (let i = 0; i < b; i++) s += `<circle cx="${25 + i * 40}" cy="90" r="14" fill="#1b6fd1"/>`;
+    return mcq('Où y a-t-il le plus de jetons ?', a > b ? 'Les rouges' : a < b ? 'Les bleus' : 'Autant', ['Les rouges', 'Les bleus', 'Autant'], {svg: svg(340, 120, s)});
+  },
+  compte(N) {
+    const n = R(N >= 10 ? 0 : 1, N);
+    if (Math.random() < .35 && n > 0) return mcq(`Comment s'écrit « ${U20[n]} » en chiffres ?`, n, shuf([n - 1, n + 1, n + 2, Math.max(0, n - 2)]));
+    return free('Combien y a-t-il d\'étoiles ?', n, {svg: n ? dots(n) : svg(270, 80, '<rect x="10" y="10" width="250" height="60" rx="10" fill="none" stroke="#c9d3f5" stroke-dasharray="6"/>')});
+  },
+  cmp(N) {
+    let a = R(0, N), b;
+    if (Math.random() < .2) b = a; else if (N > 100) { const d = Math.pow(10, R(0, String(N).length - 2)); b = Math.max(0, a + pick([-1, 1]) * R(1, 9) * d); } else do b = R(0, N); while (b === a);
+    if (N <= 10) { a = Math.max(a, N === 10 ? 0 : 1); b = Math.max(b, N === 10 ? 0 : 1); }
+    return mcq(`Compare : ${fmt(a)} … ${fmt(b)}`, a < b ? '<' : a > b ? '>' : '=', ['<', '>', '=']);
+  },
+  pos() {
+    const w = pick(['sur', 'sous', 'à gauche de', 'à droite de']);
+    const p = {sur: [150, 52], sous: [150, 140], 'à gauche de': [45, 140], 'à droite de': [255, 140]}[w];
+    const b = `<rect x="85" y="75" width="130" height="14" fill="#a0632b"/><rect x="95" y="89" width="10" height="70" fill="#a0632b"/><rect x="195" y="89" width="10" height="70" fill="#a0632b"/><line x1="10" y1="160" x2="290" y2="160" stroke="#5a628a" stroke-width="2"/><circle cx="${p[0]}" cy="${p[1]}" r="20" fill="#e0343f" stroke="#141a3a" stroke-width="2"/><path d="M${p[0] - 20} ${p[1]}h40M${p[0]} ${p[1] - 20}v40" stroke="#fff" stroke-width="3"/>`;
+    return mcq('Où est le ballon ? Le ballon est … la table.', w, ['sur', 'sous', 'à gauche de', 'à droite de'], {svg: svg(300, 170, b)});
+  },
+  add(arg) {
+    const N = parseInt(arg), mode = arg.replace(/\d/g, ''); let a, b, t = 0;
+    do { if (N <= 10) { a = R(0, N); b = R(0, N - a); } else { a = R(Math.floor(N / 10), N); b = R(1, N - a > 0 ? N - a : 1); if (N >= 1000) { a = R(N / 10, N * .6 | 0); b = R(N / 10, N * .35 | 0); } }
+      const carry = (a % 10) + (b % 10) >= 10; t++; if (mode === 'n' && carry) continue; if (mode === 'r' && !carry) continue; break; } while (t < 50);
+    if (N <= 10 && Math.random() < .4) return free(`${a + b} = ${a} + ?`, b);
+    return free(`${fmt(a)} + ${fmt(b)} = ?`, fmt(a + b));
+  },
+  sub(arg) {
+    const N = parseInt(arg), mode = arg.replace(/\d/g, ''); let a, b, t = 0;
+    do { a = R(N <= 10 ? 1 : Math.floor(N / 10), N); b = R(N <= 10 ? 0 : 1, a); const borrow = (a % 10) < (b % 10); t++; if (mode === 'n' && borrow) continue; if (!mode && N > 100 && !borrow && t < 20) continue; break; } while (t < 60);
+    if (N <= 10) return pick([free(`${a} − ${b} = ?`, a - b), free(`J'ai ${a} billes, j'en donne ${b}. Combien m'en reste-t-il ?`, a - b)]);
+    return free(`${fmt(a)} − ${fmt(b)} = ?`, fmt(a - b));
+  },
+  long() {
+    const names = shuf(['rouge', 'bleu', 'vert']); const L = shuf([160, 210, 260]);
+    let b = ''; names.forEach((n, i) => { b += `<rect x="20" y="${20 + i * 45}" width="${L[i]}" height="24" rx="4" fill="${COL[n]}"/><path d="M${20 + L[i]} ${20 + i * 45}l22 12-22 12z" fill="#f4d3a1"/><line x1="20" y1="10" x2="20" y2="150" stroke="#141a3a" stroke-dasharray="4"/>`; });
+    const most = Math.random() < .5; const idx = L.indexOf(most ? 260 : 160);
+    return mcq(`Quel crayon est le plus ${most ? 'long' : 'court'} ?`, 'le ' + names[idx], names.map(n => 'le ' + n), {svg: svg(320, 160, b)});
+  },
+  num(arg) {
+    const N = Number(arg); const n = N <= 20 ? R(11, 20) : N <= 99 ? R(N === 50 ? 21 : 21, N) : R(Math.ceil(N / 10), N);
+    const r = Math.random();
+    if (N >= 1e6 && r < .5) {
+      const places = [['unités', 1], ['dizaines', 10], ['centaines', 100], ['unités de mille', 1e3], ['dizaines de mille', 1e4], ['centaines de mille', 1e5], ['unités de millions', 1e6], ['dizaines de millions', 1e7], ['centaines de millions', 1e8], ['unités de milliards', 1e9]].filter(p => p[1] <= n);
+      const [name, v] = pick(places); return free(`Dans ${fmt(n)}, quel est le chiffre des ${name} ?`, Math.floor(n / v) % 10);
+    }
+    if (r < .45) { const bad = new Set(); while (bad.size < 3) { const d = pick([1, 10, 100, 1000, 1e4, 1e5, 1e6].filter(x => x < n)) || 1; const m = n + pick([-1, 1]) * d * R(1, 3); if (m > 0 && m !== n) bad.add(words(m)); } return mcq(`Comment s'écrit ${fmt(n)} en lettres ?`, words(n), [...bad]); }
+    if (r < .8 || N > 1e4) return free(`Écris en chiffres : « ${words(n)} »`, fmt(n));
+    const c = Math.floor(n / 100), d = Math.floor(n / 10) % 10, u = n % 10;
+    return free(`${c ? c + ' centaine' + (c > 1 ? 's' : '') + ', ' : ''}${d} dizaine${d > 1 ? 's' : ''} et ${u} unité${u > 1 ? 's' : ''} = ?`, fmt(n));
+  },
+  decomp() {
+    const r = Math.random();
+    if (r < .4) { const a = R(1, 9) * 10; return free(`100 = ${a} + ?`, 100 - a); }
+    if (r < .7) { const d = R(2, 10); return free(`${d} dizaines = ? unités`, d * 10); }
+    const n = R(20, 99); return free(`Combien manque-t-il à ${n} pour faire 100 ?`, 100 - n);
+  },
+  regle(L) {
+    const start = L >= 2 && Math.random() < .5 ? R(1, 3) : 0, len = R(2, 9);
+    let b = `<rect x="10" y="60" width="380" height="50" fill="#fff6c7" stroke="#141a3a" stroke-width="1.5"/>`;
+    for (let i = 0; i <= 12; i++) { const x = 20 + i * 30; b += `<line x1="${x}" y1="60" x2="${x}" y2="80" stroke="#141a3a" stroke-width="2"/><text x="${x}" y="100" text-anchor="middle" font-size="14" font-family="Lexend" fill="#141a3a">${i}</text>`; if (i < 12) b += `<line x1="${x + 15}" y1="60" x2="${x + 15}" y2="70" stroke="#141a3a"/>`; }
+    b += `<line x1="${20 + start * 30}" y1="40" x2="${20 + (start + len) * 30}" y2="40" stroke="#e0343f" stroke-width="6" stroke-linecap="round"/>`;
+    if (L >= 2 && Math.random() < .3) return conv('len1');
+    return free('Combien mesure le trait rouge (en cm) ?', len, {svg: svg(400, 120, b), unit: 'cm'});
+  },
+  balance() {
+    const objs = shuf([['la pastèque', '#1f9d55', 34], ['la pomme', '#e0343f', 18], ['le livre', '#1b6fd1', 26], ['la plume', '#f2b705', 12]]).slice(0, 2);
+    const eq = Math.random() < .2; const heavyLeft = objs[0][2] > objs[1][2];
+    const tilt = eq ? 0 : heavyLeft ? -12 : 12;
+    const b = `<path d="M150 170l-30 0 30-120 30 120z" fill="#5a628a"/><g transform="rotate(${-tilt} 150 50)"><line x1="40" y1="50" x2="260" y2="50" stroke="#141a3a" stroke-width="6"/><path d="M40 50l-30 50h60z" fill="#c9d3f5" stroke="#141a3a"/><path d="M260 50l-30 50h60z" fill="#c9d3f5" stroke="#141a3a"/><circle cx="40" cy="${100 - objs[0][2]}" r="${objs[0][2]}" fill="${objs[0][1]}"/><circle cx="260" cy="${100 - objs[1][2]}" r="${objs[1][2]}" fill="${objs[1][1]}"/></g>`;
+    const good = eq ? 'Ils sont aussi lourds' : (heavyLeft ? objs[0][0] : objs[1][0]);
+    return mcq(`Qui est le plus lourd : ${objs[0][0]} (à gauche) ou ${objs[1][0]} (à droite) ?`, good, [objs[0][0], objs[1][0], 'Ils sont aussi lourds'], {svg: svg(300, 180, b)});
+  },
+  cal(L) {
+    const J = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'], M = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    const i = R(0, 6), m = R(0, 11), k = R(2, 5);
+    const bank = [
+      () => mcq(`Quel jour vient après ${J[i]} ?`, J[(i + 1) % 7], [J[(i + 2) % 7], J[(i + 6) % 7], J[(i + 3) % 7]]),
+      () => mcq(`Quel jour vient avant ${J[i]} ?`, J[(i + 6) % 7], [J[(i + 1) % 7], J[(i + 5) % 7], J[(i + 2) % 7]]),
+      () => free('Combien de jours y a-t-il dans une semaine ?', 7),
+      () => mcq(`Quel mois vient après ${M[m]} ?`, M[(m + 1) % 12], [M[(m + 11) % 12], M[(m + 2) % 12], M[(m + 5) % 12]]),
+      () => free('Combien de mois y a-t-il dans une année ?', 12)];
+    if (L >= 2) bank.push(() => free('Combien d\'heures y a-t-il dans un jour ?', 24), () => free(`Combien de jours y a-t-il dans ${k} semaines ?`, 7 * k), () => mcq(`Combien de jours a le mois de ${M[m]} (année normale) ?`, [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m], [30, 31, 28, 29]));
+    if (L >= 3) bank.push(() => free('Combien de jours y a-t-il dans une année normale ?', 365), () => free(`Aujourd'hui, c'est le ${R(1, 10)} ${M[m]}. Quel jour du mois serons-nous dans 2 semaines ? (écris le nombre)`, null), () => mcq(`Si aujourd'hui est ${J[i]}, quel jour serons-nous dans ${k + 7} jours ?`, J[(i + k + 7) % 7], [J[(i + k) % 7 === (i + k + 7) % 7 ? (i + k + 1) % 7 : (i + k) % 7], J[(i + k + 2) % 7], J[(i + 1) % 7]]));
+    let q = pick(bank)(); if (q.a === 'null') { const d = R(1, 10); q = free(`Aujourd'hui, c'est le ${d} ${M[m]}. Quelle date serons-nous dans 2 semaines ? (écris le nombre du jour)`, d + 14); } return q;
+  },
+  tableau(L) {
+    const fruits = ['Pommes', 'Oranges', 'Bananes'], days = ['Lundi', 'Mardi', 'Mercredi'];
+    const big = L >= 3 ? 100 : 10; const v = fruits.map(() => days.map(() => R(1, big)));
+    const html = tableHtml(['', ...days], fruits.map((f, i) => [f, ...v[i]]));
+    const i = R(0, 2), j = R(0, 2);
+    const bank = [() => free(`Combien de ${fruits[i].toLowerCase()} ont été vendues le ${days[j].toLowerCase()} ?`, v[i][j], {html})];
+    if (L >= 2) bank.push(() => free(`Combien de ${fruits[i].toLowerCase()} ont été vendues en tout ?`, v[i].reduce((a, b) => a + b), {html}), () => { const best = days[v[i].indexOf(Math.max(...v[i]))]; return mcq(`Quel jour a-t-on vendu le plus de ${fruits[i].toLowerCase()} ?`, best, days, {html}); });
+    if (L >= 3) bank.push(() => free(`Le ${days[j].toLowerCase()}, combien de fruits ont été vendus au total ?`, v[0][j] + v[1][j] + v[2][j], {html}), () => { const a = v[0][j], b = v[1][j]; return free(`Le ${days[j].toLowerCase()}, quel est l'écart entre les pommes et les oranges ?`, Math.abs(a - b), {html}); });
+    if (L >= 6) bank.push(() => { const t = v[i].reduce((a, b) => a + b); return free(`Quelle est la moyenne des ventes de ${fruits[i].toLowerCase()} par jour ? (arrondie au dixième)`, fmtD(Math.round(t / 3 * 10) / 10, 1), {html}); });
+    return pick(bank)();
+  },
+  quad(L) {
+    const n = 5, c = R(0, 4), r = R(0, 4);
+    if (L === 1 || Math.random() < .5) return free('Dans quelle case est l\'étoile ? (exemple : B3)', cell(c, r), {svg: grid(n, [[c, r]])});
+    let x = c, y = r, path = []; for (let k = 0; k < 3; k++) { const mv = shuf([['→', 1, 0], ['←', -1, 0], ['↓', 0, 1], ['↑', 0, -1]]).find(m => x + m[1] >= 0 && x + m[1] < n && y + m[2] >= 0 && y + m[2] < n); x += mv[1]; y += mv[2]; path.push(mv[0]); }
+    return free(`L'étoile part de sa case et suit le chemin ${path.join(' ')}. Dans quelle case arrive-t-elle ?`, cell(x, y), {svg: grid(n, [[c, r]])});
+  },
+  heure(L) {
+    let h = R(1, 12), m = 0;
+    if (L === 2) m = pick([0, 15, 30, 45]); if (L === 3) m = R(0, 11) * 5; if (L >= 4) m = R(0, 59);
+    if (L >= 3 && Math.random() < .35) { const h0 = R(7, 17), m0 = R(0, 11) * 5, d = pick([15, 20, 25, 35, 40, 45, 50, 75]); const t = h0 * 60 + m0 + d; const g = hm(Math.floor(t / 60), t % 60); return mcq(`Il est ${hm(h0, m0)}. Quelle heure sera-t-il dans ${d >= 60 ? '1 h ' + (d - 60) + ' min' : d + ' min'} ?`, g, [hm(Math.floor((t + 10) / 60), (t + 10) % 60), hm(Math.floor((t - 10) / 60), (t - 10) % 60), hm(Math.floor(t / 60) + 1, t % 60)]); }
+    const g = hm(h, m); const bads = [hm(h % 12 + 1, m), hm(h, (m + 30) % 60), hm((h + 10) % 12 + 1, m), hm(m === 0 ? 12 - h || 12 : h, m === 0 ? 0 : 60 - m)];
+    return mcq('Quelle heure indique l\'horloge ?', g, bads, {svg: clock(h, m)});
+  },
+  formes(L) {
+    const ks = L === 1 ? ['triangle', 'carré', 'rectangle', 'cercle'] : L === 2 ? ['triangle', 'carré', 'rectangle', 'cercle', 'losange'] : ['carré', 'rectangle', 'losange', 'parallélogramme', 'trapèze'];
+    const props = {carré: [4, 4], rectangle: [4, 4], losange: [4, 0], 'parallélogramme': [4, 0], 'trapèze': [4, 0], triangle: [3, 0]};
+    const k = pick(ks);
+    if (L >= 2 && Math.random() < .35 && props[k]) { return mcq(`Combien d'angles droits a ${k === 'losange' || k === 'trapèze' || k === 'triangle' ? 'ce ' : 'ce '}${k} ?`, props[k][1], [0, 1, 2, 4], {svg: svg(240, 160, shapeSvg(k, 120, 80, 48, '#ffe38a'))}); }
+    return mcq('Comment s\'appelle cette figure ?', k, ks.filter(x => x !== k), {svg: svg(240, 160, shapeSvg(k, 120, 80, 48, pick(Object.values(COL))))});
+  },
+  mulrep() { const a = R(2, 9), n = R(2, 5); return Math.random() < .5 ? free(`${Array(n).fill(a).join(' + ')} = ? × ${a}`, n) : free(`${Array(n).fill(a).join(' + ')} = ?`, a * n); },
+  mul(arg) { const t = pick(arg.split(',').map(Number)), b = R(1, 10); return Math.random() < .25 ? free(`${t} × ? = ${t * b}`, b) : free(`${b} × ${t} = ?`, t * b); },
+  conv(kind) { return conv(kind); },
+  prob(L) {
+    const n = pick(NAMES), m = pick(NAMES.filter(x => x !== n)); const big = L >= 3 ? 1000 : 100;
+    const T = [
+      () => { const a = R(10, big / 2), b = R(5, big / 2); return free(`${n} a ${a} billes. ${m} lui en donne ${b}. Combien de billes a ${n} maintenant ?`, a + b); },
+      () => { const a = R(20, big), b = R(5, a - 5); return free(`Une boîte contient ${a} craies. On en utilise ${b}. Combien en reste-t-il ?`, a - b); },
+      () => { const a = R(2, 9), b = R(3, 10); return free(`${n} achète ${a} cahiers à ${b} DH chacun. Combien paie-t-il ?`, a * b, {unit: 'DH'}); },
+      () => { const b = R(2, 6), q = R(3, 10); return free(`On partage ${b * q} bonbons entre ${b} enfants. Combien chaque enfant reçoit-il ?`, q); }];
+    return pick(T)();
+  },
+  frise() {
+    const pat = shuf(['triangle', 'carré', 'rond']).slice(0, R(2, 3)); const col = {triangle: '#e0343f', carré: '#1b6fd1', rond: '#1f9d55'};
+    const n = 7; let b = ''; for (let i = 0; i < n; i++) b += shapeSvg(pat[i % pat.length], 30 + i * 52, 40, 18, col[pat[i % pat.length]]);
+    b += `<text x="${30 + n * 52}" y="52" text-anchor="middle" font-size="34" font-family="Caveat" fill="#141a3a">?</text>`;
+    return mcq('Quelle forme vient ensuite dans la frise ?', pat[n % pat.length], ['triangle', 'carré', 'rond'], {svg: svg(30 + n * 52 + 30, 80, b)});
+  },
+  solides(L) {
+    const ks = L === 1 ? ['cube', 'pavé', 'boule', 'cylindre', 'cône'] : L === 2 ? ['cube', 'pavé', 'cylindre', 'pyramide'] : L === 3 ? ['cube', 'pavé', 'pyramide', 'prisme'] : ['cube', 'pavé', 'prisme', 'cylindre'];
+    if (L >= 2 && Math.random() < .35) { const q = pick([['Combien de faces a un cube ?', 6], ['Combien d\'arêtes a un pavé droit ?', 12], ['Combien de sommets a un cube ?', 8], ['Combien de bases a un cylindre ?', 2], ['Combien de faces a une pyramide à base carrée ?', 5], ['Combien de faces a un prisme à base triangulaire ?', 5]]); return free(q[0], q[1]); }
+    const k = pick(ks); const nm = {pavé: 'pavé droit', prisme: 'prisme droit'}; const lab = x => nm[x] || x;
+    return mcq('Comment s\'appelle ce solide ?', lab(k), ks.filter(x => x !== k).map(lab), {svg: solidSvg(k)});
+  },
+  ligne() {
+    const k = pick(['droite', 'segment', 'triangle']); let b;
+    if (k === 'droite') b = `<line x1="0" y1="110" x2="300" y2="30" stroke="#141a3a" stroke-width="4"/><text x="250" y="70" font-size="20" font-family="Lexend" fill="#141a3a">(d)</text>`;
+    else if (k === 'segment') b = `<line x1="50" y1="100" x2="250" y2="40" stroke="#141a3a" stroke-width="4"/><path d="M44 92l12 16M244 32l12 16" stroke="#e0343f" stroke-width="4"/><text x="30" y="130" font-size="20" font-family="Lexend" fill="#141a3a">A</text><text x="255" y="30" font-size="20" font-family="Lexend" fill="#141a3a">B</text>`;
+    else b = `<path d="M60 120L150 20L250 120Z" fill="none" stroke="#141a3a" stroke-width="4"/>`;
+    return mcq('Qu\'est-ce que c\'est ?', k === 'triangle' ? 'un triangle' : k === 'droite' ? 'une droite' : 'un segment', ['une droite', 'un segment', 'un triangle'], {svg: svg(300, 140, b)});
+  },
+  ops(L) { const big = L >= 4 ? 999999 : 999; const k = pick(L >= 4 ? ['add', 'sub'] : ['add', 'sub', 'mul']); if (k === 'mul') return GEN.mulpose(2); const a = R(big / 10 | 0, big * .6 | 0), b = R(big / 20 | 0, big * .35 | 0); if (k === 'add') return free(`${fmt(a)} + ${fmt(b)} = ?`, fmt(a + b)); const [x, y] = a >= b ? [a, b] : [b, a]; return free(`${fmt(x)} − ${fmt(y)} = ?`, fmt(x - y)); },
+  monnaie() {
+    const items = []; const kinds = [[1, 'c'], [2, 'c'], [5, 'c'], [10, 'c'], [20, 'b'], [50, 'b']]; const k = R(2, 5); for (let i = 0; i < k; i++) items.push(pick(kinds));
+    items.sort((a, b) => b[0] - a[0]); let x = 10, b = '';
+    for (const [v, t] of items) { if (t === 'b') { b += `<rect x="${x}" y="20" width="110" height="60" rx="6" fill="${v === 20 ? '#a66ad9' : '#1f9d55'}" stroke="#141a3a"/><text x="${x + 55}" y="58" text-anchor="middle" font-size="22" font-family="Lexend" font-weight="700" fill="#fff">${v} DH</text>`; x += 120; } else { b += `<circle cx="${x + 32}" cy="50" r="${22 + v}" fill="${v === 10 ? '#f2b705' : '#c9ced6'}" stroke="#141a3a"/><text x="${x + 32}" y="56" text-anchor="middle" font-size="16" font-family="Lexend" font-weight="700" fill="#141a3a">${v} DH</text>`; x += 74 + v; } }
+    return free('Combien d\'argent y a-t-il en tout ?', items.reduce((s, i) => s + i[0], 0), {svg: svg(x + 10, 100, b), unit: 'DH'});
+  },
+  angle(L) {
+    if (L === 1) { const d = pick([90, 90, 50, 130, 70]); return mcq('Cet angle est-il un angle droit ?', d === 90 ? 'Oui' : 'Non', ['Oui', 'Non'], {svg: angleSvg(d)}); }
+    if (L === 2) { const d = pick([90, 35, 60, 120, 150]); return mcq('Cet angle est :', d === 90 ? 'droit' : d < 90 ? 'aigu' : 'obtus', ['droit', 'aigu', 'obtus'], {svg: angleSvg(d)}); }
+    if (L === 3) { const d = pick([30, 45, 60, 90, 120, 135, 150]); return Math.random() < .5 ? mcq('Quelle est la mesure de cet angle ?', d + '°', [30, 45, 60, 90, 120, 135, 150].filter(x => x !== d).sort(() => Math.random() - .5).map(x => x + '°'), {svg: angleSvg(d)}) : mcq(`Un angle de ${d}° est :`, d === 90 ? 'droit' : d < 90 ? 'aigu' : 'obtus', ['droit', 'aigu', 'obtus']); }
+    const a = R(20, 70), b = R(20, 80);
+    return pick([() => free(`Deux angles sont complémentaires. L'un mesure ${a}°. Combien mesure l'autre (en °) ?`, 90 - a, {unit: '°'}), () => free(`Deux angles sont supplémentaires. L'un mesure ${a + 40}°. Combien mesure l'autre (en °) ?`, 140 - a, {unit: '°'}), () => free(`Un triangle a deux angles de ${a}° et ${b}°. Combien mesure le troisième (en °) ?`, 180 - a - b, {unit: '°'}), () => free(`Un quadrilatère a trois angles de 90°, 90° et ${a + 60}°. Combien mesure le quatrième (en °) ?`, 120 - a, {unit: '°'})])();
+  },
+  droites() {
+    const k = pick(['parallèles', 'perpendiculaires', 'sécantes']); let b;
+    if (k === 'parallèles') b = `<line x1="20" y1="40" x2="280" y2="80" stroke="#1b6fd1" stroke-width="4"/><line x1="20" y1="100" x2="280" y2="140" stroke="#e0343f" stroke-width="4"/>`;
+    else if (k === 'perpendiculaires') b = `<line x1="40" y1="90" x2="260" y2="90" stroke="#1b6fd1" stroke-width="4"/><line x1="150" y1="10" x2="150" y2="170" stroke="#e0343f" stroke-width="4"/><path d="M150 72h18v18" fill="none" stroke="#141a3a" stroke-width="2"/>`;
+    else b = `<line x1="30" y1="150" x2="270" y2="40" stroke="#1b6fd1" stroke-width="4"/><line x1="30" y1="40" x2="270" y2="120" stroke="#e0343f" stroke-width="4"/>`;
+    return mcq('Ces deux droites sont :', k, ['parallèles', 'perpendiculaires', 'sécantes (non perpendiculaires)'].map(x => x.startsWith(k) ? k : x), {svg: svg(300, 180, b)});
+  },
+  graph(L) {
+    const labels = shuf(['Lait', 'Jus', 'Eau', 'Thé']).slice(0, 4); const step = L >= 5 ? 10 : L >= 4 ? 5 : 1; const vals = labels.map(() => R(1, 9) * step);
+    const s = barChart(labels, vals, L >= 4 ? 'litres vendus' : 'bouteilles'); const i = R(0, 3), j = (i + R(1, 3)) % 4;
+    const bank = [() => mcq('Quelle boisson est la plus vendue ?', labels[vals.indexOf(Math.max(...vals))], labels, {svg: s}), () => free(`Combien de ${labels[i].toLowerCase()} a-t-on vendu ?`, vals[i], {svg: s})];
+    if (L >= 4) bank.push(() => free(`Quelle est la différence entre ${labels[i]} et ${labels[j]} ?`, Math.abs(vals[i] - vals[j]), {svg: s}));
+    if (L >= 5) bank.push(() => free('Combien a-t-on vendu en tout ?', vals.reduce((a, b) => a + b), {svg: s}));
+    if (Math.max(...vals) === Math.min(...vals) || vals.filter(v => v === Math.max(...vals)).length > 1) return bank[1]();
+    return pick(bank)();
+  },
+  mulpose(L) { let a, b; if (L === 2) { do { a = R(11, 433); b = R(2, 3); } while (String(a).split('').some(d => d * b >= 10)); } else if (L === 3) { a = R(102, 999); b = R(2, 9); } else if (L === 4) { a = R(12, 99); b = R(11, 39); } else { a = R(102, 999); b = R(12, 89); } return free(`${fmt(a)} × ${b} = ?`, fmt(a * b)); },
+  partage() { const b = R(2, 6), q = R(2, 9); const n = pick(NAMES); return Math.random() < .5 ? free(`${n} partage ${b * q} billes entre ${b} amis. Combien chacun en reçoit-il ?`, q) : free(`Avec ${b * q} œufs, combien de boîtes de ${b} peut-on remplir ?`, q); },
+  perim(L) {
+    const k = L >= 2 ? pick(['carré', 'rectangle', 'triangle']) : pick(['carré', 'rectangle']); let a = R(2, 15), b = R(2, 15), c = R(3, 12);
+    if (k === 'triangle') { c = Math.min(c, a + b - 1); const s = svg(260, 170, `<path d="M30 150L230 150L120 20Z" fill="#ffe38a" stroke="#141a3a" stroke-width="3"/><text x="130" y="168" text-anchor="middle" font-size="16" font-family="Lexend" fill="#141a3a">${a} cm</text><text x="190" y="80" font-size="16" font-family="Lexend" fill="#141a3a">${b} cm</text><text x="40" y="80" font-size="16" font-family="Lexend" fill="#141a3a">${c} cm</text>`); return free('Quel est le périmètre de ce triangle (en cm) ?', a + b + c, {svg: s, unit: 'cm'}); }
+    if (k === 'carré') b = a; if (k === 'rectangle' && a === b) a++;
+    const s = svg(280, 160, `<rect x="40" y="20" width="${k === 'carré' ? 120 : 200}" height="120" fill="#cfe3ff" stroke="#141a3a" stroke-width="3"/><text x="${k === 'carré' ? 100 : 140}" y="155" text-anchor="middle" font-size="16" font-family="Lexend" fill="#141a3a">${Math.max(a, b)} cm</text><text x="${k === 'carré' ? 170 : 250}" y="85" font-size="16" font-family="Lexend" fill="#141a3a">${Math.min(a, b)} cm</text>`);
+    return Math.random() < .2 ? free(`Un carré a un périmètre de ${4 * a} cm. Combien mesure son côté (en cm) ?`, a, {unit: 'cm'}) : free(`Quel est le périmètre de ce ${k} (en cm) ?`, 2 * (a + b), {svg: s, unit: 'cm'});
+  },
+  div(L) {
+    if (L === 3) { const b = R(2, 9), q = R(2, L === 3 ? 12 : 30); return free(`${b * q} ÷ ${b} = ?`, q); }
+    if (L === 4) { const b = R(3, 15), q = R(5, 30), r = R(0, b - 1), a = b * q + r; return Math.random() < .5 ? free(`Dans la division de ${a} par ${b}, quel est le quotient ?`, q) : free(`Dans la division de ${a} par ${b}, quel est le reste ?`, r); }
+    const b = R(2, 9), q = R(25, 240); return free(`${fmt(b * q)} ÷ ${b} = ?`, fmt(q));
+  },
+  frac(L) {
+    if (L >= 2 && Math.random() < .35) { const d = pick([2, 3, 4, 5, 10]), k = R(2, 9); return free(`Combien font ${fr(1, d)} de ${d * k} ?`, k); }
+    const d = R(2, L >= 2 ? 10 : 8), n = R(1, d - 1); const bads = [fr(d - n, d), fr(n, d + 1), fr(d, n), fr(n + 1, d)].filter(x => x !== fr(n, d));
+    return mcq('Quelle fraction de la figure est colorée ?', fr(n, d), bads, {svg: fracSvg(n, d)});
+  },
+  fraccmp(L) {
+    const d = R(3, 12); let a = R(1, d + (L >= 2 ? 3 : -1)), b;
+    if (L >= 2 && Math.random() < .4) { return mcq(`Compare : ${fr(a, d)} … 1`, a < d ? '<' : a > d ? '>' : '=', ['<', '>', '=']); }
+    b = R(1, d + (L >= 2 ? 3 : -1)); if (Math.random() < .5) { const n = R(1, 5), d2 = d + R(1, 4); return mcq(`Compare : ${fr(n, d)} … ${fr(n, d2)}`, '>', ['<', '>', '=']); }
+    return mcq(`Compare : ${fr(a, d)} … ${fr(b, d)}`, a < b ? '<' : a > b ? '>' : '=', ['<', '>', '=']);
+  },
+  fracadd(L) { const d = R(3, 12), a = R(1, d - 1), b = R(1, d - 1); if (L >= 2 && Math.random() < .5) return GEN.fracsub(); return free(`${fr(a, d)} + ${fr(b, d)} = ?`, fr(a + b, d)); },
+  fracsub() { const d = R(3, 12), a = R(2, d), b = R(1, a - 1); return free(`${fr(a, d)} − ${fr(b, d)} = ?`, fr(a - b, d)); },
+  triangles() {
+    const k = pick(['équilatéral', 'isocèle', 'rectangle']);
+    if (Math.random() < .35) { const a = R(30, 80), b = R(20, 70); return free(`Dans un triangle, deux angles mesurent ${a}° et ${b}°. Combien mesure le troisième (en °) ?`, 180 - a - b, {unit: '°'}); }
+    let b; if (k === 'équilatéral') b = `<path d="M40 150L200 150L120 12Z" fill="#cfe3ff" stroke="#141a3a" stroke-width="3"/><path d="M115 155l10-10M75 80l12 6M155 86l12-6" stroke="#e0343f" stroke-width="3"/>`;
+    else if (k === 'isocèle') b = `<path d="M70 150L170 150L120 10Z" fill="#ffe38a" stroke="#141a3a" stroke-width="3"/><path d="M88 80l12 4M140 84l12-4" stroke="#e0343f" stroke-width="3"/>`;
+    else b = `<path d="M50 150L210 150L50 30Z" fill="#c8f0d8" stroke="#141a3a" stroke-width="3"/><path d="M50 130h20v20" fill="none" stroke="#e0343f" stroke-width="3"/>`;
+    return mcq('Ce triangle est :', k, ['équilatéral', 'isocèle', 'rectangle'], {svg: svg(240, 165, b)});
+  },
+  sym() {
+    if (Math.random() < .5) { const f = pick([['un carré', '4'], ['un rectangle', '2'], ['un triangle équilatéral', '3'], ['un losange', '2'], ['un triangle isocèle', '1'], ['un cercle', 'une infinité']]); return mcq(`Combien d'axes de symétrie a ${f[0]} ?`, f[1], ['1', '2', '3', '4', 'une infinité']); }
+    const c = R(0, 2), r = R(0, 4); const ax = `<line x1="${30 + 3 * 40}" y1="20" x2="${30 + 3 * 40}" y2="240" stroke="#e0343f" stroke-width="4" stroke-dasharray="8 5"/>`;
+    return free('La ligne rouge est l\'axe de symétrie. Dans quelle case est le symétrique de l\'étoile ? (ex. E2)', cell(5 - c, r), {svg: grid(6, [[c, r]], ax)});
+  },
+  prop(L) {
+    const k = R(2, 9), xs = shuf([1, 2, 3, 4, 5, 6, 8, 10]).slice(0, 4).sort((a, b) => a - b); const miss = R(1, 3);
+    if (L >= 2 && Math.random() < .4) { const n = R(2, 6), p = R(2, 15), m = R(2, 9); return free(`${n} stylos coûtent ${n * p} DH. Combien coûtent ${m} stylos ?`, m * p, {unit: 'DH'}); }
+    const html = tableHtml(['Cahiers', ...xs.map(String)], [['Prix (DH)', ...xs.map((x, i) => i === miss ? '?' : String(x * k))]]);
+    return free('Ce tableau est proportionnel. Quel nombre remplace « ? » ?', xs[miss] * k, {html});
+  },
+  cercle(L) {
+    if (L === 1) { const r = R(2, 15); return Math.random() < .5 ? free(`Un cercle a un rayon de ${r} cm. Quel est son diamètre (en cm) ?`, 2 * r, {unit: 'cm'}) : free(`Un cercle a un diamètre de ${2 * r} cm. Quel est son rayon (en cm) ?`, r, {unit: 'cm'}); }
+    const r = R(1, 10);
+    if (L === 2 || Math.random() < .5) return free(`Calcule le périmètre d'un cercle de diamètre ${2 * r} cm (π = 3,14).`, fmtD(2 * r * 3.14, 2), {unit: 'cm'});
+    return free(`Calcule l'aire d'un disque de rayon ${r} cm (π = 3,14).`, fmtD(r * r * 3.14, 2), {unit: 'cm²'});
+  },
+  transl() {
+    if (Math.random() < .35) { const t = pick(['translation', 'rotation']); const f = `<path d="M0 0h40v20h-20v40h-20z" fill="#1b6fd1" stroke="#141a3a" stroke-width="2"/>`; const b = `<g transform="translate(30 40)">${f}</g><g transform="${t === 'translation' ? 'translate(170 60)' : 'translate(210 80) rotate(90)'}">${f.replace('#1b6fd1', '#e0343f')}</g>`; return mcq('La figure bleue devient la figure rouge par :', 'une ' + t, ['une translation', 'une rotation'], {svg: svg(300, 150, b)}); }
+    const c = R(0, 2), r = R(2, 5), dx = R(1, 3), dy = R(1, 2);
+    return free(`On fait glisser l'étoile de ${dx} case${dx > 1 ? 's' : ''} vers la droite et de ${dy} case${dy > 1 ? 's' : ''} vers le haut. Dans quelle case arrive-t-elle ?`, cell(c + dx, r - dy), {svg: grid(6, [[c, r]])});
+  },
+  multdiv() {
+    const a = R(2, 9), k = R(2, 12);
+    return pick([() => mcq(`${a * k} est-il un multiple de ${a} ?`, 'Oui', ['Oui', 'Non']), () => { const n = a * k + R(1, a - 1); return mcq(`${n} est-il un multiple de ${a} ?`, 'Non', ['Oui', 'Non']); }, () => free(`Quel est le ${k}e multiple de ${a} (en commençant par ${a} × 1) ?`, a * k), () => { const p = pick([[12, 18, 6], [20, 8, 4], [24, 36, 12], [15, 25, 5], [14, 21, 7], [16, 40, 8]]); return free(`Quel est le plus grand diviseur commun de ${p[0]} et ${p[1]} ?`, p[2]); }, () => { const n = pick([12, 18, 20, 16, 15]); const d = []; for (let i = 1; i <= n; i++) if (n % i === 0) d.push(i); return free(`Combien ${n} a-t-il de diviseurs ?`, d.length); }])();
+  },
+  dec() {
+    const n = R(1, 99) + R(1, 99) / 100;
+    return pick([() => { const s = fmtD(n, 2); const dg = s.split(',')[1] || '0'; return free(`Dans ${s}, quel est le chiffre des dixièmes ?`, dg[0]); }, () => { const u = R(1, 9), c = R(1, 9); return free(`Écris le nombre : ${u} unités et ${c} centièmes`, fmtD(u + c / 100, 2)); }, () => { const k = R(1, 99); return free(`Écris ${k}/100 sous forme de nombre décimal`, fmtD(k / 100, 2)); }, () => { const k = R(1, 9); return free(`Écris ${k}/10 sous forme de nombre décimal`, fmtD(k / 10, 1)); }])();
+  },
+  deccmp() { const a = R(100, 999) / 100; const b = Math.random() < .5 ? Math.round(a * 10) / 10 + (Math.random() < .5 ? .05 : -.05) : R(100, 999) / 100; return mcq(`Compare : ${fmtD(a, 2)} … ${fmtD(b, 2)}`, a < b ? '<' : a > b ? '>' : '=', ['<', '>', '=']); },
+  decadd() { const a = R(100, 9999) / 100, b = R(10, 999) / 10; return free(`${fmtD(a, 2)} + ${fmtD(b, 1)} = ?`, fmtD(a + b, 2)); },
+  decsub() { const a = R(500, 9999) / 100, b = R(10, a * 10 - 1) / 10; return free(`${fmtD(a, 2)} − ${fmtD(b, 1)} = ?`, fmtD(a - b, 2)); },
+  decaddsub() { return Math.random() < .5 ? GEN.decadd() : GEN.decsub(); },
+  decmul() { if (Math.random() < .4) { const a = R(100, 9999) / 100, p = pick([10, 100, 1000]); return free(`${fmtD(a, 2)} × ${fmt(p)} = ?`, fmtD(a * p, 2)); } const a = R(11, 99) / 10, b = R(2, 9); return free(`${fmtD(a, 1)} × ${b} = ?`, fmtD(a * b, 1)); },
+  decdiv() { if (Math.random() < .4) { const a = R(100, 9999) / 10, p = pick([10, 100, 1000]); return free(`${fmtD(a, 1)} ÷ ${fmt(p)} = ?`, fmtD(a / p, 4)); } const b = pick([2, 4, 5, 0.5, 0.2]), q = R(2, 40) / (b < 1 ? 1 : 10); return free(`${fmtD(b * q, 2)} ÷ ${fmtD(b, 1)} = ?`, fmtD(q, 2)); },
+  decops() { return pick([GEN.decadd, GEN.decsub, GEN.decmul])(); },
+  agrand(L) {
+    const a = R(2, 8), b = R(2, 6), k = L >= 2 ? pick([2, 3, 0.5, 1.5]) : pick([2, 3, 4]);
+    if (L >= 2 && Math.random() < .35) { const kk = pick([2, 3]); return free(`On agrandit une figure de coefficient ${kk}. Par combien son aire est-elle multipliée ?`, kk * kk); }
+    if (L >= 2 && Math.random() < .5) return free(`Un segment de ${a * 2} cm devient ${fmtD(a * 2 * k, 1)} cm. Quel est le coefficient ?`, fmtD(k, 1));
+    return free(`Un rectangle de ${a} cm sur ${b} cm est agrandi ${k} fois. Quelle est sa nouvelle longueur (en cm) ?`, fmtD(Math.max(a, b) * k, 1), {unit: 'cm'});
+  },
+  aire(L) {
+    if (L >= 2 && Math.random() < .5) return conv('area');
+    const a = R(2, 8), b = R(2, 5);
+    if (Math.random() < .5) { let s = ''; for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) s += `<rect x="${10 + i * 30}" y="${10 + j * 30}" width="30" height="30" fill="#cfe3ff" stroke="#1b2fa6"/>`; return free('Combien de carreaux mesure l\'aire de ce rectangle ?', a * b, {svg: svg(20 + a * 30, 20 + b * 30, s)}); }
+    return free(`Aire d'un rectangle de ${a * 3} m sur ${b} m (en m²) ?`, a * 3 * b, {unit: 'm²'});
+  },
+  solfaces() { const q = pick([['Combien de faces a un cube ?', 6], ['Combien d\'arêtes a un cube ?', 12], ['Combien de sommets a un parallélépipède rectangle ?', 8], ['Combien de faces a un parallélépipède rectangle ?', 6], ['Combien d\'arêtes a un parallélépipède rectangle ?', 12]]); return free(q[0], q[1], {svg: solidSvg(q[0].includes('cube') ? 'cube' : 'pavé')}); },
+  echelle() { const e = pick([10, 20, 50, 100]), d = R(2, 12); return Math.random() < .6 ? free(`Sur un plan, 1 cm représente ${e} m. Quelle distance réelle représentent ${d} cm (en m) ?`, d * e, {unit: 'm'}) : free(`Sur un plan, 1 cm représente ${e} m. Une distance réelle de ${d * e} m mesure combien de cm sur le plan ?`, d, {unit: 'cm'}); },
+  divis() { const d = pick([2, 3, 4, 5, 6, 9]); const yes = Math.random() < .5; let n; do n = R(100, 9999); while ((n % d === 0) !== yes); return mcq(`${fmt(n)} est-il divisible par ${d} ?`, yes ? 'Oui' : 'Non', ['Oui', 'Non']); },
+  airepoly(L) {
+    const b = R(2, 15) * 2, h = R(2, 12), B = b + R(2, 10);
+    const T = [() => free(`Aire d'un triangle de base ${b} cm et de hauteur ${h} cm (en cm²) ?`, b * h / 2, {unit: 'cm²'}), () => free(`Aire d'un losange de diagonales ${b} cm et ${h * 2} cm (en cm²) ?`, b * h, {unit: 'cm²'})];
+    if (L >= 2) T.push(() => free(`Aire d'un parallélogramme de base ${b} cm et de hauteur ${h} cm (en cm²) ?`, b * h, {unit: 'cm²'}), () => free(`Aire d'un trapèze de bases ${B} cm et ${b} cm, de hauteur ${h * 2} cm (en cm²) ?`, (B + b) * h, {unit: 'cm²'}), () => free(`Périmètre d'un losange de côté ${h} cm (en cm) ?`, 4 * h, {unit: 'cm'}));
+    return pick(T)();
+  },
+  puiss() { const n = R(2, 12), m = R(2, 6); return pick([() => free(`${n}² = ?`, n * n), () => free(`${m}³ = ?`, m ** 3), () => free(`Quel nombre a pour carré ${n * n} ?`, n), () => free(`Volume d'un cube d'arête ${m} cm (en cm³) ?`, m ** 3, {unit: 'cm³'})])(); },
+  moyenne() { const k = R(3, 5); let v; do v = Array.from({length: k}, () => R(5, 20)); while (v.reduce((a, b) => a + b) % k); const n = pick(NAMES); return free(`Les notes de ${n} sont ${v.join(' ; ')}. Quelle est sa moyenne ?`, v.reduce((a, b) => a + b) / k); },
+  sexa() {
+    const h1 = R(0, 3), m1 = R(10, 55), h2 = R(0, 2), m2 = R(10, 55); const add = Math.random() < .6;
+    const t1 = h1 * 60 + m1, t2 = h2 * 60 + m2; const t = add ? t1 + t2 : Math.abs(t1 - t2);
+    const f = x => (Math.floor(x / 60) ? Math.floor(x / 60) + ' h ' : '') + (x % 60) + ' min';
+    const [x, y] = add ? [t1, t2] : [Math.max(t1, t2), Math.min(t1, t2)];
+    return mcq(`${f(x)} ${add ? '+' : '−'} ${f(y)} = ?`, f(t), [f(t + 40), f(t - 40 > 0 ? t - 40 : t + 100), f(t + 60)]);
+  },
+  pct() { const p = pick([10, 20, 25, 50, 5, 15, 75]), base = pick([20, 40, 60, 80, 100, 120, 200, 400]); return Math.random() < .7 ? free(`Combien font ${p} % de ${base} ?`, fmtD(p * base / 100, 2)) : (() => { const tot = pick([20, 25, 50]), part = R(1, tot - 1); return free(`${part} élèves sur ${tot} portent des lunettes. Quel pourcentage cela représente-t-il ?`, fmtD(part / tot * 100, 1), {unit: '%'}); })(); },
+  fracmul() { const a = R(1, 6), b = R(2, 7), c = R(1, 6), d = R(2, 7); return Math.random() < .6 ? free(`${fr(a, b)} × ${fr(c, d)} = ?`, fr(a * c, b * d)) : free(`${fr(a, b)} ÷ ${fr(c, d)} = ?`, fr(a * d, b * c)); },
+  fracops() { const r = Math.random(); if (r < .5) { const b = R(2, 6), d = pick([2, 3, 4, 5, 6].filter(x => x !== b)), a = R(1, b), c = R(1, d); const add = r < .3; const n = add ? a * d + c * b : a * d - c * b; if (!add && n < 0) return free(`${fr(c, d)} − ${fr(a, b)} = ?`, fr(-n, b * d)); return free(`${fr(a, b)} ${add ? '+' : '−'} ${fr(c, d)} = ?`, fr(n, b * d)); } return GEN.fracmul(); },
+  vitesse() { const v = pick([40, 50, 60, 70, 80, 90, 100]), t = R(2, 5); return pick([() => free(`Une voiture parcourt ${v * t} km en ${t} h. Quelle est sa vitesse moyenne (en km/h) ?`, v, {unit: 'km/h'}), () => free(`Un car roule à ${v} km/h pendant ${t} h. Quelle distance parcourt-il (en km) ?`, v * t, {unit: 'km'}), () => free(`Un train roule à ${v} km/h. Combien d'heures lui faut-il pour ${v * t} km ?`, t, {unit: 'h'}), () => { const e = pick([1000, 5000, 10000]), d = R(2, 12); return free(`Sur une carte à l'échelle 1/${fmt(e * 10)}, 1 cm représente ${e / 10} m. Combien de mètres représentent ${d} cm ?`, d * e / 10, {unit: 'm'}); }])(); },
+  airelat() { const h = R(3, 12); if (Math.random() < .5) { const a = R(2, 9), b = R(2, 9); return free(`Un prisme droit a une base rectangulaire de ${a} cm sur ${b} cm et une hauteur de ${h} cm. Quelle est son aire latérale (en cm²) ?`, 2 * (a + b) * h, {unit: 'cm²'}); } const r = R(1, 6); return free(`Un cylindre a un rayon de ${r} cm et une hauteur de ${h} cm. Quelle est son aire latérale (π = 3,14, en cm²) ?`, fmtD(2 * r * 3.14 * h, 2), {unit: 'cm²'}); },
+  premier() { const P = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]; if (Math.random() < .3) { const n = R(10, 90); return free(`Quel est le plus petit nombre premier plus grand que ${n} ?`, P.find(p => p > n)); } const n = R(2, 99); return mcq(`${n} est-il un nombre premier ?`, P.includes(n) ? 'Oui' : 'Non', ['Oui', 'Non']); },
+  volume(L) {
+    const a = R(2, 9), b = R(2, 8), c = R(2, 7);
+    if (L === 1) return Math.random() < .5 ? free(`Volume d'un pavé droit de ${a} cm × ${b} cm × ${c} cm (en cm³) ?`, a * b * c, {unit: 'cm³'}) : free(`Volume d'un cube d'arête ${c} cm (en cm³) ?`, c ** 3, {unit: 'cm³'});
+    return pick([() => free(`Un prisme droit a une base de ${a * b} cm² et une hauteur de ${c} cm. Quel est son volume (en cm³) ?`, a * b * c, {unit: 'cm³'}), () => { const r = R(1, 5); return free(`Volume d'un cylindre de rayon ${r} cm et de hauteur ${c} cm (π = 3,14, en cm³) ?`, fmtD(r * r * 3.14 * c, 2), {unit: 'cm³'}); }, () => { const v = R(1, 9) * 1000; return free(`Un récipient a un volume de ${fmt(v)} cm³. Combien de litres contient-il ?`, v / 1000, {unit: 'l'}); }])();
+  },
+  interet() { const C = R(2, 20) * 1000, t = pick([2, 3, 4, 5, 6, 8, 10]); return Math.random() < .6 ? free(`Un capital de ${fmt(C)} DH est placé à ${t} % par an. Quel est l'intérêt annuel (en DH) ?`, fmt(C * t / 100), {unit: 'DH'}) : free(`Un capital de ${fmt(C)} DH rapporte ${fmt(C * t / 100)} DH en un an. Quel est le taux (en %) ?`, t, {unit: '%'}); },
+  massevol() { if (Math.random() < .5) { const r = pick([[1, 'L\'eau'], [7.8, 'Le fer'], [2.7, 'L\'aluminium']]), v = R(2, 20); return free(`${r[1]} a une masse volumique de ${fmtD(r[0], 1)} g/cm³. Quelle est la masse de ${v} cm³ (en g) ?`, fmtD(r[0] * v, 1), {unit: 'g'}); } return GEN.echelle(); },
+  diveu() { const b = R(6, 25), q = R(8, 60), r = R(0, b - 1), a = b * q + r; return Math.random() < .5 ? free(`Division euclidienne de ${a} par ${b} : quel est le quotient ?`, q) : free(`Division euclidienne de ${a} par ${b} : quel est le reste ?`, r); },
+  quotapp() { const b = pick([3, 6, 7, 9]), a = R(10, 99); const p = Math.random() < .5 ? 1 : 2; const v = Math.floor(a / b * 10 ** p) / 10 ** p; return free(`Quotient de ${a} ÷ ${b} à ${p === 1 ? '0,1' : '0,01'} près par défaut ?`, fmtD(v, p)); },
+  pctv() { return Math.random() < .5 ? GEN.pct() : GEN.vitesse(); }
+};
+
+function generate(key) {
+  const [name, arg] = key.split(':');
+  const g = GEN[name]; if (!g) throw new Error('générateur inconnu ' + key);
+  const num = arg !== undefined && /^\d+$/.test(arg) ? +arg : arg;
+  return g(num !== undefined ? (name === 'add' || name === 'sub' || name === 'mul' || name === 'conv' ? String(arg) : num) : undefined);
+}
+
+/* ---------- outils ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k, d){try{return JSON.parse(localStorage.getItem(k)) ?? d}catch(e){return d}}, set(k, v){try{localStorage.setItem(k, JSON.stringify(v))}catch(e){}}};
+const dayKey = (off = 0) => { const d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+const STAR = c => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="${c ? '#ffd400' : 'var(--lock)'}" stroke="${c ? '#b38f00' : 'var(--line)'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+const starsHtml = n => `<span class="stars" aria-label="${n} étoile${n > 1 ? 's' : ''} sur 3">${[0, 1, 2].map(i => STAR(i < n)).join('')}</span>`;
+const mina = (s = 64, happy = true) => `<svg width="${s}" height="${s * 1.25}" viewBox="0 0 64 80" aria-hidden="true"><g transform="rotate(-12 32 40)"><rect x="20" y="4" width="24" height="12" rx="5" fill="#ff8fb1"/><rect x="20" y="14" width="24" height="6" fill="#b9c2d8"/><rect x="20" y="20" width="24" height="38" fill="#ffd23f"/><rect x="20" y="20" width="7" height="38" fill="#f2b705"/><path d="M20 58h24L32 76z" fill="#f4d3a1"/><path d="M28.5 69h7L32 76z" fill="#2b2b3a"/><circle cx="29" cy="33" r="3" fill="#141a3a"/><circle cx="38" cy="33" r="3" fill="#141a3a"/><circle cx="30" cy="32" r="1" fill="#fff"/><circle cx="39" cy="32" r="1" fill="#fff"/><path d="${happy ? 'M27 41q6 7 13 0' : 'M28 43q5-3 10 0'}" fill="none" stroke="#141a3a" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="39" r="2.4" fill="#ff8fb1" opacity=".7"/><circle cx="42" cy="39" r="2.4" fill="#ff8fb1" opacity=".7"/></g></svg>`;
+function toast(t){ const d = document.createElement('div'); d.className = 'toast pop'; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2600); }
+
+const normA = s => String(s).toLowerCase().replace(/[\s €]/g, '').replace(/,/g, '.').replace(/−/g, '-').replace(/\.$/, '');
+function numA(s){ const m = s.match(/^(-?\d+(?:\.\d+)?)(?:\/(-?\d+(?:\.\d+)?))?$/); if (!m) return null; return m[2] ? +m[1] / +m[2] : +m[1]; }
+function check(given, want){
+  const g = normA(given), w = normA(want);
+  if (!g) return false;
+  if (g === w) return true;
+  const b = numA(w); if (b === null) return false;
+  const a = numA(g.replace(/[a-zéèàûôç²³°%h]+$/i, ''));
+  return a !== null && Math.abs(a - b) < 1e-6 * Math.max(1, Math.abs(b));
+}
+
+/* ---------- leçons ajoutées (format texte) ---------- */
+function parse(src){
+  const out = []; let cur = null;
+  for (const raw of String(src).split(/\r?\n/)){
+    const l = raw.trim();
+    if (l.startsWith('#')){ cur = {title:l.replace(/^#+\s*/, '') || 'Sans titre', text:[], qs:[]}; out.push(cur); continue; }
+    if (!l && !cur) continue;
+    if (!cur){ cur = {title:'Sans titre', text:[], qs:[]}; out.push(cur); }
+    if (/^(th[èe]me|niveau)\s*:/i.test(l)) continue;
+    if (l.startsWith('?')){
+      const q = l.slice(1).trim(); const opts = [...q.matchAll(/\[(\*?)([^\]]+)\]/g)];
+      if (opts.length >= 2){ cur.qs.push({q:q.replace(/\[[^\]]*\]/g, '').trim(), opts:opts.map(o => ({t:o[2].trim(), ok:!!o[1]}))}); continue; }
+      let i = q.lastIndexOf('→'), w = 1; if (i < 0){ i = q.lastIndexOf('->'); w = 2; } if (i < 0){ i = q.lastIndexOf('='); w = 1; }
+      if (i > 0) cur.qs.push({q:q.slice(0, i).trim(), a:q.slice(i + w).trim()});
+      continue;
+    }
+    cur.text.push(l);
+  }
+  return out.filter(x => x.text.some(Boolean) || x.qs.length);
+}
+
+/* ---------- état ---------- */
+const COLORS = ['#1b2fa6', '#e0343f', '#0f8a5f', '#d9480f', '#7b2cbf', '#0077b6'];
+let profiles = store.get('mm-profiles', []);
+let cur = store.get('mm-cur', null);
+let mine = store.get('mm-mine2', []);              // {id, level, src}
+let db = null, uid = null, sampleFn = null;
+let unlocked = store.get('mm-unlock', {});
+const FREE = true; // site gratuit : tout est ouvert (mettre false pour réactiver les codes des manuels)
+const isOpen = id => FREE || !!unlocked[id];
+let CODES = null;
+fetch('codes.json').then(r => r.ok ? r.json() : null).then(j => { CODES = j; }).catch(() => {});
+async function tryCode(raw){
+  const c = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const m = c.match(/^MM(CP|CE1|CE2|CM1|CM2|6E)[A-Z0-9]{8}$/);
+  if (!m) return {ok:false, msg:'Ce code n\'a pas le bon format. Exemple : MM-CE2-AB3K-7QXT'};
+  if (!CODES || !crypto?.subtle) return {ok:false, msg:'Vérification impossible pour le moment. Réessaie dans un instant.'};
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(c));
+  const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 20);
+  const lv = {CP:'cp', CE1:'ce1', CE2:'ce2', CM1:'cm1', CM2:'cm2', '6E':'6e'}[m[1]];
+  if (!(CODES[lv] || []).includes(hex)) return {ok:false, msg:'Code inconnu. Vérifie les lettres et les chiffres au dos du manuel.'};
+  unlocked[lv] = dayKey(); store.set('mm-unlock', unlocked);
+  return {ok:true, lv, msg:`Manuel ${LV(lv).name} activé : toutes les leçons sont ouvertes.`};
+}
+const kid = () => profiles.find(p => p.id === cur) || null;
+const PDEF = () => ({xp:0, stars:{}, streak:{last:'', n:0}, daily:'', days:{}, hist:[]});
+const PK = id => ({...PDEF(), ...store.get('mm-p-' + id, {})});
+const P = () => PK(cur);
+const saveP = p => store.set('mm-p-' + cur, p);
+const ctrl = k => ({limit:0, from:0, to:24, lock:false, pause:'', ...(k && k.ctrl || {})});
+function logDay(f){ if (!cur) return; const p = P(); const d = p.days[dayKey()] || {sec:0, q:0, ok:0}; f(d); p.days[dayKey()] = d; const keys = Object.keys(p.days); if (keys.length > 40) delete p.days[keys[0]]; saveP(p); }
+const LV = id => LEVELS.find(l => l.id === id);
+const streakNow = p => (p.streak.last === dayKey() || p.streak.last === dayKey(-1)) ? p.streak.n : 0;
+function addXp(n){
+  if (!cur) return; const p = P(); p.xp += n;
+  if (p.streak.last !== dayKey()) p.streak = {last:dayKey(), n:p.streak.last === dayKey(-1) ? p.streak.n + 1 : 1};
+  saveP(p); renderChip();
+}
+/* toutes les étapes d'un niveau, unités du manuel + leçons ajoutées */
+function units(lv){
+  const U = lv.units.map((u, ui) => ({u:u.u, s:u.s, items:u.items.map((it, ii) => ({key:lv.id + ':' + ui + ':' + ii, n:it[0], title:it[1], gen:it[2], retiens:it[3], page:it[4], ui, locked:ui > 0 && !isOpen(lv.id)}))}));
+  const extra = mine.filter(m => m.level === lv.id).map(m => { const l = parse(m.src)[0]; return l && {key:'m:' + m.id, n:'+', title:l.title, custom:l, retiens:l.text.join('\n')}; }).filter(Boolean);
+  if (extra.length) U.push({u:'+', s:0, items:extra, custom:true});
+  return U;
+}
+const lessonCount = lv => units(lv).reduce((s, u) => s + u.items.length, 0);
+const starsOf = (lv, p) => units(lv).reduce((s, u) => s + u.items.reduce((t, it) => t + (p.stars[it.key] || 0), 0), 0);
+
+/* photo de profil : recadrée en carré, réduite, gardée sur l'appareil */
+async function photoData(file){
+  const bmp = await createImageBitmap(file); const m = Math.min(bmp.width, bmp.height);
+  const c = document.createElement('canvas'); c.width = c.height = 200;
+  c.getContext('2d').drawImage(bmp, (bmp.width - m) / 2, (bmp.height - m) / 2, m, m, 0, 0, 200, 200);
+  return c.toDataURL('image/jpeg', .82);
+}
+const okPhoto = u => typeof u === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u);
+const avStyle = k => okPhoto(k.photo) ? `background:${esc(k.color)} url(${k.photo}) center/cover` : `background:${esc(k.color)}`;
+const avTxt = k => okPhoto(k.photo) ? '' : esc(k.name[0].toUpperCase());
+function renderChip(){
+  const k = kid(); const p = P();
+  $('chip-av').textContent = k ? (okPhoto(k.photo) ? '' : k.name[0].toUpperCase()) : '?'; const ca = $('chip-av').style; ca.backgroundColor = k ? k.color : '#ffffff33'; ca.backgroundImage = k && okPhoto(k.photo) ? `url(${k.photo})` : 'none'; ca.backgroundSize = 'cover'; ca.backgroundPosition = 'center';
+  $('chip-name').textContent = k ? k.name : 'Qui joue ?';
+  $('chip-xp').textContent = k ? p.xp + ' pts' : '';
+}
+
+/* ---------- accueil ---------- */
+function renderHome(){
+  const k = kid(), p = P();
+  $('hello').textContent = k ? 'Bonjour ' + k.name + ' ! Choisis ton année' : 'Choisis ton année';
+  $('covers').innerHTML = LEVELS.map(lv => { const tot = lessonCount(lv), st = starsOf(lv, p);
+    const locked = k && ctrl(k).lock && k.level !== lv.id;
+    return `<button class="cover${locked ? ' locked' : ''}" style="--c:${lv.color}" data-lv="${lv.id}"${locked ? ' aria-disabled="true"' : ''}><span class="bg" aria-hidden="true">${esc(lv.short)}</span>${k && k.level === lv.id ? '<span class="mine">Mon année</span>' : locked ? '<span class="mine">Verrouillé</span>' : ''}<span class="lv">${esc(lv.short)}</span><span class="nm">${esc(lv.name)} du primaire</span><small>${lv.units.length} unités · ${tot} étapes · ${st} ★ sur ${tot * 3}</small><span class="meter"><i style="width:${Math.round(100 * st / (tot * 3))}%"></i></span></button>`; }).join('');
+  $('s-xp').textContent = p.xp; $('s-lvl').textContent = 'points · niveau ' + (Math.floor(p.xp / 100) + 1);
+  $('s-bar').style.width = (p.xp % 100) + '%';
+  $('s-streak').textContent = streakNow(p);
+  $('s-stars').textContent = LEVELS.reduce((s, lv) => s + starsOf(lv, p), 0);
+  renderDaily();
+}
+$('covers').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; if (b.classList.contains('locked')){ toast('Cette année est verrouillée par un adulte.'); return; } location.hash = b.dataset.lv; });
+
+function renderDaily(){
+  const box = $('daily'); box.removeAttribute('data-done');
+  const k = kid(); const lv = LV(k?.level) || LEVELS[0]; const p = P();
+  const items = units(lv).flatMap(u => u.items).filter(it => it.gen && !it.gen.startsWith('eval') && !it.locked);
+  if (cur && blockReason(kid())){ box.innerHTML = `<div class="row" style="gap:16px">${mina(56, false)}<div><p class="kicker">Défi du jour</p><p class="qbig" style="margin:0">Pause pour aujourd'hui.</p></div></div>`; return; }
+  if (p.daily === dayKey()){ box.innerHTML = `<div class="row" style="gap:16px">${mina(56)}<div><p class="kicker">Défi du jour</p><p class="qbig" style="margin:0">Fait ! Reviens demain.</p></div></div>`; return; }
+  let h = 0; for (const c of dayKey() + (cur || '')) h = (h * 31 + c.charCodeAt(0)) % 100003;
+  const it = items[h % items.length]; const q = generate(it.gen);
+  box.innerHTML = `<p class="kicker">Défi du jour · ${esc(lv.name)} · ${esc(it.title)} · +20 points</p>` + qHtml(q);
+  qWidget(q, box, ok => { if (!cur) return; const p2 = P(); p2.daily = dayKey(); saveP(p2); logDay(d => { d.q++; if (ok) d.ok++; }); if (ok){ addXp(20); box.classList.add('pop'); } });
+}
+
+/* ---------- questions ---------- */
+function qHtml(q){
+  return (q.svg ? `<div class="pic">${q.svg}</div>` : '') + (q.html ? `<div class="scroll">${q.html}</div>` : '') +
+    `<div class="qline"><button type="button" class="say" aria-label="Écouter la question">${SPK}</button><p class="qbig">${esc(q.q)}</p></div>` + (q.opts
+    ? `<div class="row">${q.opts.map(o => `<button class="opt">${esc(o.t)}</button>`).join('')}</div>`
+    : `<div class="row"><input type="text" class="ans" aria-label="Ta réponse" placeholder="?" autocomplete="off" inputmode="${/^[\d\s ,.−/-]+$/.test(q.a) ? 'decimal' : 'text'}">${q.unit ? `<span class="unitlab">${esc(q.unit)}</span>` : ''}<button class="go">Vérifier</button></div>`) +
+    `<p class="fb" aria-live="polite"></p>`;
+}
+/* ---------- lecture à voix haute ---------- */
+const SPK = `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+let frVoice = null;
+const pickVoice = () => { try { const v = speechSynthesis.getVoices(); frVoice = v.find(x => /^fr[-_](FR|MA)/i.test(x.lang)) || v.find(x => /^fr/i.test(x.lang)) || null; } catch (e) {} };
+if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+const UNITS_SAY = [['km/h', 'kilomètres par heure'], ['g/cm³', 'grammes par centimètre cube'], ['cm²', 'centimètres carrés'], ['dm²', 'décimètres carrés'], ['m²', 'mètres carrés'], ['cm³', 'centimètres cubes'], ['dm³', 'décimètres cubes'], ['m³', 'mètres cubes'], ['km', 'kilomètres'], ['hm', 'hectomètres'], ['dam', 'décamètres'], ['dm', 'décimètres'], ['cm', 'centimètres'], ['mm', 'millimètres'], ['kg', 'kilogrammes'], ['hg', 'hectogrammes'], ['dag', 'décagrammes'], ['hl', 'hectolitres'], ['dl', 'décilitres'], ['cl', 'centilitres'], ['ml', 'millilitres'], ['DH', 'dirhams'], ['ha', 'hectares'], ['Ko', 'kilooctets'], ['Mo', 'mégaoctets'], ['Go', 'gigaoctets'], ['To', 'téraoctets'], ['min', 'minutes']];
+function speakable(t){
+  let s = String(t).replace(/(\d)[   ](?=\d{3}\b)/g, '$1');
+  s = s.replace(/=\s*\?/g, '= combien').replace(/\?\s*(?=[×÷+−=/])/g, 'combien ').replace(/([×÷+−])\s*\?/g, '$1 combien');
+  for (const [u, w] of UNITS_SAY) s = s.split(new RegExp('(?<=\\d|\\s)' + u.replace(/[/]/g, '\\/') + '(?![\\wÀ-ÿ])')).join(' ' + w);
+  s = s.replace(/(\d+)\/(\d+)/g, '$1 sur $2').replace(/×/g, ' fois ').replace(/÷/g, ' divisé par ').replace(/−/g, ' moins ').replace(/\+/g, ' plus ').replace(/=/g, ' égale ')
+    .replace(/</g, ' plus petit que ').replace(/>/g, ' plus grand que ').replace(/…/g, ' ... ').replace(/²/g, ' au carré').replace(/³/g, ' au cube').replace(/%/g, ' pour cent').replace(/°/g, ' degrés').replace(/π/g, 'pi');
+  return s.replace(/(\d+) h\b/g, '$1 heures').replace(/\s+/g, ' ');
+}
+function say(text){
+  if (!('speechSynthesis' in window)){ toast('La lecture à voix haute n\'est pas disponible sur cet appareil.'); return; }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(speakable(text)); u.lang = 'fr-FR'; if (frVoice) u.voice = frVoice; u.rate = .9; speechSynthesis.speak(u); } catch (e) {}
+}
+const qSpeech = q => q.q + (q.opts ? '. Choisis : ' + q.opts.map(o => o.t).join(', ou ') + '.' : '');
+const autoRead = () => { const k = kid(); return !!k && (k.autoRead ?? ['cp', 'ce1'].includes(k.level)); };
+const CHEERS = ['Bravo !', 'Super !', 'Génial !', 'Bien joué !', 'Exact !', 'Parfait !'];
+function qWidget(q, box, onDone){
+  const fb = box.querySelector('.fb');
+  const done = (ok, msg) => { fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.textContent = msg; if (autoRead()) say(msg.replace(/ \+10$/, '')); onDone(ok); };
+  box.querySelector('.say')?.addEventListener('click', () => say(qSpeech(q)));
+  if (q.opts){
+    box.querySelectorAll('button.opt').forEach((b, i) => b.addEventListener('click', () => {
+      if (box.dataset.done) return; box.dataset.done = 1;
+      const ok = q.opts[i].ok;
+      box.querySelectorAll('button.opt').forEach((x, j) => { if (q.opts[j].ok) x.classList.add('good'); x.disabled = true; });
+      if (!ok) b.classList.add('bad');
+      done(ok, ok ? CHEERS[Math.floor(Math.random() * CHEERS.length)] + ' +10' : 'Presque ! La bonne réponse est surlignée.');
+    }));
+  } else {
+    const inp = box.querySelector('input'), go = box.querySelector('.go');
+    const submit = () => {
+      if (box.dataset.done || !inp.value.trim()) return; box.dataset.done = 1;
+      const ok = check(inp.value, q.a); inp.disabled = true; go.disabled = true;
+      done(ok, ok ? CHEERS[Math.floor(Math.random() * CHEERS.length)] + ' +10' : 'Presque ! La réponse était : ' + q.a + (q.unit ? ' ' + q.unit : ''));
+    };
+    go.addEventListener('click', submit);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+  }
+}
+
+/* ---------- niveau : chemin ---------- */
+const WAVE = [0, 6, 10, 6, 0, -6, -10, -6];
+let curLevel = null;
+function renderLevel(id){
+  const lv = LV(id); curLevel = lv; const p = P();
+  document.documentElement.style.setProperty('--lv', lv.color);
+  $('lv-title').textContent = lv.short + ' · ' + lv.name + ' du primaire';
+  const tot = lessonCount(lv);
+  $('lv-act').classList.toggle('hide', isOpen(lv.id));
+  $('act-fb').textContent = '';
+  $('lv-sub').textContent = `${tot} étapes · ${starsOf(lv, p)} étoiles sur ${tot * 3}. Lis « Je retiens », puis gagne jusqu'à 3 étoiles par leçon.`;
+  const U = units(lv);
+  $('lv-jump').innerHTML = U.map((u, i) => `<a href="#${lv.id}" data-jump="u${i}">${u.custom ? 'Leçons ajoutées' : 'Unité ' + esc(u.u)}</a>`).join('');
+  let nextSet = false, k = 0;
+  $('lv-units').innerHTML = U.map((u, ui) => `<div class="unit" id="u${ui}"><div class="unit-h"><h3>${u.custom ? 'Leçons ajoutées' : 'Unité ' + esc(u.u)}</h3><small>${u.custom ? 'depuis l\'espace adulte' : u.s === 1 ? '1er semestre' : '2e semestre'}</small></div><div class="path">` +
+    u.items.map((it, ii) => {
+      const st = p.stars[it.key]; const isEv = it.gen && it.gen.startsWith('eval');
+      const next = !st && !nextSet && !it.locked; if (next) nextSet = true;
+      const cls = (isEv ? 'ev' : '') + (it.locked ? ' lockd' : '');
+      return `<div class="stone" style="--x:${WAVE[(k++) % WAVE.length]}">
+        <button class="node ${cls} ${next ? 'next' : st === undefined && !isEv ? 'todo' : ''}" data-u="${ui}" data-i="${ii}" aria-label="${esc(it.title)}${it.locked ? ' (manuel à activer)' : ''}">${it.locked ? LOCK : isEv ? '★' : esc(it.n)}</button>
+        ${starsHtml(st || 0)}
+        <div class="lab">${esc(it.title)}${it.page ? `<small>Manuel p. ${it.page}</small>` : ''}</div>
+        ${next ? `<div class="bubble">${mina(44)}<span>${Object.keys(p.stars).some(x => x.startsWith(lv.id)) ? 'À toi !' : 'On commence ?'}</span></div>` : ''}
+      </div>`; }).join('') + '</div></div>').join('');
+}
+const LOCK = `<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>`;
+$('act-form').addEventListener('submit', async e => { e.preventDefault(); const r = await tryCode($('act-code').value); const fb = $('act-fb'); fb.className = 'fb ' + (r.ok ? 'ok' : 'no'); fb.textContent = r.msg;
+  if (r.ok){ $('act-code').value = ''; toast(r.msg); if (r.lv !== curLevel.id) location.hash = r.lv; else renderLevel(r.lv); } });
+$('lv-jump').addEventListener('click', e => { const a = e.target.closest('[data-jump]'); if (!a) return; e.preventDefault(); $(a.dataset.jump)?.scrollIntoView({behavior:'smooth'}); });
+$('lv-units').addEventListener('click', e => { const b = e.target.closest('.node'); if (!b) return; const U = units(curLevel);
+  if (U[+b.dataset.u].items[+b.dataset.i].locked){ toast('Cette leçon s\'ouvre avec le code de ton manuel.'); window.scrollTo(0, 0); $('act-code').focus(); return; } openLesson(U[+b.dataset.u].items[+b.dataset.i], U[+b.dataset.u], curLevel); });
+
+/* ---------- leçon ---------- */
+let backHash = 'accueil';
+const ideaHtml = t => String(t).split('\n').filter(Boolean).map(l => /^exemple/i.test(l) ? `<p><span class="ex">${esc(l)}</span></p>` : `<p>${esc(l)}</p>`).join('');
+function makeQs(it, unit, lv){
+  if (it.custom) return it.custom.qs.map(q => q.opts ? {...q, opts:shuf(q.opts)} : q);
+  let keys = [it.gen], n = 10;
+  if (it.gen.startsWith('eval')){
+    n = 10; const all = units(lv).filter(u => !u.custom);
+    const pool = it.gen === 'eval' ? unit.items : it.gen === 'evalS' ? all.filter(u => u.s === unit.s).flatMap(u => u.items) : all.flatMap(u => u.items);
+    keys = pool.filter(x => x.gen && !x.gen.startsWith('eval')).map(x => x.gen);
+  }
+  const out = [], seen = new Set();
+  for (let t = 0; out.length < n && t < 60; t++){ const q = generate(keys[(out.length + t) % keys.length]); if (seen.has(q.q) && t < 50) continue; seen.add(q.q); out.push(q); }
+  if (it.gen.startsWith('eval')) return shuf(out);
+  return out;
+}
+let curView = '';
+function show(v){
+  curView = v;
+  $('fab-back').classList.toggle('hide', v === 'accueil' || v === 'pause');
+  for (const k of ['accueil', 'level', 'lesson', 'profils', 'adulte', 'pause']) $('v-' + k).classList.toggle('hide', k !== v);
+  for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
+}
+function openLesson(it, unit, lv){
+  if (!it.preview && cur && blockReason(kid())){ showPause(); return; }
+  show('lesson'); window.scrollTo(0, 0);
+  document.documentElement.style.setProperty('--lv', lv.color);
+  backHash = lv.id;
+  const box = $('lesson-box'); const res = []; let qs = [];
+  const isEv = it.gen && it.gen.startsWith('eval');
+  const meta = `${esc(lv.short)} · ${unit.custom ? 'Leçon ajoutée' : 'Unité ' + esc(unit.u)}${isEv ? '' : ' · Leçon ' + esc(it.n)}${it.page ? ' · Manuel p. ' + it.page : ''}`;
+  const start = () => { qs = makeQs(it, unit, lv); res.length = 0; step(0); };
+  const step = i => {
+    const dots = `<div class="dots">${qs.map((_, j) => `<i class="${j < i ? (res[j] ? 'ok' : 'no') : j === i ? 'cur' : ''}"></i>`).join('')}</div>`;
+    if (i === -1){
+      box.innerHTML = `<p class="kicker">${meta}</p><h2>${esc(it.title)}</h2>` + (isEv
+        ? `<div class="idea"><p>Un mélange de questions sur ${it.gen === 'eval' ? 'toute l\'unité' : it.gen === 'evalS' ? 'tout le semestre' : 'toute l\'année'}. Prends ton temps !</p></div><button id="start" style="margin-top:8px">Je commence (10 questions)</button>`
+        : `<span class="retiens">Je retiens</span> <button type="button" class="say small" id="say-ret" aria-label="Écouter « Je retiens »">${SPK}</button><div class="idea">${ideaHtml(it.retiens)}</div>` + (it.custom && !it.custom.qs.length ? '' : `<button id="start" style="margin-top:8px">Je m'entraîne (${it.custom ? it.custom.qs.length : 10} questions)</button>`));
+      $('start')?.addEventListener('click', start);
+      $('say-ret')?.addEventListener('click', () => say(it.title + '. ' + String(it.retiens).replace(/\n/g, '. ')));
+      return;
+    }
+    if (i >= qs.length){
+      const sc = res.filter(Boolean).length, n = qs.length, stars = sc >= n ? 3 : sc >= Math.ceil(n * .75) ? 2 : sc >= Math.ceil(n / 2) ? 1 : 0;
+      let bonus = 0;
+      if (cur && !it.preview){ const p = P(); p.stars[it.key] = Math.max(p.stars[it.key] || 0, stars); p.hist.unshift({key:it.key, lv:lv.id, title:it.title, sc, n, stars, at:Date.now()}); p.hist = p.hist.slice(0, 40); saveP(p); if (sc === n){ bonus = 5; addXp(5); } }
+      box.innerHTML = `<div class="end pop">${mina(110, sc * 2 >= n)}<div><p class="kicker">${esc(it.title)}</p>${starsHtml(stars)}
+        <p class="qbig" style="margin:8px 0">${sc} / ${n} · ${sc === n ? 'Parfait !' : sc * 2 >= n ? 'Bien joué !' : 'On réessaie ?'}</p>
+        <p class="xp">${cur ? '+' + (sc * 10 + bonus) + ' points' + (bonus ? ' (dont 5 de bonus sans faute)' : '') : 'Crée un profil pour garder tes étoiles.'}</p></div></div>${dots}
+        <div class="row"><button id="cont">${it.preview ? 'Retour à l\'espace adulte' : 'Continuer le chemin'}</button><button class="ghost" id="again">Recommencer</button>${isEv ? '' : '<button class="ghost" id="reread">Relire « Je retiens »</button>'}</div>`;
+      $('cont').addEventListener('click', () => { if (location.hash.slice(1) === backHash) route(); else location.hash = backHash; });
+      $('again').addEventListener('click', start);
+      $('reread')?.addEventListener('click', () => step(-1)); return;
+    }
+    box.removeAttribute('data-done');
+    box.innerHTML = `<p class="kicker">${esc(it.title)} · question ${i + 1} sur ${qs.length}</p>${dots}` + qHtml(qs[i]) + `<button class="hide" id="next" style="margin-top:6px">${i + 1 < qs.length ? 'Question suivante' : 'Voir mon score'}</button>`;
+    qWidget(qs[i], box, ok => { res[i] = ok; if (!it.preview) logDay(d => { d.q++; if (ok) d.ok++; }); if (ok && !it.preview) addXp(10); $('next').classList.remove('hide'); $('next').focus(); });
+    $('next').addEventListener('click', () => step(i + 1));
+    box.querySelector('input')?.focus();
+    if (autoRead()) setTimeout(() => say(qSpeech(qs[i])), 250);
+  };
+  step(-1);
+}
+$('back').addEventListener('click', () => { if (location.hash.slice(1) === backHash) route(); else location.hash = backHash; });
+
+$('fab-back').addEventListener('click', () => {
+  try { speechSynthesis.cancel(); } catch (e) {}
+  const to = curView === 'lesson' ? backHash : 'accueil';
+  if (location.hash.slice(1) === to) route(); else location.hash = to;
+});
+/* ---------- profils ---------- */
+let newColor = COLORS[0], newPhoto = null;
+function showNewPhoto(){ const v = $('kid-photo-prev'); v.style.background = newPhoto ? `url(${newPhoto}) center/cover` : 'var(--lock)'; v.textContent = newPhoto ? '' : '+'; $('kid-photo-del').classList.toggle('hide', !newPhoto); }
+$('kid-photo').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { newPhoto = await photoData(f); } catch (err) { toast('Impossible de lire cette photo.'); } showNewPhoto(); });
+$('kid-photo-del').addEventListener('click', () => { newPhoto = null; showNewPhoto(); });
+const levelOpts = sel => LEVELS.map(l => `<option value="${l.id}"${l.id === sel ? ' selected' : ''}>${esc(l.name)} (${esc(l.short)})</option>`).join('');
+$('kid-level').innerHTML = levelOpts('cp'); $('ad-level').innerHTML = levelOpts('cp');
+function renderKids(){
+  $('kids').innerHTML = profiles.map(k => { const p = store.get('mm-p-' + k.id, {xp:0}); const lv = LV(k.level);
+    return `<div class="kidwrap"><button class="kid" data-k="${esc(k.id)}"><span class="av" style="${avStyle(k)}">${avTxt(k)}</span>${esc(k.name)}<small>${esc(lv ? lv.name : '')} · ${p.xp} points</small></button></div>`; }).join('') +
+    `<button class="kid add" id="add-kid"><span class="av" style="background:var(--lock);color:var(--soft)">+</span>Ajouter un enfant<small>prénom, année, photo</small></button>`;
+  $('swatches').innerHTML = COLORS.map(c => `<button type="button" style="background:${c}" aria-label="Couleur" aria-pressed="${c === newColor}" data-c="${c}"></button>`).join('');
+}
+$('kids').addEventListener('click', e => {
+  if (e.target.closest('#add-kid')){ $('newkid').classList.remove('hide'); $('kid-name').focus(); return; }
+  const b = e.target.closest('[data-k]'); if (b){ cur = b.dataset.k; store.set('mm-cur', cur); renderChip(); if (location.hash.slice(1) === kid().level) route(); else location.hash = kid().level; }
+});
+$('swatches').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b){ newColor = b.dataset.c; renderKids(); } });
+$('kid-cancel').addEventListener('click', () => $('newkid').classList.add('hide'));
+$('newkid').addEventListener('submit', e => {
+  e.preventDefault(); const name = $('kid-name').value.trim(); if (!name){ $('kid-name').focus(); return; }
+  const k = {id:'k' + Date.now().toString(36), name, color:newColor, level:$('kid-level').value}; if (newPhoto) k.photo = newPhoto; profiles.push(k); store.set('mm-profiles', profiles);
+  cur = k.id; store.set('mm-cur', cur); $('kid-name').value = ''; $('newkid').classList.add('hide');
+  newColor = COLORS[profiles.length % COLORS.length]; newPhoto = null; showNewPhoto(); renderChip(); location.hash = k.level;
+});
+
+/* ---------- espace adulte ---------- */
+const src = $('src');
+src.value = store.get('mm-draft2', null) ?? `# Le double et la moitié
+Le double d'un nombre, c'est ce nombre + lui-même. La moitié, c'est le partager en 2 parts égales.
+Exemple : le double de 6 est 12 ; la moitié de 12 est 6
+
+? Le double de 8 → 16
+? La moitié de 20 → 10
+? Le double de 15 ? [*30] [25] [20]`;
+function renderPreview(){
+  store.set('mm-draft2', src.value);
+  const L = parse(src.value);
+  $('preview').innerHTML = L.length ? L.map(l => `<div><span><b>${esc(l.title)}</b> · ${l.qs.length} question${l.qs.length > 1 ? 's' : ''}${l.text.some(Boolean) ? '' : ' · « Je retiens » manquant'}</span></div>`).join('') : '<p class="note">Commence une leçon par une ligne « # Titre ».</p>';
+}
+function renderMine(){
+  const L = mine.map(d => ({d, l:parse(d.src)[0]})).filter(x => x.l);
+  $('mylist').innerHTML = L.length ? '<b>Leçons ajoutées</b>' + L.map(x => `<div><span>${esc(LV(x.d.level)?.short || '')} · ${esc(x.l.title)} · ${x.l.qs.length} q.</span><button class="del" data-del="${esc(x.d.id)}">Supprimer</button></div>`).join('') : '';
+}
+$('mylist').addEventListener('click', e => { const d = e.target.closest('[data-del]'); if (!d) return; if (!d.dataset.sure){ d.dataset.sure = 1; d.textContent = 'Confirmer'; return; } removeMine(d.dataset.del); });
+src.addEventListener('input', renderPreview);
+let photo = null;
+function setPhoto(f){
+  if (!f || !f.type.startsWith('image/')) return;
+  photo = f; const img = $('ph-img'); img.src = URL.createObjectURL(f); img.classList.remove('hide'); $('ph-txt').classList.add('hide');
+  $('transcribe').disabled = !sampleFn; if (sampleFn) $('tr-msg').textContent = '';
+}
+$('photo').addEventListener('change', e => setPhoto(e.target.files[0]));
+const drop = $('drop');
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); setPhoto(e.dataTransfer.files[0]); });
+async function shrink(f){
+  try { const bmp = await createImageBitmap(f); const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); return await new Promise(r => c.toBlob(b => r(b || f), 'image/jpeg', .85));
+  } catch (e) { return f; }
+}
+$('transcribe').addEventListener('click', async () => {
+  if (!sampleFn || !photo) return;
+  const btn = $('transcribe'), msg = $('tr-msg'); btn.disabled = true; msg.textContent = 'Claude lit la page…';
+  try {
+    const prompt = `Tu transcris une photo de notes manuscrites de mathématiques (école primaire, programme marocain) en leçons pour l'application Micro Math.
+Réponds UNIQUEMENT avec le texte au format ci-dessous, en français, sans commentaire ni bloc de code.
+# Titre de la leçon
+<1 à 3 lignes courtes : l'essentiel à retenir, adapté aux enfants>
+Exemple : <un exemple résolu>
+? <question à réponse libre> → <réponse courte>
+? <question QCM> [*bonne réponse] [mauvaise] [mauvaise]
+Plusieurs leçons se suivent, chacune commence par #.
+Règles : garde le contenu de l'auteur, corrige seulement l'orthographe évidente. Maths en texte simple (×, ÷, −, ², fractions a/b). Transforme les exercices en lignes « ? ». Si une réponse manque, calcule-la. 3 à 6 questions par leçon. Passage illisible : [illisible].`;
+    const r = await sampleFn(prompt, {images:[await shrink(photo)], onText:({text}) => { if (text && text !== 'Thinking...'){ src.value = text; renderPreview(); } }});
+    src.value = r.text.replace(/^```\w*\n?|```$/g, '').trim(); renderPreview();
+    msg.textContent = 'Transcription terminée. Relis, corrige si besoin, puis ajoute au chemin.';
+  } catch (e) {
+    msg.textContent = e?.code === 'rate_limited' ? 'Trop de demandes, réessaie dans une minute.' : e?.code === 'not_granted' ? 'Accès à Claude refusé : recopie le texte à droite.' : 'La transcription a échoué. Réessaie ou recopie le texte.';
+  }
+  btn.disabled = false;
+});
+async function saveMine(list){
+  store.set('mm-mine2', mine);
+  if (db && uid) for (const d of list) await db.doc('data/users/' + uid + '/lessons/' + d.id).set({src:d.src, level:d.level, at:Date.now()});
+}
+async function removeMine(id){
+  mine = mine.filter(d => d.id !== id); store.set('mm-mine2', mine); renderMine();
+  try { if (db && uid) await db.doc('data/users/' + uid + '/lessons/' + id).delete(); } catch (e) {}
+}
+const block = l => ['# ' + l.title, ...l.text, '', ...l.qs.map(q => '? ' + q.q + (q.opts ? ' ' + q.opts.map(o => '[' + (o.ok ? '*' : '') + o.t + ']').join(' ') : ' → ' + q.a))].join('\n');
+$('save').addEventListener('click', async () => {
+  const L = parse(src.value), m = $('save-msg'), level = $('ad-level').value;
+  if (!L.length){ m.className = 'fb no'; m.textContent = 'Rien à ajouter : écris au moins « # Titre » et une question.'; return; }
+  const add = L.map(l => ({id:'m' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), level, src:block(l)}));
+  mine = mine.concat(add);
+  try { await saveMine(add); m.className = 'fb ok'; m.textContent = `${add.length} leçon${add.length > 1 ? 's ajoutées' : ' ajoutée'} au chemin de la ${LV(level).name}.`; }
+  catch (e) { m.className = 'fb no'; m.textContent = 'Ajoutée sur cet appareil seulement (la sauvegarde en ligne a échoué).'; }
+  renderMine();
+});
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(src.value); $('save-msg').className = 'fb ok'; $('save-msg').textContent = 'Texte copié.'; }
+  catch (e) { src.select(); $('save-msg').className = 'fb'; $('save-msg').textContent = 'Texte sélectionné : copie-le avec Ctrl+C.'; }
+});
+$('try').addEventListener('click', () => { const l = parse(src.value)[0]; if (!l) return; const lv = LV($('ad-level').value);
+  openLesson({key:'preview', n:'+', title:l.title, custom:l, retiens:l.text.join('\n'), preview:true}, {u:'+', custom:true, items:[]}, lv); backHash = 'adulte'; });
+
+/* ---------- contrôle parental ---------- */
+function blockReason(k){
+  if (!k) return null; const c = ctrl(k); const h = new Date().getHours();
+  if (c.pause === dayKey()) return {t:'Pause décidée par un adulte', m:`Les maths reprennent demain. Bravo pour ton travail, ${k.name} !`};
+  if (!(c.from === 0 && c.to === 24) && (h < c.from || h >= c.to)) return {t:'Ce n\'est pas l\'heure des maths', m:`Tu peux jouer entre ${c.from} h et ${c.to} h.`};
+  if (c.limit){ const d = PK(k.id).days[dayKey()]; if (d && d.sec >= c.limit * 60) return {t:'C\'est l\'heure de la pause !', m:`Tu as fait tes ${c.limit} minutes de maths aujourd'hui. À demain, ${k.name} !`}; }
+  return null;
+}
+let fromPause = false;
+function showPause(){ const r = blockReason(kid()) || {t:'Pause', m:''}; $('pause-title').textContent = r.t; $('pause-msg').textContent = r.m; $('pause-mina').innerHTML = mina(90, true); fromPause = true; show('pause'); }
+let lastAct = Date.now(), warned = '';
+for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, () => { lastAct = Date.now(); }, true);
+setInterval(() => {
+  if (!cur || document.hidden || Date.now() - lastAct > 90000) return;
+  if (!['lesson', 'level', 'accueil'].includes(curView)) return;
+  logDay(d => { d.sec += 5; });
+  const r = blockReason(kid());
+  if (r && curView !== 'lesson') showPause();
+  else if (r && warned !== dayKey()){ warned = dayKey(); toast('Temps terminé : finis cette leçon, puis c\'est la pause.'); }
+}, 5000);
+
+/* ---------- espace adulte ---------- */
+let adultOpen = false, adultTab = 'suivi', adultKid = null, gateMode = '', resetAns = 0;
+const updKid = (id, patch) => { profiles = profiles.map(p => p.id === id ? {...p, ...patch, ctrl:{...ctrl(p), ...(patch.ctrl || {})}} : p); store.set('mm-profiles', profiles); renderChip(); };
+const mins = s => Math.round((s || 0) / 60);
+function renderGate(){
+  const has = !!store.get('mm-pin', null);
+  gateMode = gateMode === 'reset' ? 'reset' : has ? 'enter' : 'create';
+  $('pin').value = ''; $('pin2').value = ''; $('gate-fb').textContent = '';
+  $('pin2').classList.toggle('hide', gateMode !== 'create');
+  $('forgot').classList.toggle('hide', gateMode !== 'enter');
+  $('pin').maxLength = gateMode === 'reset' ? 5 : 4;
+  if (gateMode === 'create'){ $('gate-msg').textContent = 'Première visite : choisis un code parent à 4 chiffres. Il empêche les enfants d\'entrer ici.'; $('gate-btn').textContent = 'Créer le code'; }
+  else if (gateMode === 'enter'){ $('gate-msg').textContent = 'Entre ton code parent à 4 chiffres.'; $('gate-btn').textContent = 'Entrer'; }
+  else { const a = R(12, 19), b = R(12, 19); resetAns = a * b; $('gate-msg').textContent = `Pour créer un nouveau code, réponds à ce calcul : ${a} × ${b} = ?`; $('gate-btn').textContent = 'Valider'; }
+  setTimeout(() => $('pin').focus(), 0);
+}
+$('forgot').addEventListener('click', () => { gateMode = 'reset'; renderGate(); });
+$('gate-form').addEventListener('submit', e => {
+  e.preventDefault(); const v = $('pin').value.trim(), fb = $('gate-fb'); fb.className = 'fb no';
+  if (gateMode === 'reset'){ if (+v === resetAns){ store.set('mm-pin', null); gateMode = 'create'; renderGate(); } else fb.textContent = 'Ce n\'est pas le bon résultat.'; return; }
+  if (!/^\d{4}$/.test(v)){ fb.textContent = 'Le code doit avoir 4 chiffres.'; return; }
+  if (gateMode === 'create'){ if (v !== $('pin2').value.trim()){ fb.textContent = 'Les deux codes ne sont pas identiques.'; return; } store.set('mm-pin', v); }
+  else if (v !== store.get('mm-pin', null)){ fb.textContent = 'Code incorrect.'; $('pin').value = ''; return; }
+  adultOpen = true; if (fromPause && cur){ adultTab = 'regles'; adultKid = cur; } fromPause = false; renderAdult();
+});
+$('lock').addEventListener('click', () => { adultOpen = false; location.hash = 'accueil'; });
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b){ adultTab = b.dataset.tab; renderAdult(); } });
+$('kidpick').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b){ adultKid = b.dataset.pick; renderAdult(); } });
+
+function renderAdult(){
+  $('gate').classList.toggle('hide', adultOpen); $('adult').classList.toggle('hide', !adultOpen);
+  if (!adultOpen){ renderGate(); return; }
+  document.querySelectorAll('.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === adultTab));
+  for (const t of ['suivi', 'regles', 'manuels', 'ajout']) $('tab-' + t).classList.toggle('hide', t !== adultTab);
+  if (!profiles.some(p => p.id === adultKid)) adultKid = cur && profiles.some(p => p.id === cur) ? cur : profiles[0]?.id || null;
+  $('kidpick').classList.toggle('hide', adultTab === 'ajout' || adultTab === 'manuels');
+  $('kidpick').innerHTML = profiles.map(k => `<button data-pick="${esc(k.id)}" aria-pressed="${k.id === adultKid}"><span class="av" style="${avStyle(k)}">${avTxt(k)}</span>${esc(k.name)}</button>`).join('') + `<a class="btnlink ghost" href="#profils">+ Ajouter un enfant</a>`;
+  if (adultTab === 'ajout'){ renderPreview(); renderMine(); return; }
+  if (adultTab === 'manuels'){ renderManuels(); return; }
+  const k = profiles.find(p => p.id === adultKid);
+  const box = $('tab-' + adultTab);
+  if (!k){ box.innerHTML = '<div class="box"><p>Aucun profil enfant pour l\'instant. Ajoute un enfant pour voir son suivi et régler son temps de jeu.</p></div>'; return; }
+  if (adultTab === 'suivi') renderSuivi(k, box); else renderRegles(k, box);
+}
+
+function renderManuels(){
+  $('tab-manuels').innerHTML = `<p class="sub">Chaque manuel Micro Math contient un code personnel imprimé. Sans code, seule l'unité I de chaque année est ouverte. Avec le code, toutes les leçons et évaluations de l'année sont disponibles sur cet appareil.</p>
+    <form class="row" id="ad-act"><input type="text" id="ad-code" placeholder="MM-CE2-AB3K-7QXT" autocomplete="off" aria-label="Code du manuel" style="width:15em;text-transform:uppercase"><button>Activer</button></form><p class="fb" id="ad-fb"></p>
+    <ul class="list" style="max-width:560px">${LEVELS.map(lv => `<li><span><b>${esc(lv.short)}</b> · ${esc(lv.name)}</span><span>${isOpen(lv.id) ? 'Activé' : 'Unité I seulement'}</span></li>`).join('')}</ul>`;
+  $('ad-act').addEventListener('submit', async e => { e.preventDefault(); const r = await tryCode($('ad-code').value); if (r.ok){ renderManuels(); } $('ad-fb').className = 'fb ' + (r.ok ? 'ok' : 'no'); $('ad-fb').textContent = r.msg; });
+}
+function renderSuivi(k, box){
+  const p = PK(k.id), c = ctrl(k), lv = LV(k.level);
+  const days = []; for (let i = 6; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); const key = dayKey(-i); days.push({lab:i === 0 ? 'Aujourd\'hui' : i === 1 ? 'Hier' : d.toLocaleDateString('fr-FR', {weekday:'short', day:'numeric'}), ...(p.days[key] || {sec:0, q:0, ok:0})}); }
+  const today = days[6], wk = days.reduce((a, d) => ({sec:a.sec + d.sec, q:a.q + d.q, ok:a.ok + d.ok}), {sec:0, q:0, ok:0});
+  const tot = lessonCount(lv), st = starsOf(lv, p);
+  const maxS = Math.max(c.limit * 60, ...days.map(d => d.sec), 60);
+  const U = units(lv); const byKey = {}; U.forEach(u => u.items.forEach(it => { byKey[it.key] = it; }));
+  const review = Object.entries(p.stars).filter(([key, s]) => s <= 1 && byKey[key]).map(([key]) => byKey[key]).slice(0, 6);
+  const when = t => { const d = new Date(t), diff = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); return diff === 0 ? 'aujourd\'hui' : diff === 1 ? 'hier' : d.toLocaleDateString('fr-FR', {day:'numeric', month:'short'}); };
+  const rate = wk.q ? Math.round(100 * wk.ok / wk.q) : null;
+  const advice = !wk.q ? `${k.name} n'a pas encore joué cette semaine. Dix minutes par jour suffisent pour progresser.` : rate >= 80 ? `${k.name} réussit très bien (${rate} %). Vous pouvez l'encourager à passer aux leçons suivantes.` : rate >= 50 ? `${k.name} progresse. Les leçons « à revoir » ci-dessous sont un bon point de départ.` : `${k.name} rencontre des difficultés. Relisez ensemble les « Je retiens » des leçons à revoir.`;
+  box.innerHTML = `<div class="tiles">
+      <div class="tile"><b>${mins(today.sec)} min</b><span>aujourd'hui${c.limit ? ' sur ' + c.limit + ' min permises' : ''}</span></div>
+      <div class="tile"><b>${mins(wk.sec)} min</b><span>sur les 7 derniers jours</span></div>
+      <div class="tile"><b>${rate === null ? '–' : rate + ' %'}</b><span>de bonnes réponses (${wk.q} questions)</span></div>
+      <div class="tile"><b>${st} ★</b><span>sur ${tot * 3} en ${esc(lv.name)}</span></div>
+    </div>
+    <p class="box" style="margin:0 0 18px"><b>En bref :</b> ${esc(advice)}</p>
+    <div class="cols">
+      <div class="box"><h3>Temps de jeu, 7 derniers jours</h3><div class="days">${days.map(d => `<div><span>${esc(d.lab)}</span><i class="${c.limit && d.sec >= c.limit * 60 ? 'lim' : ''}" style="width:${Math.round(100 * d.sec / maxS)}%"></i><em>${mins(d.sec)} min</em></div>`).join('')}</div>${c.limit ? `<p class="note">En rouge : limite de ${c.limit} min atteinte.</p>` : ''}</div>
+      <div class="box"><h3>Dernières leçons</h3>${p.hist.length ? `<ul class="list">${p.hist.slice(0, 7).map(h => `<li><span>${esc(LV(h.lv)?.short || '')} · ${esc(h.title)}<br><small class="note">${when(h.at)} · ${h.sc}/${h.n}</small></span>${starsHtml(h.stars)}</li>`).join('')}</ul>` : '<p class="note">Aucune leçon terminée pour l\'instant.</p>'}</div>
+      <div class="box"><h3>À revoir</h3>${review.length ? `<ul class="list">${review.map(it => `<li><span>${esc(it.title)}${it.page ? `<br><small class="note">Manuel p. ${it.page}</small>` : ''}</span>${starsHtml(p.stars[it.key])}</li>`).join('')}</ul>` : '<p class="note">Rien à revoir : toutes les leçons faites ont au moins 2 étoiles.</p>'}</div>
+      <div class="box"><h3>Progression en ${esc(lv.name)}</h3><div class="days">${U.map(u => { const n = u.items.length, s = u.items.reduce((a, it) => a + (p.stars[it.key] || 0), 0); return `<div><span>${u.custom ? 'Ajoutées' : 'Unité ' + esc(u.u)}</span><i style="width:${Math.round(100 * s / (n * 3))}%"></i><em>${s}/${n * 3} ★</em></div>`; }).join('')}</div></div>
+    </div>`;
+}
+
+function renderRegles(k, box){
+  const c = ctrl(k), p = PK(k.id), used = mins(p.days[dayKey()]?.sec);
+  const hours = (sel, from) => Array.from({length:from ? 24 : 24}, (_, i) => from ? i : i + 1).map(h => `<option value="${h}"${h === sel ? ' selected' : ''}>${h} h</option>`).join('');
+  box.innerHTML = `<div class="form">
+    <div class="field"><span>Photo</span><div class="row"><span class="av big" style="${avStyle(k)}">${avTxt(k)}</span><label class="btnlink ghost" for="r-photo">${okPhoto(k.photo) ? 'Changer la photo' : 'Ajouter une photo'}</label><input type="file" id="r-photo" accept="image/*" class="hide">${okPhoto(k.photo) ? '<button type="button" class="ghost" id="r-photo-del">Retirer</button>' : ''}</div><small>La photo reste sur cet appareil, elle n'est envoyée nulle part.</small></div>
+    <div class="field"><label for="r-name">Prénom</label><input type="text" id="r-name" maxlength="20" value="${esc(k.name)}"></div>
+    <div class="field"><label for="r-level">Année</label><select id="r-level">${levelOpts(k.level)}</select></div>
+    <div class="field"><span>Temps maximum par jour</span><div class="seg" id="r-limit">${[0, 15, 20, 30, 45, 60].map(v => `<button type="button" data-v="${v}" aria-pressed="${c.limit === v}">${v ? v + ' min' : 'Sans limite'}</button>`).join('')}</div><small>Aujourd'hui : ${used} min utilisées.</small></div>
+    <div class="field"><span>Heures autorisées</span><div class="row"><label for="r-from">de</label><select id="r-from">${hours(c.from, true)}</select><label for="r-to">à</label><select id="r-to">${hours(c.to, false)}</select><button type="button" class="ghost" id="r-allday">Toute la journée</button></div><small>${c.from === 0 && c.to === 24 ? 'Actuellement : toute la journée.' : `Actuellement : de ${c.from} h à ${c.to} h.`}</small></div>
+    <label class="switch"><input type="checkbox" id="r-read"${(k.autoRead ?? ['cp', 'ce1'].includes(k.level)) ? ' checked' : ''}> Lire chaque question à voix haute automatiquement (conseillé en 1re et 2e année)</label>
+    <label class="switch"><input type="checkbox" id="r-lock"${c.lock ? ' checked' : ''}> Rester sur son année (les autres années sont verrouillées)</label>
+    <div class="field"><span>Aujourd'hui</span><div class="row">
+      <button type="button" id="r-pause" class="${c.pause === dayKey() ? '' : 'ghost'}">${c.pause === dayKey() ? 'Reprendre aujourd\'hui' : 'Mettre en pause aujourd\'hui'}</button>
+      ${c.limit ? '<button type="button" class="ghost" id="r-bonus">Offrir 15 minutes de plus</button>' : ''}</div>
+      <small>${blockReason(k) ? 'Accès bloqué en ce moment : ' + esc(blockReason(k).t.toLowerCase()) + '.' : `Accès ouvert en ce moment pour ${esc(k.name)}.`}</small></div>
+    <div class="danger"><button type="button" id="r-reset">Remettre à zéro la progression</button><button type="button" id="r-del">Supprimer le profil</button></div>
+    <div class="field" style="border-top:2px dashed var(--line);padding-top:14px"><label for="r-pin">Changer le code parent</label><div class="row"><input type="password" id="r-pin" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Nouveau code"><button type="button" class="ghost" id="r-pinbtn">Enregistrer le code</button></div></div>
+  </div>`;
+  const saved = () => { toast('Enregistré'); renderAdult(); };
+  $('r-photo').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { updKid(k.id, {photo:await photoData(f)}); saved(); } catch (err) { toast('Impossible de lire cette photo.'); } });
+  $('r-photo-del')?.addEventListener('click', () => { updKid(k.id, {photo:null}); saved(); });
+  $('r-name').addEventListener('change', e => { const v = e.target.value.trim(); if (v){ updKid(k.id, {name:v}); saved(); } });
+  $('r-level').addEventListener('change', e => { updKid(k.id, {level:e.target.value}); saved(); });
+  $('r-limit').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b){ updKid(k.id, {ctrl:{limit:+b.dataset.v}}); saved(); } });
+  $('r-from').addEventListener('change', e => { const f = +e.target.value; updKid(k.id, {ctrl:{from:f, to:Math.max(f + 1, ctrl(k).to)}}); saved(); });
+  $('r-to').addEventListener('change', e => { const t = +e.target.value; updKid(k.id, {ctrl:{to:t, from:Math.min(t - 1, ctrl(k).from)}}); saved(); });
+  $('r-allday').addEventListener('click', () => { updKid(k.id, {ctrl:{from:0, to:24}}); saved(); });
+  $('r-read').addEventListener('change', e => { updKid(k.id, {autoRead:e.target.checked}); saved(); });
+  $('r-lock').addEventListener('change', e => { updKid(k.id, {ctrl:{lock:e.target.checked}}); saved(); });
+  $('r-pause').addEventListener('click', () => { updKid(k.id, {ctrl:{pause:ctrl(k).pause === dayKey() ? '' : dayKey()}}); saved(); });
+  $('r-bonus')?.addEventListener('click', () => { const q = PK(k.id); const d = q.days[dayKey()]; if (d){ d.sec = Math.max(0, d.sec - 900); store.set('mm-p-' + k.id, q); } saved(); });
+  $('r-reset').addEventListener('click', e => { const b = e.target; if (!b.dataset.sure){ b.dataset.sure = 1; b.textContent = 'Confirmer : tout remettre à zéro'; return; } store.set('mm-p-' + k.id, PDEF()); saved(); });
+  $('r-del').addEventListener('click', e => { const b = e.target; if (!b.dataset.sure){ b.dataset.sure = 1; b.textContent = `Confirmer : supprimer ${k.name}`; return; }
+    profiles = profiles.filter(x => x.id !== k.id); store.set('mm-profiles', profiles); try { localStorage.removeItem('mm-p-' + k.id); } catch (err) {}
+    if (cur === k.id){ cur = null; store.set('mm-cur', null); } adultKid = null; saved(); });
+  $('r-pinbtn').addEventListener('click', () => { const v = $('r-pin').value.trim(); if (!/^\d{4}$/.test(v)){ toast('Le code doit avoir 4 chiffres.'); return; } store.set('mm-pin', v); $('r-pin').value = ''; toast('Nouveau code enregistré'); });
+}
+
+/* ---------- navigation ---------- */
+function route(){
+  const h = location.hash.slice(1);
+  renderChip();
+  if (h !== 'adulte') adultOpen = false;
+  if (h === 'adulte'){ renderAdult(); show('adulte'); return; }
+  if (h === 'profils' || (!kid() && !profiles.length && h !== 'accueil' && !LV(h))){ renderKids(); show('profils'); if (!profiles.length) $('newkid').classList.remove('hide'); return; }
+  const k = kid();
+  if (k && blockReason(k)){ showPause(); return; }
+  if (LV(h)){ if (k && ctrl(k).lock && k.level !== h){ toast('Cette année est verrouillée par un adulte.'); location.hash = k.level; return; } renderLevel(h); show('level'); return; }
+  renderHome(); show('accueil');
+}
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+{ const m = location.pathname.match(/\/(cp|ce1|ce2|cm1|cm2|6e)\/?$/i); if (m && !location.hash){ try { history.replaceState(null, '', '/#' + m[1].toLowerCase()); } catch (e) { location.hash = m[1].toLowerCase(); } } }
+route();
+$('tr-msg').textContent = 'Ajoute une photo pour activer la transcription.';
+
+(async () => {
+  const c = window.claude; if (!c?.use){ $('tr-msg').textContent = 'Transcription automatique indisponible ici : recopie le texte.'; return; }
+  c.use('sample').then(s => { sampleFn = s; if (!s) $('tr-msg').textContent = 'Transcription automatique indisponible ici : recopie le texte.'; else if (photo) $('transcribe').disabled = false; }).catch(() => {});
+  try {
+    const [d, u] = await Promise.all([c.use('db'), c.use('user')]);
+    if (!d || !u) return;
+    const id = await u.id(); if (!id) return;
+    db = d; uid = id;
+    const snap = await db.collection('data/users/' + uid + '/lessons').get();
+    if (snap.metadata?.fromCache && !snap.docs.length) return;
+    const remote = snap.docs.map(x => ({id:x.id, src:x.data().src, level:x.data().level || 'cp', at:x.data().at || 0})).sort((a, b) => a.at - b.at);
+    const known = new Set(remote.map(r => r.id));
+    const localOnly = mine.filter(m => !known.has(m.id));
+    mine = remote.map(r => ({id:r.id, level:r.level, src:r.src})).concat(localOnly);
+    store.set('mm-mine2', mine);
+    if (localOnly.length) await saveMine(localOnly).catch(() => {});
+    if (!$('v-lesson').classList.contains('hide')) return;
+    route();
+  } catch (e) {}
+})();
+
+}
+</script>
+</body>
+</html>
