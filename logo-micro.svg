@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Collection Micro">
+<rect width="120" height="120" rx="18" fill="#fff"/>
+<polygon points="12,12 58,40 58,68 30,52 30,108 12,92" fill="#2c4f9e"/>
+<polygon points="108,14 62,42 62,68 90,52 90,108 108,92" fill="#5cc0e6"/>
+<text x="60" y="27" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="9.5" fill="#5a9cc8">Collection</text>
+<text x="60" y="102" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="22" fill="#3b7fb0">icro</text>
+</svg>

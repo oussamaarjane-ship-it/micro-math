@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Micro Math</title>
+<link rel="icon" type="image/svg+xml" href="logo-micro.svg">
+<link rel="apple-touch-icon" href="logo-micro.png">
 <meta name="claude:search" content="Micro Math est le site de la collection de manuels de mathématiques pour l'enseignement primaire, de la 1re à la 6e année, adaptée au programme marocain. Chaque enfant a son profil, suit le chemin des leçons de son niveau unité par unité, lit l'essentiel « Je retiens » puis s'entraîne avec des exercices corrigés, gagne des points, des étoiles et une série de jours. Un espace adulte transforme une photo de notes manuscrites en leçon. Le style rappelle un cahier d'écolier, encre bleue et surligneur jaune, avec une mascotte crayon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -26,6 +28,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-
 .logo{font:700 clamp(36px,5vw,52px)/1.05 Caveat,cursive;margin:0;color:#fff;text-decoration:none}
 .logo span{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 88%,transparent 88%);padding:0 4px}
 .brand{display:flex;align-items:center;gap:14px}
+.mlogo{background:#fff}
 .edlogo{height:clamp(56px,7vw,84px);width:auto;border-radius:12px;border:2px solid #ffffff55;flex:none}
 .pub{font-size:13px;opacity:.85;margin:2px 0 0}
 nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -208,7 +211,7 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
 <body>
 <header class="top band">
   <div class="wrap bar">
-    <div class="brand"><img src="logo-juniors.jpg" alt="Les Juniors, Édition et Diffusion" class="edlogo" width="480" height="327"><div><a href="#accueil" class="logo">Micro <span>Math</span></a><p class="pub">Mathématiques · enseignement primaire · Les Juniors, Édition et Diffusion</p></div></div>
+    <div class="brand"><img src="logo-micro.svg" alt="Collection Micro" class="edlogo mlogo" width="120" height="120"><img src="logo-juniors.jpg" alt="Les Juniors, Édition et Diffusion" class="edlogo" width="480" height="327"><div><a href="#accueil" class="logo">Micro <span>Math</span></a><p class="pub">Mathématiques · enseignement primaire · Les Juniors, Édition et Diffusion</p></div></div>
     <nav>
       <a href="#accueil" id="nav-accueil">Accueil</a>
       <a href="#adulte" id="nav-adulte">Espace adulte</a>
