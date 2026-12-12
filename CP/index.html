@@ -236,7 +236,7 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
     <nav>
       <a href="#accueil" id="nav-accueil">Accueil</a>
       <a href="#adulte" id="nav-adulte">Espace adulte</a>
-      <a href="#reference" id="nav-reference">Référence pédagogique</a>
+      <a href="#guides" id="nav-reference">Guides pédagogiques</a>
       <a href="#profils" id="chip"><span class="av" id="chip-av">?</span><span id="chip-name">Qui joue ?</span><span class="xpchip" id="chip-xp"></span></a>
     </nav>
   </div>
@@ -368,8 +368,8 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
   </div></section>
 
   <section id="v-reference" class="band hide"><div class="wrap">
-    <h2>Référence pédagogique</h2>
-    <p class="sub">Les manuels Micro Math de la collection, de la 1re à la 6e année, en PDF. Pour les parents et les enseignants.</p>
+    <h2>Guides pédagogiques</h2>
+    <p class="sub">Les guides pédagogiques de la collection Micro Math, de la 1re à la 6e année, en PDF. Pour les enseignants et les parents.</p>
     <div class="refgrid" id="refgrid"></div>
   </div></section>
 
@@ -1706,14 +1706,14 @@ function renderRegles(k, box){
 }
 
 /* ---------- navigation ---------- */
-// Manuels en PDF : ajouter le nom du fichier (dossier ref/) quand il est disponible.
-const REF_PDF = { cp:'', ce1:'', ce2:'', cm1:'', cm2:'', '6e':'' };
+// Guides pédagogiques en PDF (dossier guides/).
+const REF_PDF = { cp:'guide-micro-math-cp.pdf', ce1:'guide-micro-math-ce1.pdf', ce2:'guide-micro-math-ce2.pdf', cm1:'guide-micro-math-cm1.pdf', cm2:'guide-micro-math-cm2.pdf', '6e':'guide-micro-math-6e.pdf' };
 function renderRef(){
   $('refgrid').innerHTML = LEVELS.map(l => {
     const f = REF_PDF[l.id];
     const n = l.units.reduce((a, u) => a + u.items.length, 0);
     return `<div class="refcard" style="--c:${l.color}"><h3>${esc(l.name)}</h3><p>${esc(l.short)} · ${l.units.length} unités · ${n} leçons</p>`
-      + (f ? `<a class="btnlink" href="ref/${f}" target="_blank" rel="noopener">Ouvrir le manuel (PDF)</a>` : `<p class="soon">PDF bientôt disponible</p>`)
+      + (f ? `<a class="btnlink" href="guides/${f}" target="_blank" rel="noopener">Ouvrir le guide (PDF)</a>` : `<p class="soon">PDF bientôt disponible</p>`)
       + `<a class="btnlink ghost" href="#${l.id}">Voir les leçons</a></div>`;
   }).join('');
 }
@@ -1722,7 +1722,7 @@ function route(){
   renderChip();
   if (h !== 'adulte') adultOpen = false;
   if (h === 'adulte'){ renderAdult(); show('adulte'); return; }
-  if (h === 'reference'){ renderRef(); show('reference'); return; }
+  if (h === 'guides' || h === 'reference'){ renderRef(); show('reference'); return; }
   if (h === 'profils' || (!kid() && !profiles.length && h !== 'accueil' && !LV(h))){ renderKids(); show('profils'); if (!profiles.length) $('newkid').classList.remove('hide'); return; }
   const k = kid();
   if (k && blockReason(k)){ showPause(); return; }
