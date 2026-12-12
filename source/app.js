@@ -237,8 +237,8 @@ let curView = '';
 function show(v){
   curView = v;
   $('fab-back').classList.toggle('hide', v === 'accueil' || v === 'pause');
-  for (const k of ['accueil', 'level', 'lesson', 'profils', 'adulte', 'pause']) $('v-' + k).classList.toggle('hide', k !== v);
-  for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
+  for (const k of ['accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference']) $('v-' + k).classList.toggle('hide', k !== v);
+  for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils'], ['nav-reference', v === 'reference']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
 }
 function openLesson(it, unit, lv){
   if (!it.preview && cur && blockReason(kid())){ showPause(); return; }
@@ -533,11 +533,23 @@ function renderRegles(k, box){
 }
 
 /* ---------- navigation ---------- */
+// Manuels en PDF : ajouter le nom du fichier (dossier ref/) quand il est disponible.
+const REF_PDF = { cp:'', ce1:'', ce2:'', cm1:'', cm2:'', '6e':'' };
+function renderRef(){
+  $('refgrid').innerHTML = LEVELS.map(l => {
+    const f = REF_PDF[l.id];
+    const n = l.units.reduce((a, u) => a + u.items.length, 0);
+    return `<div class="refcard" style="--c:${l.color}"><h3>${esc(l.name)}</h3><p>${esc(l.short)} · ${l.units.length} unités · ${n} leçons</p>`
+      + (f ? `<a class="btnlink" href="ref/${f}" target="_blank" rel="noopener">Ouvrir le manuel (PDF)</a>` : `<p class="soon">PDF bientôt disponible</p>`)
+      + `<a class="btnlink ghost" href="#${l.id}">Voir les leçons</a></div>`;
+  }).join('');
+}
 function route(){
   const h = location.hash.slice(1);
   renderChip();
   if (h !== 'adulte') adultOpen = false;
   if (h === 'adulte'){ renderAdult(); show('adulte'); return; }
+  if (h === 'reference'){ renderRef(); show('reference'); return; }
   if (h === 'profils' || (!kid() && !profiles.length && h !== 'accueil' && !LV(h))){ renderKids(); show('profils'); if (!profiles.length) $('newkid').classList.remove('hide'); return; }
   const k = kid();
   if (k && blockReason(k)){ showPause(); return; }

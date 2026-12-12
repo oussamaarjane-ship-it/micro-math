@@ -216,6 +216,11 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
 .cover.locked{filter:grayscale(.8);opacity:.6}
 @media(max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
 .hide{display:none!important}
+.refgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:16px}
+.refcard{background:var(--paper);border-radius:16px;padding:18px;border-top:8px solid var(--c);display:grid;gap:10px;box-shadow:0 3px 0 #0002}
+.refcard h3{margin:0;font:700 30px/1.1 Caveat,cursive;color:var(--c)}
+.refcard p{margin:0;color:var(--soft);font-size:14px}
+.refcard .soon{color:var(--soft);font-style:italic}
 @media(max-width:900px){.covers{grid-template-columns:repeat(2,minmax(0,1fr))}.homegrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.covers{gap:12px}.cover{min-height:160px;padding:14px 12px 12px 24px}.cover .lv{font-size:48px}.cover .nm{font-size:15px}.paper{padding:18px 14px 18px 40px}.paper::before{width:26px}.paper::after{left:26px}.bubble{display:none}.end{grid-template-columns:minmax(0,1fr)}.stat{padding:10px}.stat b{font-size:30px}}
@@ -230,6 +235,7 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
     <nav>
       <a href="#accueil" id="nav-accueil">Accueil</a>
       <a href="#adulte" id="nav-adulte">Espace adulte</a>
+      <a href="#reference" id="nav-reference">Référence pédagogique</a>
       <a href="#profils" id="chip"><span class="av" id="chip-av">?</span><span id="chip-name">Qui joue ?</span><span class="xpchip" id="chip-xp"></span></a>
     </nav>
   </div>
@@ -358,6 +364,12 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
         </div>
       </div>
     </div>
+  </div></section>
+
+  <section id="v-reference" class="band hide"><div class="wrap">
+    <h2>Référence pédagogique</h2>
+    <p class="sub">Les manuels Micro Math de la collection, de la 1re à la 6e année, en PDF. Pour les parents et les enseignants.</p>
+    <div class="refgrid" id="refgrid"></div>
   </div></section>
 
   <section id="v-pause" class="band hide"><div class="wrap">
@@ -1397,8 +1409,8 @@ let curView = '';
 function show(v){
   curView = v;
   $('fab-back').classList.toggle('hide', v === 'accueil' || v === 'pause');
-  for (const k of ['accueil', 'level', 'lesson', 'profils', 'adulte', 'pause']) $('v-' + k).classList.toggle('hide', k !== v);
-  for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
+  for (const k of ['accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference']) $('v-' + k).classList.toggle('hide', k !== v);
+  for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils'], ['nav-reference', v === 'reference']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
 }
 function openLesson(it, unit, lv){
   if (!it.preview && cur && blockReason(kid())){ showPause(); return; }
@@ -1693,11 +1705,23 @@ function renderRegles(k, box){
 }
 
 /* ---------- navigation ---------- */
+// Manuels en PDF : ajouter le nom du fichier (dossier ref/) quand il est disponible.
+const REF_PDF = { cp:'', ce1:'', ce2:'', cm1:'', cm2:'', '6e':'' };
+function renderRef(){
+  $('refgrid').innerHTML = LEVELS.map(l => {
+    const f = REF_PDF[l.id];
+    const n = l.units.reduce((a, u) => a + u.items.length, 0);
+    return `<div class="refcard" style="--c:${l.color}"><h3>${esc(l.name)}</h3><p>${esc(l.short)} · ${l.units.length} unités · ${n} leçons</p>`
+      + (f ? `<a class="btnlink" href="ref/${f}" target="_blank" rel="noopener">Ouvrir le manuel (PDF)</a>` : `<p class="soon">PDF bientôt disponible</p>`)
+      + `<a class="btnlink ghost" href="#${l.id}">Voir les leçons</a></div>`;
+  }).join('');
+}
 function route(){
   const h = location.hash.slice(1);
   renderChip();
   if (h !== 'adulte') adultOpen = false;
   if (h === 'adulte'){ renderAdult(); show('adulte'); return; }
+  if (h === 'reference'){ renderRef(); show('reference'); return; }
   if (h === 'profils' || (!kid() && !profiles.length && h !== 'accueil' && !LV(h))){ renderKids(); show('profils'); if (!profiles.length) $('newkid').classList.remove('hide'); return; }
   const k = kid();
   if (k && blockReason(k)){ showPause(); return; }
