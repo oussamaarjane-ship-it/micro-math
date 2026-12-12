@@ -118,6 +118,7 @@ h3{font:700 30px/1.1 Caveat,cursive;margin:0}
 .kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px;margin-top:8px}
 .kidwrap{position:relative}
 .kid{width:100%;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px 10px;display:grid;justify-items:center;gap:6px;color:var(--ink);box-shadow:none;font:600 18px Lexend,sans-serif}
+.av.big{width:84px;height:84px;font-size:52px;border:0;cursor:default}
 .kid .av{width:84px;height:84px;font-size:52px;border:0}
 .kid small{font-weight:400;color:var(--soft);font-size:13px}
 .kid.add{border-style:dashed}
@@ -184,7 +185,7 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
 .danger{border-top:2px dashed var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:10px}
 .danger button{background:var(--paper);color:var(--red);border:1.5px solid var(--red);box-shadow:none}
 .pausebox{max-width:720px;margin:0 auto}
-.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600}
+.btnlink{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600}
 .btnlink.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .act{background:#ffffff1f;border:1.5px solid #ffffff55;border-radius:16px;padding:12px 16px;margin-top:14px;max-width:720px}
 .act p{margin:0 0 8px}
@@ -257,6 +258,9 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
     <form class="newkid hide" id="newkid">
       <label for="kid-name">Prénom</label>
       <input type="text" id="kid-name" maxlength="20" autocomplete="off">
+      <span style="font-weight:600">Photo de l'enfant (facultatif)</span>
+      <div class="row"><span class="av big" id="kid-photo-prev" style="background:var(--lock);color:var(--soft)">+</span><label class="btnlink ghost" for="kid-photo">Choisir ou prendre une photo</label><input type="file" id="kid-photo" accept="image/*" class="hide"><button type="button" class="ghost hide" id="kid-photo-del">Retirer</button></div>
+      <small class="note">La photo reste sur cet appareil, elle n'est envoyée nulle part.</small>
       <label for="kid-level">Année</label>
       <select id="kid-level"></select>
       <span style="font-weight:600">Couleur</span>

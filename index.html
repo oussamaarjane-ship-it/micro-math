@@ -118,6 +118,7 @@ h3{font:700 30px/1.1 Caveat,cursive;margin:0}
 .kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px;margin-top:8px}
 .kidwrap{position:relative}
 .kid{width:100%;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px 10px;display:grid;justify-items:center;gap:6px;color:var(--ink);box-shadow:none;font:600 18px Lexend,sans-serif}
+.av.big{width:84px;height:84px;font-size:52px;border:0;cursor:default}
 .kid .av{width:84px;height:84px;font-size:52px;border:0}
 .kid small{font-weight:400;color:var(--soft);font-size:13px}
 .kid.add{border-style:dashed}
@@ -184,7 +185,7 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
 .danger{border-top:2px dashed var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:10px}
 .danger button{background:var(--paper);color:var(--red);border:1.5px solid var(--red);box-shadow:none}
 .pausebox{max-width:720px;margin:0 auto}
-.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600}
+.btnlink{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600}
 .btnlink.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .act{background:#ffffff1f;border:1.5px solid #ffffff55;border-radius:16px;padding:12px 16px;margin-top:14px;max-width:720px}
 .act p{margin:0 0 8px}
@@ -257,6 +258,9 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
     <form class="newkid hide" id="newkid">
       <label for="kid-name">Prénom</label>
       <input type="text" id="kid-name" maxlength="20" autocomplete="off">
+      <span style="font-weight:600">Photo de l'enfant (facultatif)</span>
+      <div class="row"><span class="av big" id="kid-photo-prev" style="background:var(--lock);color:var(--soft)">+</span><label class="btnlink ghost" for="kid-photo">Choisir ou prendre une photo</label><input type="file" id="kid-photo" accept="image/*" class="hide"><button type="button" class="ghost hide" id="kid-photo-del">Retirer</button></div>
+      <small class="note">La photo reste sur cet appareil, elle n'est envoyée nulle part.</small>
       <label for="kid-level">Année</label>
       <select id="kid-level"></select>
       <span style="font-weight:600">Couleur</span>
@@ -1220,9 +1224,19 @@ function units(lv){
 const lessonCount = lv => units(lv).reduce((s, u) => s + u.items.length, 0);
 const starsOf = (lv, p) => units(lv).reduce((s, u) => s + u.items.reduce((t, it) => t + (p.stars[it.key] || 0), 0), 0);
 
+/* photo de profil : recadrée en carré, réduite, gardée sur l'appareil */
+async function photoData(file){
+  const bmp = await createImageBitmap(file); const m = Math.min(bmp.width, bmp.height);
+  const c = document.createElement('canvas'); c.width = c.height = 200;
+  c.getContext('2d').drawImage(bmp, (bmp.width - m) / 2, (bmp.height - m) / 2, m, m, 0, 0, 200, 200);
+  return c.toDataURL('image/jpeg', .82);
+}
+const okPhoto = u => typeof u === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u);
+const avStyle = k => okPhoto(k.photo) ? `background:${esc(k.color)} url(${k.photo}) center/cover` : `background:${esc(k.color)}`;
+const avTxt = k => okPhoto(k.photo) ? '' : esc(k.name[0].toUpperCase());
 function renderChip(){
   const k = kid(); const p = P();
-  $('chip-av').textContent = k ? k.name[0].toUpperCase() : '?'; $('chip-av').style.background = k ? k.color : '#ffffff33';
+  $('chip-av').textContent = k ? (okPhoto(k.photo) ? '' : k.name[0].toUpperCase()) : '?'; const ca = $('chip-av').style; ca.backgroundColor = k ? k.color : '#ffffff33'; ca.backgroundImage = k && okPhoto(k.photo) ? `url(${k.photo})` : 'none'; ca.backgroundSize = 'cover'; ca.backgroundPosition = 'center';
   $('chip-name').textContent = k ? k.name : 'Qui joue ?';
   $('chip-xp').textContent = k ? p.xp + ' pts' : '';
 }
@@ -1405,13 +1419,16 @@ function openLesson(it, unit, lv){
 $('back').addEventListener('click', () => { if (location.hash.slice(1) === backHash) route(); else location.hash = backHash; });
 
 /* ---------- profils ---------- */
-let newColor = COLORS[0];
+let newColor = COLORS[0], newPhoto = null;
+function showNewPhoto(){ const v = $('kid-photo-prev'); v.style.background = newPhoto ? `url(${newPhoto}) center/cover` : 'var(--lock)'; v.textContent = newPhoto ? '' : '+'; $('kid-photo-del').classList.toggle('hide', !newPhoto); }
+$('kid-photo').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { newPhoto = await photoData(f); } catch (err) { toast('Impossible de lire cette photo.'); } showNewPhoto(); });
+$('kid-photo-del').addEventListener('click', () => { newPhoto = null; showNewPhoto(); });
 const levelOpts = sel => LEVELS.map(l => `<option value="${l.id}"${l.id === sel ? ' selected' : ''}>${esc(l.name)} (${esc(l.short)})</option>`).join('');
 $('kid-level').innerHTML = levelOpts('cp'); $('ad-level').innerHTML = levelOpts('cp');
 function renderKids(){
   $('kids').innerHTML = profiles.map(k => { const p = store.get('mm-p-' + k.id, {xp:0}); const lv = LV(k.level);
-    return `<div class="kidwrap"><button class="kid" data-k="${esc(k.id)}"><span class="av" style="background:${esc(k.color)}">${esc(k.name[0].toUpperCase())}</span>${esc(k.name)}<small>${esc(lv ? lv.name : '')} · ${p.xp} points</small></button></div>`; }).join('') +
-    `<button class="kid add" id="add-kid"><span class="av" style="background:var(--lock);color:var(--soft)">+</span>Ajouter un enfant<small>prénom, année, couleur</small></button>`;
+    return `<div class="kidwrap"><button class="kid" data-k="${esc(k.id)}"><span class="av" style="${avStyle(k)}">${avTxt(k)}</span>${esc(k.name)}<small>${esc(lv ? lv.name : '')} · ${p.xp} points</small></button></div>`; }).join('') +
+    `<button class="kid add" id="add-kid"><span class="av" style="background:var(--lock);color:var(--soft)">+</span>Ajouter un enfant<small>prénom, année, photo</small></button>`;
   $('swatches').innerHTML = COLORS.map(c => `<button type="button" style="background:${c}" aria-label="Couleur" aria-pressed="${c === newColor}" data-c="${c}"></button>`).join('');
 }
 $('kids').addEventListener('click', e => {
@@ -1422,9 +1439,9 @@ $('swatches').addEventListener('click', e => { const b = e.target.closest('[data
 $('kid-cancel').addEventListener('click', () => $('newkid').classList.add('hide'));
 $('newkid').addEventListener('submit', e => {
   e.preventDefault(); const name = $('kid-name').value.trim(); if (!name){ $('kid-name').focus(); return; }
-  const k = {id:'k' + Date.now().toString(36), name, color:newColor, level:$('kid-level').value}; profiles.push(k); store.set('mm-profiles', profiles);
+  const k = {id:'k' + Date.now().toString(36), name, color:newColor, level:$('kid-level').value}; if (newPhoto) k.photo = newPhoto; profiles.push(k); store.set('mm-profiles', profiles);
   cur = k.id; store.set('mm-cur', cur); $('kid-name').value = ''; $('newkid').classList.add('hide');
-  newColor = COLORS[profiles.length % COLORS.length]; renderChip(); location.hash = k.level;
+  newColor = COLORS[profiles.length % COLORS.length]; newPhoto = null; showNewPhoto(); renderChip(); location.hash = k.level;
 });
 
 /* ---------- espace adulte ---------- */
@@ -1567,7 +1584,7 @@ function renderAdult(){
   for (const t of ['suivi', 'regles', 'manuels', 'ajout']) $('tab-' + t).classList.toggle('hide', t !== adultTab);
   if (!profiles.some(p => p.id === adultKid)) adultKid = cur && profiles.some(p => p.id === cur) ? cur : profiles[0]?.id || null;
   $('kidpick').classList.toggle('hide', adultTab === 'ajout' || adultTab === 'manuels');
-  $('kidpick').innerHTML = profiles.map(k => `<button data-pick="${esc(k.id)}" aria-pressed="${k.id === adultKid}"><span class="av" style="background:${esc(k.color)}">${esc(k.name[0].toUpperCase())}</span>${esc(k.name)}</button>`).join('') + `<a class="btnlink ghost" href="#profils">+ Ajouter un enfant</a>`;
+  $('kidpick').innerHTML = profiles.map(k => `<button data-pick="${esc(k.id)}" aria-pressed="${k.id === adultKid}"><span class="av" style="${avStyle(k)}">${avTxt(k)}</span>${esc(k.name)}</button>`).join('') + `<a class="btnlink ghost" href="#profils">+ Ajouter un enfant</a>`;
   if (adultTab === 'ajout'){ renderPreview(); renderMine(); return; }
   if (adultTab === 'manuels'){ renderManuels(); return; }
   const k = profiles.find(p => p.id === adultKid);
@@ -1612,6 +1629,7 @@ function renderRegles(k, box){
   const c = ctrl(k), p = PK(k.id), used = mins(p.days[dayKey()]?.sec);
   const hours = (sel, from) => Array.from({length:from ? 24 : 24}, (_, i) => from ? i : i + 1).map(h => `<option value="${h}"${h === sel ? ' selected' : ''}>${h} h</option>`).join('');
   box.innerHTML = `<div class="form">
+    <div class="field"><span>Photo</span><div class="row"><span class="av big" style="${avStyle(k)}">${avTxt(k)}</span><label class="btnlink ghost" for="r-photo">${okPhoto(k.photo) ? 'Changer la photo' : 'Ajouter une photo'}</label><input type="file" id="r-photo" accept="image/*" class="hide">${okPhoto(k.photo) ? '<button type="button" class="ghost" id="r-photo-del">Retirer</button>' : ''}</div><small>La photo reste sur cet appareil, elle n'est envoyée nulle part.</small></div>
     <div class="field"><label for="r-name">Prénom</label><input type="text" id="r-name" maxlength="20" value="${esc(k.name)}"></div>
     <div class="field"><label for="r-level">Année</label><select id="r-level">${levelOpts(k.level)}</select></div>
     <div class="field"><span>Temps maximum par jour</span><div class="seg" id="r-limit">${[0, 15, 20, 30, 45, 60].map(v => `<button type="button" data-v="${v}" aria-pressed="${c.limit === v}">${v ? v + ' min' : 'Sans limite'}</button>`).join('')}</div><small>Aujourd'hui : ${used} min utilisées.</small></div>
@@ -1626,6 +1644,8 @@ function renderRegles(k, box){
     <div class="field" style="border-top:2px dashed var(--line);padding-top:14px"><label for="r-pin">Changer le code parent</label><div class="row"><input type="password" id="r-pin" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Nouveau code"><button type="button" class="ghost" id="r-pinbtn">Enregistrer le code</button></div></div>
   </div>`;
   const saved = () => { toast('Enregistré'); renderAdult(); };
+  $('r-photo').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { updKid(k.id, {photo:await photoData(f)}); saved(); } catch (err) { toast('Impossible de lire cette photo.'); } });
+  $('r-photo-del')?.addEventListener('click', () => { updKid(k.id, {photo:null}); saved(); });
   $('r-name').addEventListener('change', e => { const v = e.target.value.trim(); if (v){ updKid(k.id, {name:v}); saved(); } });
   $('r-level').addEventListener('change', e => { updKid(k.id, {level:e.target.value}); saved(); });
   $('r-limit').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b){ updKid(k.id, {ctrl:{limit:+b.dataset.v}}); saved(); } });
