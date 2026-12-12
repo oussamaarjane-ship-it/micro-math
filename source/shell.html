@@ -47,6 +47,11 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
 button.opt{background:var(--bg);color:var(--ink);border:2px solid var(--line);font:700 26px Caveat,cursive;padding:6px 20px;box-shadow:0 3px 0 var(--line)}
 button.opt.good{background:var(--hl);color:#141a3a;border-color:#d9c200}
 button.opt.bad{border-color:var(--red);color:var(--red)}
+.qline{display:flex;gap:12px;align-items:flex-start}
+.qline .qbig{flex:1}
+button.say{flex:none;width:56px;height:56px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--hl);color:#141a3a;box-shadow:0 4px 0 #b39d00;margin-top:4px}
+button.say.small{width:40px;height:40px;vertical-align:middle;margin:0 0 10px 6px;box-shadow:0 3px 0 #b39d00}
+button.say.small svg{width:20px;height:20px}
 .fb{min-height:1.6em;margin:12px 0 0;font-weight:600}
 .fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
 .pic{background:#fff;border-radius:12px;border:1.5px solid var(--line);padding:10px;margin:0 0 14px;max-width:420px}
@@ -221,7 +226,7 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
           <div class="stat"><b id="s-streak">0</b><span>jours d'affilée</span></div>
           <div class="stat"><b id="s-stars">0</b><span>étoiles gagnées</span></div>
         </div>
-        <p class="note" style="margin-top:12px">Une bonne réponse rapporte 10 points, une leçon sans faute 5 de plus, le défi du jour 20. Trois étoiles pour un sans-faute.</p>
+        <p class="note" style="margin-top:12px">Chaque leçon compte 10 questions. Une bonne réponse rapporte 10 points, une leçon sans faute 5 de plus, le défi du jour 20. Le bouton jaune lit la question à voix haute. Trois étoiles pour un sans-faute.</p>
       </div>
     </div>
   </div></section>

@@ -124,15 +124,36 @@ function renderDaily(){
 /* ---------- questions ---------- */
 function qHtml(q){
   return (q.svg ? `<div class="pic">${q.svg}</div>` : '') + (q.html ? `<div class="scroll">${q.html}</div>` : '') +
-    `<p class="qbig">${esc(q.q)}</p>` + (q.opts
+    `<div class="qline"><button type="button" class="say" aria-label="Écouter la question">${SPK}</button><p class="qbig">${esc(q.q)}</p></div>` + (q.opts
     ? `<div class="row">${q.opts.map(o => `<button class="opt">${esc(o.t)}</button>`).join('')}</div>`
     : `<div class="row"><input type="text" class="ans" aria-label="Ta réponse" placeholder="?" autocomplete="off" inputmode="${/^[\d\s ,.−/-]+$/.test(q.a) ? 'decimal' : 'text'}">${q.unit ? `<span class="unitlab">${esc(q.unit)}</span>` : ''}<button class="go">Vérifier</button></div>`) +
     `<p class="fb" aria-live="polite"></p>`;
 }
+/* ---------- lecture à voix haute ---------- */
+const SPK = `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+let frVoice = null;
+const pickVoice = () => { try { const v = speechSynthesis.getVoices(); frVoice = v.find(x => /^fr[-_](FR|MA)/i.test(x.lang)) || v.find(x => /^fr/i.test(x.lang)) || null; } catch (e) {} };
+if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+const UNITS_SAY = [['km/h', 'kilomètres par heure'], ['g/cm³', 'grammes par centimètre cube'], ['cm²', 'centimètres carrés'], ['dm²', 'décimètres carrés'], ['m²', 'mètres carrés'], ['cm³', 'centimètres cubes'], ['dm³', 'décimètres cubes'], ['m³', 'mètres cubes'], ['km', 'kilomètres'], ['hm', 'hectomètres'], ['dam', 'décamètres'], ['dm', 'décimètres'], ['cm', 'centimètres'], ['mm', 'millimètres'], ['kg', 'kilogrammes'], ['hg', 'hectogrammes'], ['dag', 'décagrammes'], ['hl', 'hectolitres'], ['dl', 'décilitres'], ['cl', 'centilitres'], ['ml', 'millilitres'], ['DH', 'dirhams'], ['ha', 'hectares'], ['Ko', 'kilooctets'], ['Mo', 'mégaoctets'], ['Go', 'gigaoctets'], ['To', 'téraoctets'], ['min', 'minutes']];
+function speakable(t){
+  let s = String(t).replace(/(\d)[   ](?=\d{3}\b)/g, '$1');
+  s = s.replace(/=\s*\?/g, '= combien').replace(/\?\s*(?=[×÷+−=/])/g, 'combien ').replace(/([×÷+−])\s*\?/g, '$1 combien');
+  for (const [u, w] of UNITS_SAY) s = s.split(new RegExp('(?<=\\d|\\s)' + u.replace(/[/]/g, '\\/') + '(?![\\wÀ-ÿ])')).join(' ' + w);
+  s = s.replace(/(\d+)\/(\d+)/g, '$1 sur $2').replace(/×/g, ' fois ').replace(/÷/g, ' divisé par ').replace(/−/g, ' moins ').replace(/\+/g, ' plus ').replace(/=/g, ' égale ')
+    .replace(/</g, ' plus petit que ').replace(/>/g, ' plus grand que ').replace(/…/g, ' ... ').replace(/²/g, ' au carré').replace(/³/g, ' au cube').replace(/%/g, ' pour cent').replace(/°/g, ' degrés').replace(/π/g, 'pi');
+  return s.replace(/(\d+) h\b/g, '$1 heures').replace(/\s+/g, ' ');
+}
+function say(text){
+  if (!('speechSynthesis' in window)){ toast('La lecture à voix haute n\'est pas disponible sur cet appareil.'); return; }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(speakable(text)); u.lang = 'fr-FR'; if (frVoice) u.voice = frVoice; u.rate = .9; speechSynthesis.speak(u); } catch (e) {}
+}
+const qSpeech = q => q.q + (q.opts ? '. Choisis : ' + q.opts.map(o => o.t).join(', ou ') + '.' : '');
+const autoRead = () => { const k = kid(); return !!k && (k.autoRead ?? ['cp', 'ce1'].includes(k.level)); };
 const CHEERS = ['Bravo !', 'Super !', 'Génial !', 'Bien joué !', 'Exact !', 'Parfait !'];
 function qWidget(q, box, onDone){
   const fb = box.querySelector('.fb');
-  const done = (ok, msg) => { fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.textContent = msg; onDone(ok); };
+  const done = (ok, msg) => { fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.textContent = msg; if (autoRead()) say(msg.replace(/ \+10$/, '')); onDone(ok); };
+  box.querySelector('.say')?.addEventListener('click', () => say(qSpeech(q)));
   if (q.opts){
     box.querySelectorAll('button.opt').forEach((b, i) => b.addEventListener('click', () => {
       if (box.dataset.done) return; box.dataset.done = 1;
@@ -191,9 +212,9 @@ let backHash = 'accueil';
 const ideaHtml = t => String(t).split('\n').filter(Boolean).map(l => /^exemple/i.test(l) ? `<p><span class="ex">${esc(l)}</span></p>` : `<p>${esc(l)}</p>`).join('');
 function makeQs(it, unit, lv){
   if (it.custom) return it.custom.qs.map(q => q.opts ? {...q, opts:shuf(q.opts)} : q);
-  let keys = [it.gen], n = 5;
+  let keys = [it.gen], n = 10;
   if (it.gen.startsWith('eval')){
-    n = 8; const all = units(lv).filter(u => !u.custom);
+    n = 10; const all = units(lv).filter(u => !u.custom);
     const pool = it.gen === 'eval' ? unit.items : it.gen === 'evalS' ? all.filter(u => u.s === unit.s).flatMap(u => u.items) : all.flatMap(u => u.items);
     keys = pool.filter(x => x.gen && !x.gen.startsWith('eval')).map(x => x.gen);
   }
@@ -221,9 +242,11 @@ function openLesson(it, unit, lv){
     const dots = `<div class="dots">${qs.map((_, j) => `<i class="${j < i ? (res[j] ? 'ok' : 'no') : j === i ? 'cur' : ''}"></i>`).join('')}</div>`;
     if (i === -1){
       box.innerHTML = `<p class="kicker">${meta}</p><h2>${esc(it.title)}</h2>` + (isEv
-        ? `<div class="idea"><p>Un mélange de questions sur ${it.gen === 'eval' ? 'toute l\'unité' : it.gen === 'evalS' ? 'tout le semestre' : 'toute l\'année'}. Prends ton temps !</p></div><button id="start" style="margin-top:8px">Je commence (8 questions)</button>`
-        : `<span class="retiens">Je retiens</span><div class="idea">${ideaHtml(it.retiens)}</div>` + (it.custom && !it.custom.qs.length ? '' : `<button id="start" style="margin-top:8px">Je m'entraîne (${it.custom ? it.custom.qs.length : 5} questions)</button>`));
-      $('start')?.addEventListener('click', start); return;
+        ? `<div class="idea"><p>Un mélange de questions sur ${it.gen === 'eval' ? 'toute l\'unité' : it.gen === 'evalS' ? 'tout le semestre' : 'toute l\'année'}. Prends ton temps !</p></div><button id="start" style="margin-top:8px">Je commence (10 questions)</button>`
+        : `<span class="retiens">Je retiens</span> <button type="button" class="say small" id="say-ret" aria-label="Écouter « Je retiens »">${SPK}</button><div class="idea">${ideaHtml(it.retiens)}</div>` + (it.custom && !it.custom.qs.length ? '' : `<button id="start" style="margin-top:8px">Je m'entraîne (${it.custom ? it.custom.qs.length : 10} questions)</button>`));
+      $('start')?.addEventListener('click', start);
+      $('say-ret')?.addEventListener('click', () => say(it.title + '. ' + String(it.retiens).replace(/\n/g, '. ')));
+      return;
     }
     if (i >= qs.length){
       const sc = res.filter(Boolean).length, n = qs.length, stars = sc >= n ? 3 : sc >= Math.ceil(n * .75) ? 2 : sc >= Math.ceil(n / 2) ? 1 : 0;
@@ -242,6 +265,7 @@ function openLesson(it, unit, lv){
     qWidget(qs[i], box, ok => { res[i] = ok; if (!it.preview) logDay(d => { d.q++; if (ok) d.ok++; }); if (ok && !it.preview) addXp(10); $('next').classList.remove('hide'); $('next').focus(); });
     $('next').addEventListener('click', () => step(i + 1));
     box.querySelector('input')?.focus();
+    if (autoRead()) setTimeout(() => say(qSpeech(qs[i])), 250);
   };
   step(-1);
 }
@@ -459,6 +483,7 @@ function renderRegles(k, box){
     <div class="field"><label for="r-level">Année</label><select id="r-level">${levelOpts(k.level)}</select></div>
     <div class="field"><span>Temps maximum par jour</span><div class="seg" id="r-limit">${[0, 15, 20, 30, 45, 60].map(v => `<button type="button" data-v="${v}" aria-pressed="${c.limit === v}">${v ? v + ' min' : 'Sans limite'}</button>`).join('')}</div><small>Aujourd'hui : ${used} min utilisées.</small></div>
     <div class="field"><span>Heures autorisées</span><div class="row"><label for="r-from">de</label><select id="r-from">${hours(c.from, true)}</select><label for="r-to">à</label><select id="r-to">${hours(c.to, false)}</select><button type="button" class="ghost" id="r-allday">Toute la journée</button></div><small>${c.from === 0 && c.to === 24 ? 'Actuellement : toute la journée.' : `Actuellement : de ${c.from} h à ${c.to} h.`}</small></div>
+    <label class="switch"><input type="checkbox" id="r-read"${(k.autoRead ?? ['cp', 'ce1'].includes(k.level)) ? ' checked' : ''}> Lire chaque question à voix haute automatiquement (conseillé en 1re et 2e année)</label>
     <label class="switch"><input type="checkbox" id="r-lock"${c.lock ? ' checked' : ''}> Rester sur son année (les autres années sont verrouillées)</label>
     <div class="field"><span>Aujourd'hui</span><div class="row">
       <button type="button" id="r-pause" class="${c.pause === dayKey() ? '' : 'ghost'}">${c.pause === dayKey() ? 'Reprendre aujourd\'hui' : 'Mettre en pause aujourd\'hui'}</button>
@@ -474,6 +499,7 @@ function renderRegles(k, box){
   $('r-from').addEventListener('change', e => { const f = +e.target.value; updKid(k.id, {ctrl:{from:f, to:Math.max(f + 1, ctrl(k).to)}}); saved(); });
   $('r-to').addEventListener('change', e => { const t = +e.target.value; updKid(k.id, {ctrl:{to:t, from:Math.min(t - 1, ctrl(k).from)}}); saved(); });
   $('r-allday').addEventListener('click', () => { updKid(k.id, {ctrl:{from:0, to:24}}); saved(); });
+  $('r-read').addEventListener('change', e => { updKid(k.id, {autoRead:e.target.checked}); saved(); });
   $('r-lock').addEventListener('change', e => { updKid(k.id, {ctrl:{lock:e.target.checked}}); saved(); });
   $('r-pause').addEventListener('click', () => { updKid(k.id, {ctrl:{pause:ctrl(k).pause === dayKey() ? '' : dayKey()}}); saved(); });
   $('r-bonus')?.addEventListener('click', () => { const q = PK(k.id); const d = q.days[dayKey()]; if (d){ d.sec = Math.max(0, d.sec - 900); store.set('mm-p-' + k.id, q); } saved(); });
