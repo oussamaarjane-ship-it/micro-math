@@ -35,6 +35,9 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-
 .pub{font-size:13px;opacity:.85;margin:2px 0 0}
 nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 nav a{color:#fff;text-decoration:none;padding:6px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid #ffffff55}
+.navbtn{background:transparent;color:#fff;border:1.5px solid #ffffff55;border-radius:999px;padding:6px 14px;min-height:44px;display:inline-flex;align-items:center;gap:8px;box-shadow:none;font:500 15px Lexend,sans-serif}
+.navbtn:hover{background:#ffffff22}
+.kidlogin{max-width:420px;margin-top:18px;display:grid;gap:12px}
 nav a[aria-current=page]{background:#fff;color:var(--blue);border-color:#fff;font-weight:600}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 .av{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;font:700 22px/1 Caveat,cursive;color:#fff;flex:none;border:2px solid #fff}
@@ -223,7 +226,8 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
       <a href="#accueil" id="nav-accueil">Accueil</a>
       <a href="#adulte" id="nav-adulte">Espace adulte</a>
       <a href="#guides" id="nav-reference">Guides pédagogiques</a>
-      <a href="#profils" id="chip"><span class="av" id="chip-av">?</span><span id="chip-name">Qui joue ?</span><span class="xpchip" id="chip-xp"></span></a>
+      <a href="#profils" id="chip"><span class="av" id="chip-av">?</span><span id="chip-name">Se connecter</span><span class="xpchip" id="chip-xp"></span></a>
+      <button type="button" id="logout" class="navbtn hide" aria-label="Se déconnecter"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Se déconnecter</span></button>
     </nav>
   </div>
 </header>
@@ -269,6 +273,13 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
     <h2>Qui joue aujourd'hui ?</h2>
     <p class="sub">Chaque enfant a son profil, son année, ses points et ses étoiles. Les profils restent sur cet appareil.</p>
     <div class="kids" id="kids"></div>
+    <form class="paper kidlogin hide" id="kidlogin">
+      <h3 id="kl-title" style="margin:0"></h3>
+      <label for="kl-code">Ton code secret</label>
+      <input type="password" id="kl-code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+      <p class="note" id="kl-msg" role="alert"></p>
+      <div class="row"><button type="submit">Se connecter</button><button type="button" class="ghost" id="kl-cancel">Annuler</button></div>
+    </form>
     <form class="newkid hide" id="newkid">
       <label for="kid-name">Prénom</label>
       <input type="text" id="kid-name" maxlength="20" autocomplete="off">

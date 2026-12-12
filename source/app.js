@@ -100,7 +100,8 @@ const avTxt = k => okPhoto(k.photo) ? '' : esc(k.name[0].toUpperCase());
 function renderChip(){
   const k = kid(); const p = P();
   $('chip-av').textContent = k ? (okPhoto(k.photo) ? '' : k.name[0].toUpperCase()) : '?'; const ca = $('chip-av').style; ca.backgroundColor = k ? k.color : '#ffffff33'; ca.backgroundImage = k && okPhoto(k.photo) ? `url(${k.photo})` : 'none'; ca.backgroundSize = 'cover'; ca.backgroundPosition = 'center';
-  $('chip-name').textContent = k ? k.name : 'Qui joue ?';
+  $('chip-name').textContent = k ? k.name : 'Se connecter';
+  $('logout').classList.toggle('hide', !k);
   $('chip-xp').textContent = k ? p.xp + ' pts' : '';
 }
 
@@ -302,8 +303,17 @@ function renderKids(){
 }
 $('kids').addEventListener('click', e => {
   if (e.target.closest('#add-kid')){ $('newkid').classList.remove('hide'); $('kid-name').focus(); return; }
-  const b = e.target.closest('[data-k]'); if (b){ cur = b.dataset.k; store.set('mm-cur', cur); renderChip(); if (location.hash.slice(1) === kid().level) route(); else location.hash = kid().level; }
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  const k = profiles.find(x => x.id === b.dataset.k);
+  if (k && k.code){ loginKid = k.id; $('kl-title').textContent = 'Bonjour ' + k.name + ' !'; $('kl-msg').textContent = ''; $('kl-code').value = ''; $('kidlogin').classList.remove('hide'); $('kl-code').focus(); return; }
+  logIn(b.dataset.k);
 });
+let loginKid = null;
+function logIn(id){ cur = id; store.set('mm-cur', cur); $('kidlogin').classList.add('hide'); renderChip(); toast('Connecté : ' + kid().name); if (location.hash.slice(1) === kid().level) route(); else location.hash = kid().level; }
+$('kidlogin').addEventListener('submit', e => { e.preventDefault(); const k = profiles.find(x => x.id === loginKid); if (!k) return;
+  if ($('kl-code').value.trim() === k.code) logIn(k.id); else { $('kl-msg').textContent = 'Ce n\'est pas le bon code. Demande à un adulte.'; $('kl-code').value = ''; } });
+$('kl-cancel').addEventListener('click', () => $('kidlogin').classList.add('hide'));
+$('logout').addEventListener('click', () => { const k = kid(); try { speechSynthesis.cancel(); } catch (err) {} cur = null; store.set('mm-cur', null); renderChip(); toast(k ? 'À bientôt ' + k.name + ' !' : 'Déconnecté'); location.hash = 'profils'; });
 $('swatches').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b){ newColor = b.dataset.c; renderKids(); } });
 $('kid-cancel').addEventListener('click', () => $('newkid').classList.add('hide'));
 $('newkid').addEventListener('submit', e => {
@@ -509,6 +519,7 @@ function renderRegles(k, box){
       <button type="button" id="r-pause" class="${c.pause === dayKey() ? '' : 'ghost'}">${c.pause === dayKey() ? 'Reprendre aujourd\'hui' : 'Mettre en pause aujourd\'hui'}</button>
       ${c.limit ? '<button type="button" class="ghost" id="r-bonus">Offrir 15 minutes de plus</button>' : ''}</div>
       <small>${blockReason(k) ? 'Accès bloqué en ce moment : ' + esc(blockReason(k).t.toLowerCase()) + '.' : `Accès ouvert en ce moment pour ${esc(k.name)}.`}</small></div>
+    <div class="field"><label for="r-kcode">Code secret de ${esc(k.name)} pour se connecter (facultatif)</label><div class="row"><input type="password" id="r-kcode" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Code secret de l'enfant" style="width:7em"><button type="button" class="ghost" id="r-kcodebtn">Enregistrer</button>${k.code ? '<button type="button" class="ghost" id="r-kcodedel">Retirer le code</button>' : ''}</div><small>${k.code ? 'Un code est demandé quand ' + esc(k.name) + ' se connecte.' : 'Sans code, il suffit de toucher son prénom pour se connecter.'}</small></div>
     <div class="danger"><button type="button" id="r-reset">Remettre à zéro la progression</button><button type="button" id="r-del">Supprimer le profil</button></div>
     <div class="field" style="border-top:2px dashed var(--line);padding-top:14px"><label for="r-pin">Changer le code parent</label><div class="row"><input type="password" id="r-pin" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Nouveau code"><button type="button" class="ghost" id="r-pinbtn">Enregistrer le code</button></div></div>
   </div>`;
@@ -529,6 +540,8 @@ function renderRegles(k, box){
   $('r-del').addEventListener('click', e => { const b = e.target; if (!b.dataset.sure){ b.dataset.sure = 1; b.textContent = `Confirmer : supprimer ${k.name}`; return; }
     profiles = profiles.filter(x => x.id !== k.id); store.set('mm-profiles', profiles); try { localStorage.removeItem('mm-p-' + k.id); } catch (err) {}
     if (cur === k.id){ cur = null; store.set('mm-cur', null); } adultKid = null; saved(); });
+  $('r-kcodebtn').addEventListener('click', () => { const v = $('r-kcode').value.trim(); if (!/^\d{4}$/.test(v)){ toast('Le code doit avoir 4 chiffres.'); return; } updKid(k.id, {code:v}); saved(); });
+  $('r-kcodedel')?.addEventListener('click', () => { updKid(k.id, {code:''}); saved(); });
   $('r-pinbtn').addEventListener('click', () => { const v = $('r-pin').value.trim(); if (!/^\d{4}$/.test(v)){ toast('Le code doit avoir 4 chiffres.'); return; } store.set('mm-pin', v); $('r-pin').value = ''; toast('Nouveau code enregistré'); });
 }
 
