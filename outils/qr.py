@@ -6,11 +6,11 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader
 DOM = sys.argv[1].replace('https://', '').rstrip('/')
 out = sys.argv[2] if len(sys.argv) > 2 else 'qr/'
-L = [('cp','CP','1re année'),('ce1','CE1','2e année'),('ce2','CE2','3e année'),('cm1','CM1','4e année'),('cm2','CM2','5e année'),('6e','6E','6e année')]
+L = [('site','','toutes les années'),('cp','CP','1re année'),('ce1','CE1','2e année'),('ce2','CE2','3e année'),('cm1','CM1','4e année'),('cm2','CM2','5e année'),('6e','6E','6e année')]
 font = lambda s: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', s)
 imgs = []
 for lid, tag, name in L:
-    data = f'HTTPS://{DOM.upper()}/{tag}'          # majuscules = QR plus léger (mode alphanumérique)
+    data = f'HTTPS://{DOM.upper()}' + (f'/{tag}' if tag else '')          # majuscules = QR plus léger (mode alphanumérique)
     q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=30, border=4); q.add_data(data); q.make(fit=True)
     qi = q.make_image(fill_color='black', back_color='white').convert('RGB')
     W = qi.size[0]; card = Image.new('RGB', (W, W + 120), 'white'); card.paste(qi, (0, 0))
