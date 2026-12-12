@@ -143,8 +143,9 @@ textarea{width:100%;min-height:300px;font:15px/1.6 ui-monospace,Menlo,monospace;
 .mylist{display:grid;gap:8px;margin-top:18px}
 .note{font-size:13px;color:var(--soft)}
 .hand{font-family:Caveat,cursive;line-height:1.1}
+.fab{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:8;display:inline-flex;align-items:center;gap:4px;min-height:60px;padding:8px 20px 8px 12px;border-radius:999px;background:var(--hl);color:#141a3a;font:700 18px Lexend,sans-serif;box-shadow:0 4px 0 #b39d00,0 6px 18px #0003}
 .toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:9;max-width:calc(100% - 32px)}
-footer{border-top:3px solid var(--line);margin-top:20px;font-size:13px;color:var(--soft)}
+footer{padding-bottom:96px!important;border-top:3px solid var(--line);margin-top:20px;font-size:13px;color:var(--soft)}
 footer p{margin:0 0 6px;max-width:900px}
 footer b{color:var(--ink)}
 /* adult */
@@ -350,6 +351,7 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
   </div></section>
 </main>
 
+<button id="fab-back" class="fab hide" aria-label="Retour"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Retour</span></button>
 <footer class="band"><div class="wrap">
   <p><b>Micro Math</b> · Mathématiques, enseignement primaire de la 1re à la 6e année · Adapté au programme marocain.</p>
   <p>Auteurs : équipe d'inspecteurs pédagogiques et de professeurs. Éditeur : Dar Ouma.</p>
@@ -1373,6 +1375,7 @@ function makeQs(it, unit, lv){
 let curView = '';
 function show(v){
   curView = v;
+  $('fab-back').classList.toggle('hide', v === 'accueil' || v === 'pause');
   for (const k of ['accueil', 'level', 'lesson', 'profils', 'adulte', 'pause']) $('v-' + k).classList.toggle('hide', k !== v);
   for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
 }
@@ -1418,6 +1421,11 @@ function openLesson(it, unit, lv){
 }
 $('back').addEventListener('click', () => { if (location.hash.slice(1) === backHash) route(); else location.hash = backHash; });
 
+$('fab-back').addEventListener('click', () => {
+  try { speechSynthesis.cancel(); } catch (e) {}
+  const to = curView === 'lesson' ? backHash : 'accueil';
+  if (location.hash.slice(1) === to) route(); else location.hash = to;
+});
 /* ---------- profils ---------- */
 let newColor = COLORS[0], newPhoto = null;
 function showNewPhoto(){ const v = $('kid-photo-prev'); v.style.background = newPhoto ? `url(${newPhoto}) center/cover` : 'var(--lock)'; v.textContent = newPhoto ? '' : '+'; $('kid-photo-del').classList.toggle('hide', !newPhoto); }

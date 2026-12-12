@@ -236,6 +236,7 @@ function makeQs(it, unit, lv){
 let curView = '';
 function show(v){
   curView = v;
+  $('fab-back').classList.toggle('hide', v === 'accueil' || v === 'pause');
   for (const k of ['accueil', 'level', 'lesson', 'profils', 'adulte', 'pause']) $('v-' + k).classList.toggle('hide', k !== v);
   for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
 }
@@ -281,6 +282,11 @@ function openLesson(it, unit, lv){
 }
 $('back').addEventListener('click', () => { if (location.hash.slice(1) === backHash) route(); else location.hash = backHash; });
 
+$('fab-back').addEventListener('click', () => {
+  try { speechSynthesis.cancel(); } catch (e) {}
+  const to = curView === 'lesson' ? backHash : 'accueil';
+  if (location.hash.slice(1) === to) route(); else location.hash = to;
+});
 /* ---------- profils ---------- */
 let newColor = COLORS[0], newPhoto = null;
 function showNewPhoto(){ const v = $('kid-photo-prev'); v.style.background = newPhoto ? `url(${newPhoto}) center/cover` : 'var(--lock)'; v.textContent = newPhoto ? '' : '+'; $('kid-photo-del').classList.toggle('hide', !newPhoto); }
