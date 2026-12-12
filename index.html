@@ -28,7 +28,9 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-
 .logo{font:700 clamp(36px,5vw,52px)/1.05 Caveat,cursive;margin:0;color:#fff;text-decoration:none}
 .logo span{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 88%,transparent 88%);padding:0 4px}
 .brand{display:flex;align-items:center;gap:14px}
-.mlogo{background:#fff}
+.mlogo{height:clamp(64px,8vw,92px);width:auto;flex:none}
+.fjun{display:inline-block;margin-bottom:10px}
+.fjun img{height:90px;width:auto;display:block}
 .edlogo{height:clamp(56px,7vw,84px);width:auto;border-radius:12px;border:2px solid #ffffff55;flex:none}
 .pub{font-size:13px;opacity:.85;margin:2px 0 0}
 nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -211,7 +213,7 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
 <body>
 <header class="top band">
   <div class="wrap bar">
-    <div class="brand"><img src="logo-micro.svg" alt="Collection Micro" class="edlogo mlogo" width="120" height="120"><img src="logo-juniors.jpg" alt="Les Juniors, Édition et Diffusion" class="edlogo" width="480" height="327"><div><a href="#accueil" class="logo">Micro <span>Math</span></a><p class="pub">Mathématiques · enseignement primaire · Les Juniors, Édition et Diffusion</p></div></div>
+    <div class="brand"><img src="logo-micro-blanc.svg" alt="Collection Micro" class="mlogo" width="120" height="120"><div><a href="#accueil" class="logo">Micro <span>Math</span></a><p class="pub">Mathématiques · enseignement primaire · Les Juniors, Édition et Diffusion</p></div></div>
     <nav>
       <a href="#accueil" id="nav-accueil">Accueil</a>
       <a href="#adulte" id="nav-adulte">Espace adulte</a>
@@ -358,6 +360,7 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
 
 <button id="fab-back" class="fab hide" aria-label="Retour"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Retour</span></button>
 <footer class="band"><div class="wrap">
+  <div class="fjun"><img src="logo-juniors.png" alt="Les Juniors, Édition et Diffusion" width="480" height="327"></div>
   <p><b>Micro Math</b> · Mathématiques, enseignement primaire de la 1re à la 6e année · Adapté au programme marocain.</p>
   <p>Auteurs : équipe d'inspecteurs pédagogiques et de professeurs. Éditeur : Dar Ouma.</p>
   <p>© 2025 Dar Ouma. Tous droits réservés. Toute reproduction ou diffusion, même partielle, du contenu de ce site est interdite sans l'autorisation écrite de l'éditeur.</p>
