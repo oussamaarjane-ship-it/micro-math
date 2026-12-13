@@ -238,8 +238,8 @@ let curView = '';
 function show(v){
   curView = v;
   $('fab-back').classList.toggle('hide', v === 'accueil' || v === 'pause');
-  for (const k of ['accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference']) $('v-' + k).classList.toggle('hide', k !== v);
-  for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils'], ['nav-reference', v === 'reference']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
+  for (const k of ['accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference', 'collections']) $('v-' + k).classList.toggle('hide', k !== v);
+  for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils'], ['nav-reference', v === 'reference'], ['nav-collections', v === 'collections']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
 }
 function openLesson(it, unit, lv){
   if (!it.preview && cur && blockReason(kid())){ showPause(); return; }
@@ -548,6 +548,13 @@ function renderRegles(k, box){
 /* ---------- navigation ---------- */
 // Guides pédagogiques en PDF (dossier guides/).
 const REF_PDF = { cp:'guide-micro-math-cp.pdf', ce1:'guide-micro-math-ce1.pdf', ce2:'guide-micro-math-ce2.pdf', cm1:'guide-micro-math-cm1.pdf', cm2:'guide-micro-math-cm2.pdf', '6e':'guide-micro-math-6e.pdf' };
+function renderCollections(){
+  $('colgrid').innerHTML = LEVELS.map(l => `<div class="colcard" style="--c:${l.color}">
+    <img src="couvertures/micro-math-${l.id}.jpg" alt="Couverture Micro Maths ${esc(l.name)} (${esc(l.short)})" width="600" height="800" loading="lazy">
+    <h3>${esc(l.name)} · ${esc(l.short)}</h3>
+    <a class="btnlink" href="#${l.id}">Voir les leçons</a>
+    ${REF_PDF[l.id] ? `<a class="btnlink ghost" href="guides/${REF_PDF[l.id]}" target="_blank" rel="noopener">Guide pédagogique</a>` : ''}</div>`).join('');
+}
 function renderRef(){
   $('refgrid').innerHTML = LEVELS.map(l => {
     const f = REF_PDF[l.id];
@@ -562,6 +569,7 @@ function route(){
   renderChip();
   if (h !== 'adulte') adultOpen = false;
   if (h === 'adulte'){ renderAdult(); show('adulte'); return; }
+  if (h === 'collections'){ renderCollections(); show('collections'); return; }
   if (h === 'guides' || h === 'reference'){ renderRef(); show('reference'); return; }
   if (h === 'profils' || (!kid() && !profiles.length && h !== 'accueil' && !LV(h))){ renderKids(); show('profils'); if (!profiles.length) $('newkid').classList.remove('hide'); return; }
   const k = kid();
