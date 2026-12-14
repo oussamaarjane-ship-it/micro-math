@@ -27,7 +27,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-
 .bar{display:grid;grid-template-columns:1fr auto;align-items:start;gap:14px 20px}
 .bar nav{grid-column:1/-1}
 .acct{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.acct a{color:var(--blue);background:#fff;text-decoration:none;padding:6px 16px 6px 6px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;gap:8px;font-weight:600;box-shadow:0 3px 0 #0b1660}
+.acct a{color:var(--blue);background:#fff;text-decoration:none;padding:3px 12px 3px 3px;border-radius:999px;min-height:34px;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;box-shadow:0 2px 0 #0b1660}
+.acct .av{width:26px;height:26px;min-width:26px;font-size:13px}
+.acct .xpchip{font-size:17px}
+.acct .navbtn{min-height:34px;padding:3px 10px;font-size:13px;gap:5px}
 .acct a[aria-current=page]{outline:3px solid var(--hl);outline-offset:2px}
 @media (max-width:560px){.bar{grid-template-columns:1fr}.acct{justify-content:flex-end;grid-row:1}}
 .logo{font:700 clamp(36px,5vw,52px)/1.05 Caveat,cursive;margin:0;color:#fff;text-decoration:none}
