@@ -36,7 +36,12 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-
 .band{padding:clamp(18px,3vw,40px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .top{background:var(--band);color:#fff;padding-bottom:18px}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-content:space-between}
+.bar{display:grid;grid-template-columns:1fr auto;align-items:start;gap:14px 20px}
+.bar nav{grid-column:1/-1}
+.acct{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.acct a{color:var(--blue);background:#fff;text-decoration:none;padding:6px 16px 6px 6px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;gap:8px;font-weight:600;box-shadow:0 3px 0 #0b1660}
+.acct a[aria-current=page]{outline:3px solid var(--hl);outline-offset:2px}
+@media (max-width:560px){.bar{grid-template-columns:1fr}.acct{justify-content:flex-end;grid-row:1}}
 .logo{font:700 clamp(36px,5vw,52px)/1.05 Caveat,cursive;margin:0;color:#fff;text-decoration:none}
 .logo span{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 88%,transparent 88%);padding:0 4px}
 .brand{display:flex;align-items:center;gap:14px}
@@ -240,13 +245,15 @@ button.link{background:none;border:0;box-shadow:none;color:var(--blue2);text-dec
 <header class="top band">
   <div class="wrap bar">
     <div class="brand"><img src="logo-micro-blanc.svg" alt="Collection Micro" class="mlogo" width="120" height="120"><div><a href="#accueil" class="logo">Micro <span>Math</span></a><p class="pub">Mathématiques · enseignement primaire · Les Juniors, Édition et Diffusion</p></div></div>
+    <div class="acct">
+      <a href="#profils" id="chip"><span class="av" id="chip-av">?</span><span id="chip-name">Se connecter</span><span class="xpchip" id="chip-xp"></span></a>
+      <button type="button" id="logout" class="navbtn hide" aria-label="Se déconnecter"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Se déconnecter</span></button>
+    </div>
     <nav>
       <a href="#accueil" id="nav-accueil">Accueil</a>
       <a href="#adulte" id="nav-adulte">Espace adulte</a>
       <a href="#collections" id="nav-collections">Nos collections</a>
       <a href="#guides" id="nav-reference">Guides pédagogiques</a>
-      <a href="#profils" id="chip"><span class="av" id="chip-av">?</span><span id="chip-name">Se connecter</span><span class="xpchip" id="chip-xp"></span></a>
-      <button type="button" id="logout" class="navbtn hide" aria-label="Se déconnecter"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Se déconnecter</span></button>
     </nav>
   </div>
 </header>
@@ -1294,7 +1301,7 @@ const avStyle = k => okPhoto(k.photo) ? `background:${esc(k.color)} url(${k.phot
 const avTxt = k => okPhoto(k.photo) ? '' : esc(k.name[0].toUpperCase());
 function renderChip(){
   const k = kid(); const p = P();
-  $('chip-av').textContent = k ? (okPhoto(k.photo) ? '' : k.name[0].toUpperCase()) : '?'; const ca = $('chip-av').style; ca.backgroundColor = k ? k.color : '#ffffff33'; ca.backgroundImage = k && okPhoto(k.photo) ? `url(${k.photo})` : 'none'; ca.backgroundSize = 'cover'; ca.backgroundPosition = 'center';
+  $('chip-av').textContent = k ? (okPhoto(k.photo) ? '' : k.name[0].toUpperCase()) : '?'; const ca = $('chip-av').style; ca.backgroundColor = k ? k.color : '#1b2fa6'; ca.backgroundImage = k && okPhoto(k.photo) ? `url(${k.photo})` : 'none'; ca.backgroundSize = 'cover'; ca.backgroundPosition = 'center';
   $('chip-name').textContent = k ? k.name : 'Se connecter';
   $('logout').classList.toggle('hide', !k);
   $('chip-xp').textContent = k ? p.xp + ' pts' : '';

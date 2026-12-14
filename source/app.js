@@ -99,7 +99,7 @@ const avStyle = k => okPhoto(k.photo) ? `background:${esc(k.color)} url(${k.phot
 const avTxt = k => okPhoto(k.photo) ? '' : esc(k.name[0].toUpperCase());
 function renderChip(){
   const k = kid(); const p = P();
-  $('chip-av').textContent = k ? (okPhoto(k.photo) ? '' : k.name[0].toUpperCase()) : '?'; const ca = $('chip-av').style; ca.backgroundColor = k ? k.color : '#ffffff33'; ca.backgroundImage = k && okPhoto(k.photo) ? `url(${k.photo})` : 'none'; ca.backgroundSize = 'cover'; ca.backgroundPosition = 'center';
+  $('chip-av').textContent = k ? (okPhoto(k.photo) ? '' : k.name[0].toUpperCase()) : '?'; const ca = $('chip-av').style; ca.backgroundColor = k ? k.color : '#1b2fa6'; ca.backgroundImage = k && okPhoto(k.photo) ? `url(${k.photo})` : 'none'; ca.backgroundSize = 'cover'; ca.backgroundPosition = 'center';
   $('chip-name').textContent = k ? k.name : 'Se connecter';
   $('logout').classList.toggle('hide', !k);
   $('chip-xp').textContent = k ? p.xp + ' pts' : '';
