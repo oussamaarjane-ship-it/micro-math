@@ -1,6 +1,8 @@
 /* ---------- outils ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function hashCode(v){ try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('micromath|' + v)); return 'h:' + [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { return String(v); } }
+async function codeOk(v, stored){ if (!stored) return false; if (String(stored).startsWith('h:')) return (await hashCode(v)) === stored; return v === stored; }
 const store = {get(k, d){try{return JSON.parse(localStorage.getItem(k)) ?? d}catch(e){return d}}, set(k, v){try{localStorage.setItem(k, JSON.stringify(v))}catch(e){}}};
 const dayKey = (off = 0) => { const d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 const STAR = c => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="${c ? '#ffd400' : 'var(--lock)'}" stroke="${c ? '#b38f00' : 'var(--line)'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
@@ -50,7 +52,7 @@ let unlocked = store.get('mm-unlock', {});
 const FREE = true; // site gratuit : tout est ouvert (mettre false pour réactiver les codes des manuels)
 const isOpen = id => FREE || !!unlocked[id];
 let CODES = null;
-fetch('codes.json').then(r => r.ok ? r.json() : null).then(j => { CODES = j; }).catch(() => {});
+if (!FREE) fetch('codes.json').then(r => r.ok ? r.json() : null).then(j => { CODES = j; }).catch(() => {});
 async function tryCode(raw){
   const c = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, '');
   const m = c.match(/^MM(CP|CE1|CE2|CM1|CM2|6E)[A-Z0-9]{8}$/);
@@ -69,18 +71,19 @@ const PK = id => ({...PDEF(), ...store.get('mm-p-' + id, {})});
 const P = () => PK(cur);
 const saveP = p => store.set('mm-p-' + cur, p);
 const ctrl = k => ({limit:0, from:0, to:24, lock:false, pause:'', ...(k && k.ctrl || {})});
-function logDay(f){ if (!cur) return; const p = P(); const d = p.days[dayKey()] || {sec:0, q:0, ok:0}; f(d); p.days[dayKey()] = d; const keys = Object.keys(p.days); if (keys.length > 40) delete p.days[keys[0]]; saveP(p); }
+function logDay(f){ if (!cur) return; const p = P(); const d = p.days[dayKey()] || {sec:0, q:0, ok:0}; const b0 = {q:d.q, ok:d.ok}; const t = totals(p); f(d); t.q += d.q - b0.q; t.ok += d.ok - b0.ok; p.days[dayKey()] = d; const keys = Object.keys(p.days); if (keys.length > 40) delete p.days[keys[0]]; saveP(p); }
 const LV = id => LEVELS.find(l => l.id === id);
 const streakNow = p => (p.streak.last === dayKey() || p.streak.last === dayKey(-1)) ? p.streak.n : 0;
 function addXp(n){
   if (!cur) return; const p = P(); p.xp += n;
   if (p.streak.last !== dayKey()) p.streak = {last:dayKey(), n:p.streak.last === dayKey(-1) ? p.streak.n + 1 : 1};
+  p.best = Math.max(p.best || 0, p.streak.n);
   saveP(p); renderChip();
 }
 /* toutes les étapes d'un niveau, unités du manuel + leçons ajoutées */
 function units(lv){
   const U = lv.units.map((u, ui) => ({u:u.u, s:u.s, items:u.items.map((it, ii) => ({key:lv.id + ':' + ui + ':' + ii, n:it[0], title:it[1], gen:it[2], retiens:it[3], page:it[4], ui, locked:ui > 0 && !isOpen(lv.id)}))}));
-  const extra = mine.filter(m => m.level === lv.id).map(m => { const l = parse(m.src)[0]; return l && {key:'m:' + m.id, n:'+', title:l.title, custom:l, retiens:l.text.join('\n')}; }).filter(Boolean);
+  const extra = mine.filter(m => m.level === lv.id && !m.archived).map(m => { const l = parse(m.src)[0]; return l && {key:'m:' + m.id, n:'+', title:l.title, custom:l, retiens:l.text.join('\n')}; }).filter(Boolean);
   if (extra.length) U.push({u:'+', s:0, items:extra, custom:true});
   return U;
 }
@@ -101,7 +104,7 @@ function renderChip(){
   const k = kid(); const p = P();
   $('chip-av').textContent = k ? (okPhoto(k.photo) ? '' : k.name[0].toUpperCase()) : '?'; const ca = $('chip-av').style; ca.backgroundColor = k ? k.color : '#1b2fa6'; ca.backgroundImage = k && okPhoto(k.photo) ? `url(${k.photo})` : 'none'; ca.backgroundSize = 'cover'; ca.backgroundPosition = 'center';
   $('chip-name').textContent = k ? k.name : 'Se connecter';
-  $('logout').classList.toggle('hide', !k);
+  $('logout').classList.toggle('hide', !k); $('chip').href = k ? '#moi' : '#profils';
   $('chip-xp').textContent = k ? p.xp + ' pts' : '';
 }
 
@@ -116,7 +119,7 @@ function renderHome(){
   $('s-bar').style.width = (p.xp % 100) + '%';
   $('s-streak').textContent = streakNow(p);
   $('s-stars').textContent = LEVELS.reduce((s, lv) => s + starsOf(lv, p), 0);
-  renderDaily();
+  renderDaily(); renderStrip();
 }
 $('covers').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; if (b.classList.contains('locked')){ toast('Cette année est verrouillée par un adulte.'); return; } location.hash = b.dataset.lv; });
 
@@ -129,7 +132,7 @@ function renderDaily(){
   let h = 0; for (const c of dayKey() + (cur || '')) h = (h * 31 + c.charCodeAt(0)) % 100003;
   const it = items[h % items.length]; const q = generate(it.gen);
   box.innerHTML = `<p class="kicker">Défi du jour · ${esc(lv.name)} · ${esc(it.title)} · +20 points</p>` + qHtml(q);
-  qWidget(q, box, ok => { if (!cur) return; const p2 = P(); p2.daily = dayKey(); saveP(p2); logDay(d => { d.q++; if (ok) d.ok++; }); if (ok){ addXp(20); box.classList.add('pop'); } });
+  qWidget(q, box, ok => { if (!cur) return; const p2 = P(); p2.daily = dayKey(); if (ok) p2.dailyOk = (p2.dailyOk || 0) + 1; saveP(p2); logDay(d => { d.q++; if (ok) d.ok++; }); if (ok){ addXp(20); box.classList.add('pop'); } checkBadges(); });
 }
 
 /* ---------- questions ---------- */
@@ -163,7 +166,7 @@ const autoRead = () => { const k = kid(); return !!k && (k.autoRead ?? ['cp', 'c
 const CHEERS = ['Bravo !', 'Super !', 'Génial !', 'Bien joué !', 'Exact !', 'Parfait !'];
 function qWidget(q, box, onDone){
   const fb = box.querySelector('.fb');
-  const done = (ok, msg) => { fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.textContent = msg; if (autoRead()) say(msg.replace(/ \+10$/, '')); onDone(ok); };
+  const done = (ok, msg) => { fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.textContent = msg; if (!ok && q.hint){ const h = document.createElement('span'); h.className = 'hint'; h.textContent = 'Rappel : ' + q.hint; fb.appendChild(h); } if (autoRead()) say(msg.replace(/ \+10$/, '')); onDone(ok); };
   box.querySelector('.say')?.addEventListener('click', () => say(qSpeech(q)));
   if (q.opts){
     box.querySelectorAll('button.opt').forEach((b, i) => b.addEventListener('click', () => {
@@ -171,7 +174,7 @@ function qWidget(q, box, onDone){
       const ok = q.opts[i].ok;
       box.querySelectorAll('button.opt').forEach((x, j) => { if (q.opts[j].ok) x.classList.add('good'); x.disabled = true; });
       if (!ok) b.classList.add('bad');
-      done(ok, ok ? CHEERS[Math.floor(Math.random() * CHEERS.length)] + ' +10' : 'Presque ! La bonne réponse est surlignée.');
+      done(ok, ok ? CHEERS[Math.floor(Math.random() * CHEERS.length)] + ' +10' : 'Presque ! La bonne réponse est : ' + q.opts.find(o => o.ok).t + '.');
     }));
   } else {
     const inp = box.querySelector('input'), go = box.querySelector('.go');
@@ -196,16 +199,18 @@ function renderLevel(id){
   $('lv-act').classList.toggle('hide', isOpen(lv.id));
   $('act-fb').textContent = '';
   $('lv-sub').textContent = `${tot} étapes · ${starsOf(lv, p)} étoiles sur ${tot * 3}. Lis « Je retiens », puis gagne jusqu'à 3 étoiles par leçon.`;
+  $('lv-legend').innerHTML = `<span><i style="background:var(--ok,#0f8a5f)"></i>Terminée (✓)</span><span><i style="background:var(--lv)"></i>Disponible</span><span><i style="background:var(--lock)"></i>Verrouillée</span>` + (kid() && ctrl(kid()).order ? '<span>· Les leçons s\'ouvrent dans l\'ordre</span>' : '');
   const U = units(lv);
   $('lv-jump').innerHTML = U.map((u, i) => `<a href="#${lv.id}" data-jump="u${i}">${u.custom ? 'Leçons ajoutées' : 'Unité ' + esc(u.u)}</a>`).join('');
-  let nextSet = false, k = 0;
+  let nextSet = false, k = 0; const seq = seqLocked(lv, kid());
   $('lv-units').innerHTML = U.map((u, ui) => `<div class="unit" id="u${ui}"><div class="unit-h"><h3>${u.custom ? 'Leçons ajoutées' : 'Unité ' + esc(u.u)}</h3><small>${u.custom ? 'depuis l\'espace adulte' : u.s === 1 ? '1er semestre' : '2e semestre'}</small></div><div class="path">` +
     u.items.map((it, ii) => {
       const st = p.stars[it.key]; const isEv = it.gen && it.gen.startsWith('eval');
-      const next = !st && !nextSet && !it.locked; if (next) nextSet = true;
-      const cls = (isEv ? 'ev' : '') + (it.locked ? ' lockd' : '');
+      const lk = it.locked || seq.has(it.key);
+      const next = !st && !nextSet && !lk; if (next) nextSet = true;
+      const cls = (isEv ? 'ev' : '') + (lk ? ' lockd' : '') + (st ? ' done' : '');
       return `<div class="stone" style="--x:${WAVE[(k++) % WAVE.length]}">
-        <button class="node ${cls} ${next ? 'next' : st === undefined && !isEv ? 'todo' : ''}" data-u="${ui}" data-i="${ii}" aria-label="${esc(it.title)}${it.locked ? ' (manuel à activer)' : ''}">${it.locked ? LOCK : isEv ? '★' : esc(it.n)}</button>
+        <button class="node ${cls} ${next ? 'next' : st === undefined && !isEv ? 'todo' : ''}" data-u="${ui}" data-i="${ii}" aria-label="${esc(it.title)}${lk ? ' (verrouillée)' : st ? ' (terminée)' : ' (disponible)'}">${lk ? LOCK : isEv ? '★' : esc(it.n)}</button>
         ${starsHtml(st || 0)}
         <div class="lab">${esc(it.title)}${it.page ? `<small>Manuel p. ${it.page}</small>` : ''}</div>
         ${next ? `<div class="bubble">${mina(44)}<span>${Object.keys(p.stars).some(x => x.startsWith(lv.id)) ? 'À toi !' : 'On commence ?'}</span></div>` : ''}
@@ -216,7 +221,8 @@ $('act-form').addEventListener('submit', async e => { e.preventDefault(); const 
   if (r.ok){ $('act-code').value = ''; toast(r.msg); if (r.lv !== curLevel.id) location.hash = r.lv; else renderLevel(r.lv); } });
 $('lv-jump').addEventListener('click', e => { const a = e.target.closest('[data-jump]'); if (!a) return; e.preventDefault(); $(a.dataset.jump)?.scrollIntoView({behavior:'smooth'}); });
 $('lv-units').addEventListener('click', e => { const b = e.target.closest('.node'); if (!b) return; const U = units(curLevel);
-  if (U[+b.dataset.u].items[+b.dataset.i].locked){ toast('Cette leçon s\'ouvre avec le code de ton manuel.'); window.scrollTo(0, 0); $('act-code').focus(); return; } openLesson(U[+b.dataset.u].items[+b.dataset.i], U[+b.dataset.u], curLevel); });
+  const itc = U[+b.dataset.u].items[+b.dataset.i]; if (seqLocked(curLevel, kid()).has(itc.key)){ toast('Termine d\'abord la leçon d\'avant pour ouvrir celle-ci.'); return; }
+  if (itc.locked){ toast('Cette leçon s\'ouvre avec le code de ton manuel.'); window.scrollTo(0, 0); $('act-code').focus(); return; } openLesson(U[+b.dataset.u].items[+b.dataset.i], U[+b.dataset.u], curLevel); });
 
 /* ---------- leçon ---------- */
 let backHash = 'accueil';
@@ -231,15 +237,16 @@ function makeQs(it, unit, lv){
   }
   const out = [], seen = new Set();
   for (let t = 0; out.length < n && t < 60; t++){ const q = generate(keys[(out.length + t) % keys.length]); if (seen.has(q.q) && t < 50) continue; seen.add(q.q); out.push(q); }
-  if (it.gen.startsWith('eval')) return shuf(out);
-  return out;
+  const hint = String(it.retiens || '').split('\n').map(x => x.trim()).find(x => x && !/^exemple/i.test(x)) || '';
+  const d = getDiff();
+  return (it.gen.startsWith('eval') ? shuf(out) : out).map(q => ({...adapt(q, d), hint:it.gen.startsWith('eval') ? '' : hint}));
 }
 let curView = '';
 function show(v){
   curView = v;
   $('fab-back').classList.toggle('hide', v === 'accueil' || v === 'pause');
-  for (const k of ['accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference', 'collections']) $('v-' + k).classList.toggle('hide', k !== v);
-  for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils'], ['nav-reference', v === 'reference'], ['nav-collections', v === 'collections']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
+  for (const k of ['accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference', 'collections', 'moi', 'verifier']) $('v-' + k).classList.toggle('hide', k !== v);
+  for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils' || v === 'moi'], ['nav-reference', v === 'reference'], ['nav-collections', v === 'collections']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
 }
 function openLesson(it, unit, lv){
   if (!it.preview && cur && blockReason(kid())){ showPause(); return; }
@@ -255,15 +262,16 @@ function openLesson(it, unit, lv){
     if (i === -1){
       box.innerHTML = `<p class="kicker">${meta}</p><h2>${esc(it.title)}</h2>` + (isEv
         ? `<div class="idea"><p>Un mélange de questions sur ${it.gen === 'eval' ? 'toute l\'unité' : it.gen === 'evalS' ? 'tout le semestre' : 'toute l\'année'}. Prends ton temps !</p></div><button id="start" style="margin-top:8px">Je commence (10 questions)</button>`
-        : `<span class="retiens">Je retiens</span> <button type="button" class="say small" id="say-ret" aria-label="Écouter « Je retiens »">${SPK}</button><div class="idea">${ideaHtml(it.retiens)}</div>` + (it.custom && !it.custom.qs.length ? '' : `<button id="start" style="margin-top:8px">Je m'entraîne (${it.custom ? it.custom.qs.length : 10} questions)</button>`));
+        : `<span class="retiens">Je retiens</span> <button type="button" class="say small" id="say-ret" aria-label="Écouter « Je retiens »">${SPK}</button><div class="idea">${ideaHtml(it.retiens)}</div>` + (it.custom && !it.custom.qs.length ? '' : `<div class="diff"><span>Difficulté :</span><div class="seg" id="diff" role="group" aria-label="Difficulté">${DIFF.map(([v, t]) => `<button type="button" data-d="${v}" aria-pressed="${getDiff() === v}">${t}</button>`).join('')}</div></div><button id="start" style="margin-top:8px">Je m'entraîne (${it.custom ? it.custom.qs.length : 10} questions)</button>`));
       $('start')?.addEventListener('click', start);
+      $('diff')?.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; setDiff(b.dataset.d); $('diff').querySelectorAll('[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
       $('say-ret')?.addEventListener('click', () => say(it.title + '. ' + String(it.retiens).replace(/\n/g, '. ')));
       return;
     }
     if (i >= qs.length){
       const sc = res.filter(Boolean).length, n = qs.length, stars = sc >= n ? 3 : sc >= Math.ceil(n * .75) ? 2 : sc >= Math.ceil(n / 2) ? 1 : 0;
       let bonus = 0;
-      if (cur && !it.preview){ const p = P(); p.stars[it.key] = Math.max(p.stars[it.key] || 0, stars); p.hist.unshift({key:it.key, lv:lv.id, title:it.title, sc, n, stars, at:Date.now()}); p.hist = p.hist.slice(0, 40); saveP(p); if (sc === n){ bonus = 5; addXp(5); } }
+      if (cur && !it.preview){ const p = P(); p.stars[it.key] = Math.max(p.stars[it.key] || 0, stars); p.hist.unshift({key:it.key, lv:lv.id, title:it.title, sc, n, stars, at:Date.now()}); p.hist = p.hist.slice(0, 40); saveP(p); if (sc === n){ bonus = 5; addXp(5); } checkBadges(); const kk = kid(); if (kk && kk.level === lv.id && !(P().certs || []).some(c => c.lv === lv.id) && certStatus(kk, lv.id).ok) setTimeout(() => toast('Bravo ! Ton certificat de ' + lv.name + ' t\'attend dans « Mon espace ».'), 400); }
       box.innerHTML = `<div class="end pop">${mina(110, sc * 2 >= n)}<div><p class="kicker">${esc(it.title)}</p>${starsHtml(stars)}
         <p class="qbig" style="margin:8px 0">${sc} / ${n} · ${sc === n ? 'Parfait !' : sc * 2 >= n ? 'Bien joué !' : 'On réessaie ?'}</p>
         <p class="xp">${cur ? '+' + (sc * 10 + bonus) + ' points' + (bonus ? ' (dont 5 de bonus sans faute)' : '') : 'Crée un profil pour garder tes étoiles.'}</p></div></div>${dots}
@@ -310,8 +318,8 @@ $('kids').addEventListener('click', e => {
 });
 let loginKid = null;
 function logIn(id){ cur = id; store.set('mm-cur', cur); $('kidlogin').classList.add('hide'); renderChip(); toast('Connecté : ' + kid().name); if (location.hash.slice(1) === kid().level) route(); else location.hash = kid().level; }
-$('kidlogin').addEventListener('submit', e => { e.preventDefault(); const k = profiles.find(x => x.id === loginKid); if (!k) return;
-  if ($('kl-code').value.trim() === k.code) logIn(k.id); else { $('kl-msg').textContent = 'Ce n\'est pas le bon code. Demande à un adulte.'; $('kl-code').value = ''; } });
+$('kidlogin').addEventListener('submit', async e => { e.preventDefault(); const k = profiles.find(x => x.id === loginKid); if (!k) return;
+  if (await codeOk($('kl-code').value.trim(), k.code)) logIn(k.id); else { $('kl-msg').textContent = 'Ce n\'est pas le bon code. Demande à un adulte.'; $('kl-code').value = ''; } });
 $('kl-cancel').addEventListener('click', () => $('kidlogin').classList.add('hide'));
 $('logout').addEventListener('click', () => { const k = kid(); try { speechSynthesis.cancel(); } catch (err) {} cur = null; store.set('mm-cur', null); renderChip(); toast(k ? 'À bientôt ' + k.name + ' !' : 'Déconnecté'); location.hash = 'profils'; });
 $('swatches').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b){ newColor = b.dataset.c; renderKids(); } });
@@ -339,9 +347,15 @@ function renderPreview(){
 }
 function renderMine(){
   const L = mine.map(d => ({d, l:parse(d.src)[0]})).filter(x => x.l);
-  $('mylist').innerHTML = L.length ? '<b>Leçons ajoutées</b>' + L.map(x => `<div><span>${esc(LV(x.d.level)?.short || '')} · ${esc(x.l.title)} · ${x.l.qs.length} q.</span><button class="del" data-del="${esc(x.d.id)}">Supprimer</button></div>`).join('') : '';
+  $('mylist').innerHTML = L.length ? '<b>Leçons ajoutées</b>' + L.map(x => `<div><span>${esc(LV(x.d.level)?.short || '')} · ${esc(x.l.title)} · ${x.l.qs.length} q.${x.d.archived ? ' · <i>archivée</i>' : ''}</span><span class="row" style="gap:6px"><button class="ghost small" data-edit="${esc(x.d.id)}">Modifier</button><button class="ghost small" data-dup="${esc(x.d.id)}">Dupliquer</button><button class="ghost small" data-arch="${esc(x.d.id)}">${x.d.archived ? 'Réactiver' : 'Archiver'}</button><button class="del" data-del="${esc(x.d.id)}">Supprimer</button></span></div>`).join('') : '';
 }
-$('mylist').addEventListener('click', e => { const d = e.target.closest('[data-del]'); if (!d) return; if (!d.dataset.sure){ d.dataset.sure = 1; d.textContent = 'Confirmer'; return; } removeMine(d.dataset.del); });
+let editId = null;
+$('mylist').addEventListener('click', e => {
+  const ed = e.target.closest('[data-edit]'), du = e.target.closest('[data-dup]'), ar = e.target.closest('[data-arch]');
+  if (ed){ const m = mine.find(x => x.id === ed.dataset.edit); if (!m) return; editId = m.id; src.value = m.src; $('ad-level').value = m.level; renderPreview(); $('save').textContent = 'Enregistrer les modifications'; $('save-msg').className = 'fb'; $('save-msg').textContent = 'Modification de la leçon en cours.'; src.focus(); return; }
+  if (du){ const m = mine.find(x => x.id === du.dataset.dup); if (!m) return; const c = {...m, id:'m' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), src:m.src.replace(/^# (.*)$/m, '# $1 (copie)'), archived:false}; mine.push(c); saveMine([c]).catch(() => {}); renderMine(); toast('Leçon dupliquée'); return; }
+  if (ar){ mine = mine.map(x => x.id === ar.dataset.arch ? {...x, archived:!x.archived} : x); saveMine(mine.filter(x => x.id === ar.dataset.arch)).catch(() => {}); renderMine(); toast('Enregistré'); return; }
+  const d = e.target.closest('[data-del]'); if (!d) return; if (!d.dataset.sure){ d.dataset.sure = 1; d.textContent = 'Confirmer'; return; } removeMine(d.dataset.del); });
 src.addEventListener('input', renderPreview);
 let photo = null;
 function setPhoto(f){
@@ -383,7 +397,7 @@ Règles : garde le contenu de l'auteur, corrige seulement l'orthographe évident
 });
 async function saveMine(list){
   store.set('mm-mine2', mine);
-  if (db && uid) for (const d of list) await db.doc('data/users/' + uid + '/lessons/' + d.id).set({src:d.src, level:d.level, at:Date.now()});
+  if (db && uid) for (const d of list) await db.doc('data/users/' + uid + '/lessons/' + d.id).set({src:d.src, level:d.level, archived:!!d.archived, at:Date.now()});
 }
 async function removeMine(id){
   mine = mine.filter(d => d.id !== id); store.set('mm-mine2', mine); renderMine();
@@ -393,6 +407,7 @@ const block = l => ['# ' + l.title, ...l.text, '', ...l.qs.map(q => '? ' + q.q +
 $('save').addEventListener('click', async () => {
   const L = parse(src.value), m = $('save-msg'), level = $('ad-level').value;
   if (!L.length){ m.className = 'fb no'; m.textContent = 'Rien à ajouter : écris au moins « # Titre » et une question.'; return; }
+  if (editId && mine.some(x => x.id === editId)){ const upd = {...mine.find(x => x.id === editId), level, src:block(L[0])}; mine = mine.map(x => x.id === editId ? upd : x); editId = null; $('save').textContent = 'Ajouter au chemin'; try { await saveMine([upd]); } catch (e) {} m.className = 'fb ok'; m.textContent = 'Leçon modifiée.'; renderMine(); return; }
   const add = L.map(l => ({id:'m' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), level, src:block(l)}));
   mine = mine.concat(add);
   try { await saveMine(add); m.className = 'fb ok'; m.textContent = `${add.length} leçon${add.length > 1 ? 's ajoutées' : ' ajoutée'} au chemin de la ${LV(level).name}.`; }
@@ -444,12 +459,13 @@ function renderGate(){
   setTimeout(() => $('pin').focus(), 0);
 }
 $('forgot').addEventListener('click', () => { gateMode = 'reset'; renderGate(); });
-$('gate-form').addEventListener('submit', e => {
+$('gate-form').addEventListener('submit', async e => {
   e.preventDefault(); const v = $('pin').value.trim(), fb = $('gate-fb'); fb.className = 'fb no';
   if (gateMode === 'reset'){ if (+v === resetAns){ store.set('mm-pin', null); gateMode = 'create'; renderGate(); } else fb.textContent = 'Ce n\'est pas le bon résultat.'; return; }
   if (!/^\d{4}$/.test(v)){ fb.textContent = 'Le code doit avoir 4 chiffres.'; return; }
-  if (gateMode === 'create'){ if (v !== $('pin2').value.trim()){ fb.textContent = 'Les deux codes ne sont pas identiques.'; return; } store.set('mm-pin', v); }
-  else if (v !== store.get('mm-pin', null)){ fb.textContent = 'Code incorrect.'; $('pin').value = ''; return; }
+  if (gateMode === 'create'){ if (v !== $('pin2').value.trim()){ fb.textContent = 'Les deux codes ne sont pas identiques.'; return; } store.set('mm-pin', await hashCode(v)); }
+  else if (!(await codeOk(v, store.get('mm-pin', null)))){ fb.textContent = 'Code incorrect.'; $('pin').value = ''; return; }
+  else if (!String(store.get('mm-pin', '')).startsWith('h:')) store.set('mm-pin', await hashCode(v));
   adultOpen = true; if (fromPause && cur){ adultTab = 'regles'; adultKid = cur; } fromPause = false; renderAdult();
 });
 $('lock').addEventListener('click', () => { adultOpen = false; location.hash = 'accueil'; });
@@ -460,12 +476,14 @@ function renderAdult(){
   $('gate').classList.toggle('hide', adultOpen); $('adult').classList.toggle('hide', !adultOpen);
   if (!adultOpen){ renderGate(); return; }
   document.querySelectorAll('.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === adultTab));
-  for (const t of ['suivi', 'regles', 'manuels', 'ajout']) $('tab-' + t).classList.toggle('hide', t !== adultTab);
+  for (const t of ['suivi', 'regles', 'classe', 'reglages', 'manuels', 'ajout']) $('tab-' + t).classList.toggle('hide', t !== adultTab);
   if (!profiles.some(p => p.id === adultKid)) adultKid = cur && profiles.some(p => p.id === cur) ? cur : profiles[0]?.id || null;
-  $('kidpick').classList.toggle('hide', adultTab === 'ajout' || adultTab === 'manuels');
+  $('kidpick').classList.toggle('hide', ['ajout', 'manuels', 'classe', 'reglages'].includes(adultTab));
   $('kidpick').innerHTML = profiles.map(k => `<button data-pick="${esc(k.id)}" aria-pressed="${k.id === adultKid}"><span class="av" style="${avStyle(k)}">${avTxt(k)}</span>${esc(k.name)}</button>`).join('') + `<a class="btnlink ghost" href="#profils">+ Ajouter un enfant</a>`;
   if (adultTab === 'ajout'){ renderPreview(); renderMine(); return; }
   if (adultTab === 'manuels'){ renderManuels(); return; }
+  if (adultTab === 'classe'){ renderClasse(); return; }
+  if (adultTab === 'reglages'){ renderReglages(); return; }
   const k = profiles.find(p => p.id === adultKid);
   const box = $('tab-' + adultTab);
   if (!k){ box.innerHTML = '<div class="box"><p>Aucun profil enfant pour l\'instant. Ajoute un enfant pour voir son suivi et régler son temps de jeu.</p></div>'; return; }
@@ -479,6 +497,7 @@ function renderManuels(){
   $('ad-act').addEventListener('submit', async e => { e.preventDefault(); const r = await tryCode($('ad-code').value); if (r.ok){ renderManuels(); } $('ad-fb').className = 'fb ' + (r.ok ? 'ok' : 'no'); $('ad-fb').textContent = r.msg; });
 }
 function renderSuivi(k, box){
+  setTimeout(() => $('print-rep')?.addEventListener('click', () => window.print()), 0);
   const p = PK(k.id), c = ctrl(k), lv = LV(k.level);
   const days = []; for (let i = 6; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); const key = dayKey(-i); days.push({lab:i === 0 ? 'Aujourd\'hui' : i === 1 ? 'Hier' : d.toLocaleDateString('fr-FR', {weekday:'short', day:'numeric'}), ...(p.days[key] || {sec:0, q:0, ok:0})}); }
   const today = days[6], wk = days.reduce((a, d) => ({sec:a.sec + d.sec, q:a.q + d.q, ok:a.ok + d.ok}), {sec:0, q:0, ok:0});
@@ -500,6 +519,8 @@ function renderSuivi(k, box){
       <div class="box"><h3>Temps de jeu, 7 derniers jours</h3><div class="days">${days.map(d => `<div><span>${esc(d.lab)}</span><i class="${c.limit && d.sec >= c.limit * 60 ? 'lim' : ''}" style="width:${Math.round(100 * d.sec / maxS)}%"></i><em>${mins(d.sec)} min</em></div>`).join('')}</div>${c.limit ? `<p class="note">En rouge : limite de ${c.limit} min atteinte.</p>` : ''}</div>
       <div class="box"><h3>Dernières leçons</h3>${p.hist.length ? `<ul class="list">${p.hist.slice(0, 7).map(h => `<li><span>${esc(LV(h.lv)?.short || '')} · ${esc(h.title)}<br><small class="note">${when(h.at)} · ${h.sc}/${h.n}</small></span>${starsHtml(h.stars)}</li>`).join('')}</ul>` : '<p class="note">Aucune leçon terminée pour l\'instant.</p>'}</div>
       <div class="box"><h3>À revoir</h3>${review.length ? `<ul class="list">${review.map(it => `<li><span>${esc(it.title)}${it.page ? `<br><small class="note">Manuel p. ${it.page}</small>` : ''}</span>${starsHtml(p.stars[it.key])}</li>`).join('')}</ul>` : '<p class="note">Rien à revoir : toutes les leçons faites ont au moins 2 étoiles.</p>'}</div>
+      ${weeklyHtml(k)}
+      ${rewardsHtml(k)}
       <div class="box"><h3>Progression en ${esc(lv.name)}</h3><div class="days">${U.map(u => { const n = u.items.length, s = u.items.reduce((a, it) => a + (p.stars[it.key] || 0), 0); return `<div><span>${u.custom ? 'Ajoutées' : 'Unité ' + esc(u.u)}</span><i style="width:${Math.round(100 * s / (n * 3))}%"></i><em>${s}/${n * 3} ★</em></div>`; }).join('')}</div></div>
     </div>`;
 }
@@ -514,6 +535,7 @@ function renderRegles(k, box){
     <div class="field"><span>Temps maximum par jour</span><div class="seg" id="r-limit">${[0, 15, 20, 30, 45, 60].map(v => `<button type="button" data-v="${v}" aria-pressed="${c.limit === v}">${v ? v + ' min' : 'Sans limite'}</button>`).join('')}</div><small>Aujourd'hui : ${used} min utilisées.</small></div>
     <div class="field"><span>Heures autorisées</span><div class="row"><label for="r-from">de</label><select id="r-from">${hours(c.from, true)}</select><label for="r-to">à</label><select id="r-to">${hours(c.to, false)}</select><button type="button" class="ghost" id="r-allday">Toute la journée</button></div><small>${c.from === 0 && c.to === 24 ? 'Actuellement : toute la journée.' : `Actuellement : de ${c.from} h à ${c.to} h.`}</small></div>
     <label class="switch"><input type="checkbox" id="r-read"${(k.autoRead ?? ['cp', 'ce1'].includes(k.level)) ? ' checked' : ''}> Lire chaque question à voix haute automatiquement (conseillé en 1re et 2e année)</label>
+    <label class="switch"><input type="checkbox" id="r-order"${c.order ? ' checked' : ''}> Débloquer les leçons dans l'ordre (la suivante s'ouvre quand la précédente est terminée)</label>
     <label class="switch"><input type="checkbox" id="r-lock"${c.lock ? ' checked' : ''}> Rester sur son année (les autres années sont verrouillées)</label>
     <div class="field"><span>Aujourd'hui</span><div class="row">
       <button type="button" id="r-pause" class="${c.pause === dayKey() ? '' : 'ghost'}">${c.pause === dayKey() ? 'Reprendre aujourd\'hui' : 'Mettre en pause aujourd\'hui'}</button>
@@ -533,6 +555,7 @@ function renderRegles(k, box){
   $('r-to').addEventListener('change', e => { const t = +e.target.value; updKid(k.id, {ctrl:{to:t, from:Math.min(t - 1, ctrl(k).from)}}); saved(); });
   $('r-allday').addEventListener('click', () => { updKid(k.id, {ctrl:{from:0, to:24}}); saved(); });
   $('r-read').addEventListener('change', e => { updKid(k.id, {autoRead:e.target.checked}); saved(); });
+  $('r-order').addEventListener('change', e => { updKid(k.id, {ctrl:{order:e.target.checked}}); saved(); });
   $('r-lock').addEventListener('change', e => { updKid(k.id, {ctrl:{lock:e.target.checked}}); saved(); });
   $('r-pause').addEventListener('click', () => { updKid(k.id, {ctrl:{pause:ctrl(k).pause === dayKey() ? '' : dayKey()}}); saved(); });
   $('r-bonus')?.addEventListener('click', () => { const q = PK(k.id); const d = q.days[dayKey()]; if (d){ d.sec = Math.max(0, d.sec - 900); store.set('mm-p-' + k.id, q); } saved(); });
@@ -540,9 +563,9 @@ function renderRegles(k, box){
   $('r-del').addEventListener('click', e => { const b = e.target; if (!b.dataset.sure){ b.dataset.sure = 1; b.textContent = `Confirmer : supprimer ${k.name}`; return; }
     profiles = profiles.filter(x => x.id !== k.id); store.set('mm-profiles', profiles); try { localStorage.removeItem('mm-p-' + k.id); } catch (err) {}
     if (cur === k.id){ cur = null; store.set('mm-cur', null); } adultKid = null; saved(); });
-  $('r-kcodebtn').addEventListener('click', () => { const v = $('r-kcode').value.trim(); if (!/^\d{4}$/.test(v)){ toast('Le code doit avoir 4 chiffres.'); return; } updKid(k.id, {code:v}); saved(); });
+  $('r-kcodebtn').addEventListener('click', async () => { const v = $('r-kcode').value.trim(); if (!/^\d{4}$/.test(v)){ toast('Le code doit avoir 4 chiffres.'); return; } updKid(k.id, {code:await hashCode(v)}); saved(); });
   $('r-kcodedel')?.addEventListener('click', () => { updKid(k.id, {code:''}); saved(); });
-  $('r-pinbtn').addEventListener('click', () => { const v = $('r-pin').value.trim(); if (!/^\d{4}$/.test(v)){ toast('Le code doit avoir 4 chiffres.'); return; } store.set('mm-pin', v); $('r-pin').value = ''; toast('Nouveau code enregistré'); });
+  $('r-pinbtn').addEventListener('click', async () => { const v = $('r-pin').value.trim(); if (!/^\d{4}$/.test(v)){ toast('Le code doit avoir 4 chiffres.'); return; } store.set('mm-pin', await hashCode(v)); $('r-pin').value = ''; toast('Nouveau code enregistré'); });
 }
 
 /* ---------- navigation ---------- */
@@ -564,11 +587,14 @@ function renderRef(){
       + `<a class="btnlink ghost" href="#${l.id}">Voir les leçons</a></div>`;
   }).join('');
 }
+/*PLUS*/
 function route(){
   const h = location.hash.slice(1);
   renderChip();
   if (h !== 'adulte') adultOpen = false;
   if (h === 'adulte'){ renderAdult(); show('adulte'); return; }
+  if (h === 'moi'){ renderMoi(); show('moi'); return; }
+  if (h.startsWith('verifier')){ renderVerif(h.split('?')[1]); show('verifier'); return; }
   if (h === 'collections'){ renderCollections(); show('collections'); return; }
   if (h === 'guides' || h === 'reference'){ renderRef(); show('reference'); return; }
   if (h === 'profils' || (!kid() && !profiles.length && h !== 'accueil' && !LV(h))){ renderKids(); show('profils'); if (!profiles.length) $('newkid').classList.remove('hide'); return; }
@@ -592,10 +618,10 @@ $('tr-msg').textContent = 'Ajoute une photo pour activer la transcription.';
     db = d; uid = id;
     const snap = await db.collection('data/users/' + uid + '/lessons').get();
     if (snap.metadata?.fromCache && !snap.docs.length) return;
-    const remote = snap.docs.map(x => ({id:x.id, src:x.data().src, level:x.data().level || 'cp', at:x.data().at || 0})).sort((a, b) => a.at - b.at);
+    const remote = snap.docs.map(x => ({id:x.id, src:x.data().src, level:x.data().level || 'cp', archived:!!x.data().archived, at:x.data().at || 0})).sort((a, b) => a.at - b.at);
     const known = new Set(remote.map(r => r.id));
     const localOnly = mine.filter(m => !known.has(m.id));
-    mine = remote.map(r => ({id:r.id, level:r.level, src:r.src})).concat(localOnly);
+    mine = remote.map(r => ({id:r.id, level:r.level, src:r.src, archived:!!r.archived})).concat(localOnly);
     store.set('mm-mine2', mine);
     if (localOnly.length) await saveMine(localOnly).catch(() => {});
     if (!$('v-lesson').classList.contains('hide')) return;

@@ -2,7 +2,8 @@ import pathlib, json, re
 d = pathlib.Path(__file__).parent
 root = d.parent
 s = (d/'shell.html').read_text()
-for k, f in [('DATA','data.js'),('GEN','gen.js'),('APP','app.js')]:
+s = s.replace('/*FONTS*/', (root/'fonts'/'fonts.css').read_text())
+for k, f in [('DATA','data.js'),('QR','qrcode.js'),('GEN','gen.js'),('APP','app.js'),('PLUS','plus.js')]:
     s = s.replace('/*%s*/' % k, (d/f).read_text())
 
 SITE = 'https://micromath.ma'
