@@ -112,7 +112,7 @@ function issueCert(k, lvId){
   if (k.id === cur) checkBadges();
   return c;
 }
-function parseNum(n){ const m = String(n).toUpperCase().match(/^MM-([A-Z0-9]{1,14})-(\d{4})(\d{2})(\d{2})-([2-9A-HJ-NP-Z]{4})$/); if (!m) return null; const lv = currentCatalog.books.find(l => l.short.toUpperCase() === m[1]); return lv && {lv, date:`${m[2]}-${m[3]}-${m[4]}`}; }
+function parseNum(n){ const m = String(n).toUpperCase().match(/^MM-([A-Z0-9]{1,14})-(\d{4})(\d{2})(\d{2})-([2-9A-HJ-NP-Z]{4})$/); if (!m) return null; const lv = currentCatalog.books.find(l => l.short.toUpperCase() === m[1] || (m[1] === '6E' && l.id === '6e')); return lv && {lv, date:`${m[2]}-${m[3]}-${m[4]}`}; }
 
 /* certificat A4 : dessiné sur un canvas puis enveloppé dans un PDF */
 const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });

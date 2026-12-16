@@ -8,7 +8,7 @@ for k, f in [('DATA','data.js'),('QR','qrcode.js'),('GEN','gen.js'),('APP','app.
 
 SITE = 'https://micromath.ma'
 DESC = ("Micro Math : exercices de mathématiques gratuits pour l'école primaire au Maroc, de la 1re à la 6e année "
-        "(CP, CE1, CE2, CM1, CM2, 6e). Leçons, questions lues à voix haute, suivi parental. Collection Micro, Les Juniors.")
+        "(CP, CE1, CE2, CM1, CM2, CE6). Leçons, questions lues à voix haute, suivi parental. Collection Micro, Les Juniors.")
 YEARS = [('CP','1re année','cp'),('CE1','2e année','ce1'),('CE2','3e année','ce2'),
          ('CM1','4e année','cm1'),('CM2','5e année','cm2'),('6E','6e année','6e')]
 
@@ -39,7 +39,7 @@ def page(title, desc, url, h1, base=False):
 (root/'404.html').write_text(page('Micro Math', DESC, SITE + '/', 'Micro Math', base=True))
 urls = [SITE + '/']
 for tag, name, lid in YEARS:
-    dsc = (f"Micro Math {name} ({tag if tag!='6E' else '6e'}) : toutes les leçons et exercices de mathématiques de la {name} "
+    dsc = (f"Micro Math {name} ({tag if tag!='6E' else 'CE6'}) : toutes les leçons et exercices de mathématiques de la {name} "
            f"du primaire, programme marocain. Gratuit, avec questions lues à voix haute.")
     p = root / tag; p.mkdir(exist_ok=True)
     (p/'index.html').write_text(page(f'Maths {name} primaire : leçons et exercices | Micro Math', dsc,

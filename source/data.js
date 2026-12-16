@@ -254,7 +254,7 @@ const LEVELS = [
   ['E','Évaluation et soutien du 2e semestre','evalS','',128],
   ['E','Activités de fin d\'année','evalA','',132]]}
 ]},
-{id:'6e', name:'6e année', short:'6e', color:'#1b2fa6', units:[
+{id:'6e', name:'6e année', short:'CE6', color:'#1b2fa6', units:[
  {u:'1', s:1, items:[
   [1,'Les nombres entiers naturels (millions, milliards)','num:1e12','Classes : milliards, millions, mille, unités.\nExemple : 3 000 000 000 = trois milliards',10],
   [2,'Parallélisme et orthogonalité','droites','Deux droites perpendiculaires à une même droite sont parallèles entre elles.',14],
