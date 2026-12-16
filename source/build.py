@@ -32,7 +32,7 @@ def noscript(h1, txt):
 
 def page(title, desc, url, h1, base=False):
     out = s.replace('<title>Micro Math</title>', seo(title, desc, url, '<base href="/">\n' if base else ''), 1)
-    return out.replace('<body>\n', '<body>\n' + noscript(h1, desc), 1)
+    return out.replace('<body class="mm4">\n', '<body class="mm4">\n' + noscript(h1, desc), 1)
 
 (root/'index.html').write_text(page('Micro Math : mathématiques du primaire au Maroc, de la 1re à la 6e année',
                                     DESC, SITE + '/', 'Micro Math, les mathématiques du primaire'))

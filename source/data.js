@@ -158,25 +158,25 @@ const LEVELS = [
 ]},
 {id:'cm1', name:'4e année', short:'CM1', color:'#0077b6', units:[
  {u:'I', s:1, items:[
-  [1,'Les nombres de 0 à 9 999','num:9999','Un nombre à 4 chiffres : unités de mille, centaines, dizaines, unités.\nExemple : 3 654 = trois mille six cent cinquante-quatre',null],
-  [2,'Quadrilatères usuels','formes:3','Un quadrilatère a 4 côtés, 4 sommets et 4 angles. Carré, rectangle, losange et parallélogramme sont des quadrilatères particuliers.',null],
+  [1,'Les nombres de 0 à 9 999','num:9999','Un nombre à 4 chiffres : unités de mille, centaines, dizaines, unités.\nExemple : 3 654 = trois mille six cent cinquante-quatre',12],
+  [2,'Quadrilatères usuels','formes:3','Un quadrilatère a 4 côtés, 4 sommets et 4 angles. Carré, rectangle, losange et parallélogramme sont des quadrilatères particuliers.',16],
   [3,'Les nombres de 0 à 999 999','num:999999','Les grands nombres se lisent par classes de 3 chiffres.\nExemple : 514 068 = cinq cent quatorze mille soixante-huit',20],
   [3,'Comparer les nombres de 0 à 999 999','cmp:999999','Le nombre qui a le plus de chiffres est le plus grand. S\'ils ont autant de chiffres, on compare chiffre à chiffre en partant de la gauche.\nExemple : 275 000 > 255 900',22],
   [4,'Organisation et traitement des données (1)','graph:4','On peut représenter des données par un tableau, un diagramme en barres ou une courbe.',24],
-  ['E','Évaluation et soutien de l\'unité 1','eval','',null]]},
+  ['E','Évaluation et soutien de l\'unité 1','eval','',28]]},
  {u:'II', s:1, items:[
   [5,'Technique usuelle de l\'addition et de la soustraction','ops:4','On commence par les unités, puis les dizaines, et ainsi de suite, sans oublier les retenues.\nExemple : 26 875 + 24 746 = 51 621',32],
   [6,'Mesure des aires : le mètre carré','aire:1','L\'aire mesure l\'étendue d\'une surface. On peut compter des carreaux ou utiliser le m².',36],
   [7,'Les multiples et les diviseurs','multdiv','Un multiple de 8 est dans la table de 8 : 8, 16, 24… Les diviseurs de 20 sont 1, 2, 4, 5, 10 et 20.',40],
-  [8,'Les fractions (1)','frac:2','Une fraction a/b : on partage l\'unité en b parts égales et on en prend a.',null],
-  ['E','Évaluation et soutien de l\'unité 2','eval','',null]]},
+  [8,'Les fractions (1)','frac:2','Une fraction a/b : on partage l\'unité en b parts égales et on en prend a.',44],
+  ['E','Évaluation et soutien de l\'unité 2','eval','',48]]},
  {u:'III', s:1, items:[
-  [9,'Technique usuelle de multiplication des nombres de 0 à 999 999','mulpose:5','On multiplie par chaque chiffre du multiplicateur en décalant d\'un rang, puis on additionne.\nExemple : 245 × 32 = 7 840',null],
-  [10,'Les translations et les rotations','transl','Une translation fait glisser une figure sans la tourner. Une rotation la fait tourner autour d\'un point.',null],
-  [11,'Les fractions (2)','fraccmp:2','Une fraction est plus petite que 1 quand le numérateur est plus petit que le dénominateur.\nExemple : 3/4 < 1 < 5/4',null],
-  [12,'Mesure de masses (1)','conv:mass3','1 t = 10 q = 1 000 kg. Le tableau des unités aide à convertir.\nExemple : 6 045 g = 6 kg 45 g',null],
-  ['E','Évaluation et soutien de l\'unité 3','eval','',null],
-  ['E','Évaluation et soutien du 1er semestre','evalS','',null]]},
+  [9,'Technique usuelle de multiplication des nombres de 0 à 999 999','mulpose:5','On multiplie par chaque chiffre du multiplicateur en décalant d\'un rang, puis on additionne.\nExemple : 245 × 32 = 7 840',52],
+  [10,'Les translations et les rotations','transl','Une translation fait glisser une figure sans la tourner. Une rotation la fait tourner autour d\'un point.',56],
+  [11,'Les fractions (2)','fraccmp:2','Une fraction est plus petite que 1 quand le numérateur est plus petit que le dénominateur.\nExemple : 3/4 < 1 < 5/4',60],
+  [12,'Mesure de masses (1)','conv:mass3','1 t = 10 q = 1 000 kg. Le tableau des unités aide à convertir.\nExemple : 6 045 g = 6 kg 45 g',64],
+  ['E','Évaluation et soutien de l\'unité 3','eval','',68],
+  ['E','Évaluation et soutien du 1er semestre','evalS','',70]]},
  {u:'IV', s:2, items:[
   [13,'La division (1)','div:4','Dividende = diviseur × quotient + reste, avec reste < diviseur.\nExemple : 157 = 12 × 13 + 1',74],
   [14,'Organisation et traitement des données (2)','graph:4','Pour lire un diagramme, on regarde la hauteur de chaque barre sur l\'axe gradué.',78],
@@ -303,3 +303,84 @@ const LEVELS = [
   ['E','Évaluation et soutien du 2e semestre','evalS','',134]]}
 ]}
 ];
+
+const V4DATA=/*CATALOG*/null/*ENDCAT*/;
+// Sommaire de Micro Maths CM1, Les Juniors, unité et numéro de leçon vérifiés.
+// https://cdnc.heyzine.com/files/uploaded/v2/560fb8eb450e7b5ed73d547d8eacdbb5519acb2d.pdf#page=3
+// Les pages couplées correspondent à une seule étape numérique du catalogue.
+const mmPrintIndex={
+  'cm1:0:0':['num:9999',12], 'cm1:0:1':['formes:3',16], 'cm1:0:5':['eval',28],
+  'cm1:1:2':['multdiv',40,42], 'cm1:1:3':['frac:2',44], 'cm1:1:4':['eval',48],
+  'cm1:2:0':['mulpose:5',52], 'cm1:2:1':['transl',56,58], 'cm1:2:2':['fraccmp:2',60,62],
+  'cm1:2:3':['conv:mass3',64,66], 'cm1:2:4':['eval',68], 'cm1:2:5':['evalS',70]
+};
+function mmCompletePages(data){
+  if(data.printIndex===1)return data;
+  for(const l of data.books){
+    if(l.id!=='cm1'||l.edition)continue;
+    for(const u of l.units)for(const r of u.items){
+      const entry=mmPrintIndex[r[5]];
+      if(entry&&r[2]===entry[0]&&r[4]==null)r[4]=entry[1];
+    }
+  }
+  data.printIndex=1;
+  return data;
+}
+function mmPrintPages(l,it){
+  if(!it.page)return [];
+  const row=mmPrintIndex[it.key];
+  return !l.edition&&row&&row[0]===it.gen&&row[1]===it.page?row.slice(1):[it.page];
+}
+
+// Les clés historiques sont fixées avant toute opération de classement.
+const initialCatalog = LEVELS.map(l => ({...l, state:'visible',edition:'',units:l.units.map((u,j)=>({...u,
+  id:l.id+'-u'+j,items:u.items.map((row,i)=>[...row.slice(0,4),row[4]||null,l.id+':'+j+':'+i])}))}));
+const defaultFeatures={manual:true,parents:true,android:true,yanis:true,list:true,design:true,bounds:true};
+const courseTypes = new Set(initialCatalog.flatMap(l=>l.units.flatMap(u=>u.items.map(row=>row[2]))));
+const initialKeys = new Map(initialCatalog.flatMap(l=>l.units.flatMap(u=>u.items.map(r=>[r[5],l.id]))));
+const coverValid = s=>!s || (typeof s==='string' && s.length<800000 && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(s));
+function validateCatalog(data){
+  const check=(test,msg)=>{if(!test)throw Error(msg)};
+  const txt=(v,n=120)=>typeof v==='string' && v.trim().length && v.length<=n && !/[<>]/.test(v);
+  check(data?.version===4 && Array.isArray(data.books) && data.books.length<=100,'Format de catalogue inconnu.');
+  check(data.features && Object.keys(defaultFeatures).every(k=>typeof data.features[k]==='boolean'),'Options incomplètes.');
+  const ids=new Set(),keys=new Set(),shorts=new Set(),uids=new Set();
+  for(const l of data.books){
+    const live=l.state==='visible';
+    check(['visible','draft','hidden'].includes(l.state),'État inconnu.');
+    check(typeof l.id==='string' && /^[a-z0-9]{1,10}$/.test(l.id) && !ids.has(l.id) && (initialCatalog.some(b=>b.id===l.id)||/^n[a-f0-9]{9}$/.test(l.id)),'Identifiant de niveau invalide ou en double.');
+    ids.add(l.id);
+    check(txt(l.name,60)&&txt(l.short,14)&&/^[A-Za-z0-9]+$/.test(l.short)&&!shorts.has(l.short.trim().toUpperCase())&&initialCatalog.every(x=>x.id!==l.id||x.short===l.short) && (!l.edition||txt(l.edition,60)),'Vérifiez le nom et l’abréviation unique, en lettres et chiffres. Les abréviations historiques sont fixes.');
+    shorts.add(l.short.trim().toUpperCase());
+    check(typeof l.color==='string'&&/^#[0-9a-f]{6}$/i.test(l.color) && coverValid(l.image),'Couleur ou couverture invalide.');
+    check(!l.guide || typeof l.guide==='string'&&/^https:\/\/micromath\.ma\/guides\/[a-zA-Z0-9_-]+\.pdf$/.test(l.guide),'Utilisez un PDF du dossier guides de micromath.ma.');
+    check(Array.isArray(l.units)&&(!live||l.units.length),'Ajoutez une unité avant affichage.');
+    let fam=false; const names=new Set();
+    for(const u of l.units){
+      check(txt(u.u,60)&&!names.has(u.u.trim())&&[1,2].includes(u.s)&&/^[a-z0-9-]+$/.test(u.id)&&!uids.has(u.id),'Unité invalide ou en double.');
+      names.add(u.u.trim());uids.add(u.id);
+      check(Array.isArray(u.items)&&(!live||u.items.some(r=>!r[2].startsWith('eval'))),'Chaque unité visible doit avoir une leçon.');
+      const titles=new Set();
+      for(const row of u.items){
+        const [n,t,g,r,p,key,a]=row;
+        check((Number.isInteger(n)&&n>=0||txt(n,18))&&txt(t,200)&&!titles.has(t.trim().toLowerCase()),'Leçon sans titre ou titre en double dans une unité.');
+        titles.add(t.trim().toLowerCase());
+        check(courseTypes.has(g)&&typeof r==='string'&&(g.startsWith('eval')||!live||r.trim()),'Choisissez un exercice et rédigez la règle.');
+        check(p===null || (Number.isInteger(p)&&p>0&&p<10000),'Saisissez une page valide ou laissez-la vide.');
+        check(typeof key==='string'&&!keys.has(key)&&(initialKeys.get(key)===l.id||new RegExp('^'+l.id+':x[a-f0-9]{16}$').test(key)),'Identifiant de leçon invalide ou en double.');
+        keys.add(key);
+        if(a){check(!g.startsWith('eval')&&txt(a.question,500)&&txt(a.answer,900)&&(!a.help||txt(a.help,500))&&coverValid(a.image),'Activité incomplète. Vérifiez la phrase et la réponse.');fam=true}
+        if(['multdiv','divis','diveu','partage'].includes(g)||/^(cmp|sub|add):/.test(g))fam=true;
+      }
+    }
+    check(!live||fam,'Ajoutez une activité familiale à une leçon avant affichage.');
+  }
+  check(initialCatalog.every(l=>ids.has(l.id)) && [...initialKeys.keys()].every(k=>keys.has(k)),'Des références historiques sont absentes.');
+  check(data.books.some(l=>l.state==='visible'),'Gardez au moins une année visible.');
+  return data;
+}
+const currentCatalog=mmCompletePages(V4DATA?validateCatalog(V4DATA):{version:4,books:initialCatalog,features:{...defaultFeatures}});
+const features=currentCatalog.features;
+const unavailable=id=>currentCatalog.books.find(l=>l.id===id && l.state!=='visible');
+const hiddenBook=id=>!!unavailable(id);
+LEVELS.splice(0,LEVELS.length,...currentCatalog.books.filter(l=>l.state==='visible'));

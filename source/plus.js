@@ -71,7 +71,7 @@ function seqLocked(lv, k){
   return out;
 }
 function nextLesson(k){
-  const lv = LV(k.level); if (!lv) return null; const p = PK(k.id); const seq = seqLocked(lv, k);
+  const lv = LV(k.level); if (!lv || hiddenBook(k.level)) return null; const p = PK(k.id); const seq = seqLocked(lv, k);
   const U = units(lv); let firstWeak = null;
   for (const u of U) for (const it of u.items){
     if (it.locked || seq.has(it.key)) continue;
@@ -112,7 +112,7 @@ function issueCert(k, lvId){
   if (k.id === cur) checkBadges();
   return c;
 }
-function parseNum(n){ const m = String(n).toUpperCase().match(/^MM-(CP|CE1|CE2|CM1|CM2|6E)-(\d{4})(\d{2})(\d{2})-([2-9A-HJ-NP-Z]{4})$/); if (!m) return null; const lv = LEVELS.find(l => l.short.toUpperCase() === m[1]); return lv && {lv, date:`${m[2]}-${m[3]}-${m[4]}`}; }
+function parseNum(n){ const m = String(n).toUpperCase().match(/^MM-([A-Z0-9]{1,14})-(\d{4})(\d{2})(\d{2})-([2-9A-HJ-NP-Z]{4})$/); if (!m) return null; const lv = currentCatalog.books.find(l => l.short.toUpperCase() === m[1]); return lv && {lv, date:`${m[2]}-${m[3]}-${m[4]}`}; }
 
 /* certificat A4 : dessiné sur un canvas puis enveloppé dans un PDF */
 const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
@@ -262,7 +262,7 @@ function rewardsHtml(k){
 
 /* ---------- suivi de classe (enseignant, appareil partagé) ---------- */
 function classRows(){
-  return profiles.map(k => { const p = PK(k.id), lv = LV(k.level), pr = levelProgress(lv, p), w = weekSum(p, 0), s = kidStats(p);
+  return profiles.map(k => { const p=PK(k.id),lv=LV(k.level)||{name:'Année à renseigner',short:'',units:[]},pr=levelProgress(lv,p),w=weekSum(p, 0), s = kidStats(p);
     const last = p.hist[0]?.at; const weak = p.hist.filter(h => h.n && h.sc / h.n < .6).length;
     return {k, lv, pr, w, s, rate:w.q ? Math.round(100 * w.ok / w.q) : null, last, weak, xp:p.xp, stars:LEVELS.reduce((a, l) => a + starsOf(l, p), 0), certs:(p.certs || []).length}; });
 }

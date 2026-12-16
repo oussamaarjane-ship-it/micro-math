@@ -283,9 +283,189 @@ footer a{color:inherit}
 @media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.covers{gap:12px}.cover{min-height:160px;padding:14px 12px 12px 24px}.cover .lv{font-size:48px}.cover .nm{font-size:15px}.paper{padding:18px 14px 18px 40px}.paper::before{width:26px}.paper::after{left:26px}.bubble{display:none}.end{grid-template-columns:minmax(0,1fr)}.stat{padding:10px}.stat b{font-size:30px}}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .4s ease-out}@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}.node.next{animation:breathe 2.2s ease-in-out infinite}@keyframes breathe{50%{outline-offset:9px}}}
+/* Feuille isolée dans l’aperçu. */
+.mm4{--edge:light-dark(#dce2f6,#354273);--wash:light-dark(#edf2ff,#232d55);--soft:light-dark(#515c7d,#c3cbea);--red:light-dark(#bb293c,#ff929c);font-variant-numeric:tabular-nums}
+.mm4 .wrap{max-width:1120px}
+.mm4 .top{padding-block:15px 11px;background:var(--band);border-bottom:4px solid #14278b}
+.mm4 .top .bar{grid-template-columns:1fr auto;align-items:center;gap:12px}
+.mm4 .top .brand{gap:9px}
+.mm4 .mlogo{height:56px}
+.mm4 .logo{font-size:42px}
+.mm4 .pub{font-size:12px}
+.mm4 nav{gap:5px;border-top:1px solid #ffffff36;padding-top:9px}
+.mm4 nav a{font-size:14px;border:0;padding:7px 14px;border-radius:10px}
+.mm4 nav a:hover:not([aria-current]){background:#ffffff1a}
+.mm4 #nav-adulte svg{width:17px;height:20px}
+.mm4 #nav-collections{margin-left:auto}
+.mm4 .acct a,.mm4 .navbtn,.mm4 button.small,.mm4 .say.small{min-height:44px;min-width:44px}
+.mm4 #chip-av{background:var(--wash);width:32px;height:32px}
+.mm4 #chip{border-radius:16px;padding-right:15px}
+.mm4 #chip-xp:empty{display:none}
+.mm4 .acct{grid-row:1;grid-column:2}
+.mm4 #v-accueil{padding-top:clamp(23px,3vw,40px)}
+.mm4 #hello,.mm4 #book-form h2,.mm4 .mm-family h2,.mm4 #gate h2,.mm4 #lv-title,.mm4 #lesson-box h2{font:700 clamp(26px,3.3vw,42px)/1.22 Lexend,sans-serif;letter-spacing:-.04em;margin:0 0 8px}
+.mm4 #hello span{white-space:nowrap;background:linear-gradient(transparent 67%,light-dark(#ffeb62,#8e6e04) 67% 91%,transparent 91%)}
+.mm4 #hello+.sub{color:var(--soft);margin:0 0 21px;font-size:clamp(15px,1.35vw,18px)}
+.mm4 main a:not(.btnlink),.mm4 .mm-link{color:var(--blue2);text-underline-offset:4px;font-weight:600}
+.mm4 main .jump a{color:white}
+.mm4 .mm-link{display:inline-flex;align-items:center;gap:8px;box-shadow:none;padding:6px 9px;background:transparent;font-size:15px}
+.mm4 .mm-link:hover{text-decoration:underline}
+.mm4 .mm-link svg{width:21px;height:21px}
+.mm4 :is(input,select,textarea,button,a):focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+.mm4 .top :focus-visible,.mm4 .lvhead :focus-visible{outline-color:var(--hl)}
+.mm4 #quick-book,.mm-book{display:grid;align-items:center;grid-template-columns:auto minmax(140px,1fr) 100px auto auto;gap:14px;border:1px solid var(--edge);padding:16px 24px 16px 40px;border-radius:18px;margin:0 0 24px;background:linear-gradient(90deg,transparent 23px,#e85668 23px 25px,transparent 25px),repeating-linear-gradient(transparent 0 23px,var(--wash) 23px 24px),var(--paper)}
+#quick-book strong{color:var(--blue2);font:700 29px/1.1 Caveat,cursive;margin-right:10px}
+#quick-book a{font-size:14px;text-align:center}
+.mm4 :is(#quick-book,.mm-book) :is(input,select){display:block;font:400 16px Lexend,sans-serif;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--paper);min-height:46px;padding:8px 10px;width:100%}
+.mm4 :is(#quick-book,.mm-book) button,.mm4 .mm-actions button:not(.mm-link){box-shadow:0 3px 0 #c6a713;background:var(--hl);color:#17204b}
+.mm4 #covers{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mm4 .mm-cover{display:grid;position:relative;grid-template-columns:clamp(66px,6.6vw,88px) 1fr auto;align-items:center;gap:clamp(10px,1.3vw,20px);padding:19px;border-radius:20px;border:1px solid var(--edge);background:linear-gradient(105deg,color-mix(in srgb,var(--c) 11%,var(--paper)),var(--paper) 69%);box-shadow:0 3px 1px #2836860a,0 6px 18px #28368605;text-align:left;color:var(--ink);overflow:hidden}
+.mm-cover:is(:hover,:focus-visible){border-color:var(--c);box-shadow:0 6px 15px #1c245412}
+.mm-cover img,.mm-cover i{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;filter:drop-shadow(0 5px 5px #151b4e29);border-radius:3px 6px 6px 3px;transform:rotate(-4deg);background:white}
+.mm-cover i{background:var(--c);display:grid;place-items:center;color:white}
+.mm-cover span{display:grid;gap:3px}
+.mm-cover b{font-size:clamp(23px,2.1vw,30px);letter-spacing:-.035em;color:color-mix(in srgb,var(--c) 74%,var(--ink))}
+.mm-cover strong{font-size:17px;line-height:1.35}
+.mm-cover small,.mm-save{font-size:13px;font-weight:400;line-height:1.4;color:var(--soft)}
+.mm-cover em{background:color-mix(in srgb,var(--c) 12%,var(--paper));color:var(--ink);border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font:500 19px Lexend,sans-serif}
+.mm-cover em svg{width:18px}
+.mm-save{text-align:center;margin:15px 0 22px}
+.mm-promo,.mm-row,.mm-fhead,.mm-actions,.mm-choose{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mm-promo{color:var(--blue2);background:var(--wash);border:1px solid var(--edge);border-radius:16px;padding:9px 18px;font-size:15px;font-weight:600}
+.mm-promo a,.mm4 footer a,.mm-family a,.mm4 #mystrip a{min-height:44px;display:inline-flex;align-items:center}
+.mm4 .homegrid.mm-single{grid-template-columns:1fr}
+.mm4 .mm-narrow,.mm4 #v-adulte:has(.mm-simple) .wrap{max-width:740px}
+.mm4 #adult{display:flex;flex-direction:column}
+.mm4 #adult>.bar{order:-1;align-items:center;grid-template-columns:1fr auto}
+.mm4 #adult>.bar h2{font-size:30px}
+#adult.mm-simple>:not(.bar):not(#family){display:none}
+.mm4 [hidden],.mm4 .hide,.mm4 .fab,.mm4 #family:empty{display:none!important}
+.mm4 #gate-form{display:grid;grid-template-columns:1fr}
+.mm4 #gate-form input{border-radius:12px;font:500 20px Lexend,sans-serif;padding:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.mm4 .mm-family,.mm4 .mm-result{background:var(--paper);box-shadow:0 6px 24px #17215209;border:1px solid var(--edge);padding:clamp(19px,3vw,36px);border-radius:22px}
+.mm4 .mm-family{background:linear-gradient(to right,transparent 16px,#f48486 16px 18px,transparent 18px),var(--paper);padding-left:clamp(32px,4vw,48px)}
+.mm4 .mm-family h2,.mm4 #lesson-box h2{font-size:clamp(21px,2.2vw,30px);line-height:1.38;letter-spacing:-.025em;outline:none}
+.mm-label{color:var(--blue2);font:700 25px/1 Caveat,cursive}
+.mm-fhead{margin-bottom:13px}
+.mm-fhead strong{font-size:21px}
+.mm-choose,.mm-actions{justify-content:flex-start}
+.mm4 .mm-kid{background:var(--paper);box-shadow:none;border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;gap:7px;padding:5px 12px 5px 5px}
+.mm4 .mm-kid[aria-pressed=true]{border:2px solid var(--blue2);color:var(--blue2)}
+.mm-tag{display:inline-block;font:600 14px/1.3 Lexend,sans-serif;letter-spacing:normal;text-transform:none;color:#162052;background:#ffe969;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%);padding:6px 20px 6px 10px;border-radius:3px 0 0 3px}
+.mm-caps{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:18px 0;--d:44px}
+.mm-caps.many{--d:clamp(19px,3.7vw,34px)}
+.mm-caps span{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;align-items:center;padding:9px;border-radius:12px}
+.mm-caps.many span:first-child:last-child{max-width:calc((var(--d) + 5px)*7 + 18px)}
+.mm-caps.many span:not(:only-child):has(i:nth-child(4):last-child){width:calc(2 * var(--d) + 27px);border:2px dashed var(--line)}
+.mm-caps.together{gap:5px;padding:12px;background:var(--wash);border-radius:16px}
+.mm-caps.together span{padding:0}
+.mm-caps i{position:relative;width:var(--d);height:var(--d);border-radius:50%;background:radial-gradient(circle at 35% 20%,#659aff,#2454d2 76%);border:2px solid #173b99;box-shadow:inset 0 0 0 2px #ffffff90,0 3px 0 #153a91,0 6px 6px #0001}
+.mm-caps .yellow i{background:radial-gradient(circle at 35% 20%,#ffef87,#ffbf1d 77%);border-color:#d99409;box-shadow:inset 0 0 0 2px #fff8,0 3px 0 #c3840b}
+.mm-caps .cross i:after{content:'';position:absolute;inset:47% -5px auto;transform:rotate(-45deg);border:2px solid #991730}
+.mm-ill{max-width:100%;max-height:210px;display:block;margin:auto}
+.mm4 .mm-book{grid-template-columns:1fr 85px 1fr auto;align-items:end}
+.mm4 .mm-book label{font-size:14px;font-weight:600;line-height:2}
+.mm4 .mm-result{display:flex;align-items:center;gap:14px;text-align:left;width:100%;color:var(--ink);padding:18px;margin-bottom:12px}
+.mm-result span:nth-child(2){flex:1}
+.mm-result small{display:block;color:var(--soft);margin-top:5px}
+.mm4 #mm-found{margin:18px 0}
+.mm4 .lvhead{background:color-mix(in srgb,var(--lv) 36%,#10194b);padding-block:24px}
+.mm4 .legend,.mm4 .lvhead .sub{color:#fff}
+.mm4 .legend i{border:1px solid #fff}
+#mm-view{display:flex;margin-top:12px;gap:6px}
+#mm-view button{background:transparent;color:#fff;border:1px solid #fff7;box-shadow:none}
+#mm-view button[aria-pressed=true]{background:white;color:#1b2fa6}
+.mm4 .mm-list .stone{transform:none;width:100%;padding:12px;background:var(--paper);display:flex;gap:16px;border:1px solid var(--edge);border-radius:14px}
+.mm-list .lab{text-align:left;flex:1;order:1}
+.mm-list .stars{order:2}
+.mm-list .node{width:52px;height:52px;font:600 17px Lexend,sans-serif;flex:none}
+.mm-list .bubble{display:none}
+.mm4 .mm-list .path{gap:12px}
+.mm4 .stone .mm-state{font-size:12px;margin:3px 0 6px}
+.mm4 .qbig,.mm4 input.ans,.mm4 button.opt{font:600 clamp(21px,2.4vw,28px)/1.35 Lexend,sans-serif}
+.mm4 .qline{align-items:center}
+.mm4 .qbig{margin:4px 0 10px}
+.mm4 .mm-yanis{margin:13px 0}
+.mm-yanis i{background:var(--hl);color:var(--blue);font:700 16px/24px Lexend,sans-serif;width:24px;border-radius:50%}
+.mm-yanis>div{background:var(--wash);padding:9px 16px 14px;border-radius:14px;margin:8px 0}
+.mm-yanis p{margin:6px 0}
+.mm-dots{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:4px;width:min(100%,calc(var(--cols)*20px));margin:12px auto}
+.mm-dots i{width:100%;aspect-ratio:1;background:var(--blue2);border-radius:50%}
+.mm-dots .gold{background:#efac12}
+.mm-dots .vacant{background:none;border:1px dashed var(--soft)}
+#mm-stop{position:fixed;right:14px;bottom:14px;background:#822432;color:white;z-index:11}
+.mm4[data-view=lesson] .pub,.mm4[data-view=lesson] nav,.mm4[data-view=lesson] #logout{display:none}
+.mm4[data-view=lesson] .mlogo{height:40px}
+.mm4[data-view=lesson] .logo{font-size:33px}
+.mm4 #v-lesson{padding-top:14px}
+.mm4 #app-detail .btnlink,.mm4 #app-detail details{margin-top:16px}
+.mm4 summary{min-height:44px;cursor:pointer;font-weight:600}
+.mm4 #mm-release{padding:16px;border-radius:12px;background:var(--wash)}
+.mm-qr svg{background:white;max-width:100%}
+@media(min-width:1050px){.mm4 .top .bar{grid-template-columns:auto 1fr auto;gap:20px}.mm4 .top nav{grid-column:2;grid-row:1;justify-content:center;padding:0;border:0;gap:3px}.mm4 .acct{grid-column:3}.mm4 .top .pub,.mm4 #nav-android{display:none}.mm4 #nav-collections{margin-left:0}.mm4 nav a{padding:6px 9px;font-size:13px}.mm4 .logo{font-size:36px}.mm4 .mlogo{height:50px}.mm4 #logout span{display:none}}
+@media(max-width:940px){.mm4 #covers{grid-template-columns:repeat(2,minmax(0,1fr))}.mm4 #quick-book,.mm4 .mm-book{grid-template-columns:1fr 94px auto;gap:10px}.mm4 #quick-book strong{grid-column:1/3}.mm4 #quick-book a{grid-column:3;grid-row:1}.mm4 .mm-book label:last-of-type{grid-row:2;grid-column:1/3}.mm4 .mm-book button{grid-row:2;grid-column:3}.mm4 #nav-collections{margin-left:0}}
+@media(max-width:680px){
+.mm4 .band{padding-inline:16px}.mm4 .top{padding:11px 12px 7px}.mm4 .mlogo{height:38px}.mm4 .top .pub,.mm4 #chip-xp,.mm4 #logout span{display:none}
+.mm4 .top .brand{gap:4px}.mm4 .logo,.mm4[data-view=lesson] .logo{font-size:30px}.mm4 .top .bar{gap:9px 4px;grid-template-columns:auto 1fr}
+.mm4 #chip{font-size:13px;border-radius:14px;padding:4px 9px;overflow-wrap:anywhere;max-width:100%}.mm4 #chip-av{display:none}
+.mm4 nav{display:grid;grid-template-columns:auto 1fr 1.3fr;gap:2px;padding-top:5px}.mm4 nav a{font-size:clamp(11px,3.2vw,14px);padding:6px 2px;justify-content:center;line-height:1.3;text-align:center}.mm4 #nav-adulte{gap:3px}
+.mm4 #nav-collections,.mm4 #nav-reference,.mm4 #nav-android{font-size:11px;color:#e3e7ff}.mm4 .top nav a[aria-current]{color:#1b2fa6!important}
+.mm4 #hello{font-size:28px}.mm4 #covers{grid-template-columns:1fr;gap:12px}
+.mm4 .mm-cover{padding:12px 16px;grid-template-columns:61px 1fr 32px;gap:18px;border-radius:15px}
+.mm-cover b{font-size:21px}.mm-cover strong{font-size:15px}.mm-cover small{font-size:12px}
+.mm4 #quick-book,.mm4 .mm-book{grid-template-columns:1fr 68px;gap:9px;padding:12px 14px 14px 27px;background-position:-9px 0}
+.mm4 #quick-book :is(strong,a),.mm4 .mm-book label:last-of-type,.mm4 .mm-book button{grid-column:1/-1;grid-row:auto}
+#quick-book strong{font-size:25px}.mm4 #quick-book a{grid-column:1;grid-row:3;text-align:left;display:flex;align-items:center;min-height:44px;font-size:13px}
+.mm4 #quick-book button{padding:6px;font-size:13px}.mm4 #quick-book select{padding-inline:4px;font-size:14px}
+.mm4 .mm-result{display:grid;grid-template-columns:1fr auto;gap:8px}.mm-result .mm-tag{grid-column:1/-1;justify-self:start}
+.mm4 .mm-family{padding:14px 13px 18px 24px;background-position:-6px 0}.mm-family h2{font-size:20px!important}
+.mm-fhead{margin-bottom:9px;gap:6px}.mm4 #v-adulte .bar h2{font:600 19px Lexend,sans-serif}.mm4 #v-adulte .bar button{padding:9px}
+.mm-caps{--d:34px;margin:12px 0;gap:5px}.mm-caps.many{--d:19px}.mm-caps.many span{padding:4px}.mm-caps.many span:first-child:last-child{max-width:176px}
+.mm-caps.many span:not(:only-child):has(i:nth-child(4):last-child){width:55px}
+.mm4 #adult.mm-simple .bar{margin-bottom:5px!important}.mm4 .mm-link{font-size:14px;padding-inline:5px}
+.mm4 .mm-list .stone{gap:12px}.mm-list .stars{display:none}.mm4 .qline{gap:9px}.mm4 .qbig{font-size:20px}
+.mm4 .mm-yanis>div{padding-inline:10px}.mm4 .mm-promo{gap:3px}.mm4 .mm-promo a{font-size:14px}
+.mm4 .mm-family .mm-row{gap:2px}.mm4 .mm-family .mm-row small{font-size:11px}.mm4 #lesson-box{padding-left:27px}.mm4 #lesson-box:before{width:14px}.mm4 #lesson-box:after{left:14px}
+}
+@media(prefers-reduced-motion:no-preference){.mm-cover,.mm-cover img{transition:transform .18s ease,box-shadow .18s ease}.mm-cover:hover img{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.mm4 *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Le manuel connecté */
+.mm4 .mm-print{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 26%;align-items:center;padding:24px 24px 15px 48px;background:linear-gradient(90deg,transparent 25px,#e98996 25px 27px,transparent 27px),repeating-linear-gradient(transparent 0 29px,color-mix(in srgb,var(--line) 33%,transparent) 29px 30px),var(--paper);border:1px solid var(--edge);border-radius:24px;box-shadow:0 4px 0 var(--wash),0 8px 26px #16207f09;margin:0 0 28px}
+.mm4 .mm-ribbon{display:inline-flex;align-items:center;gap:8px;color:#152462;background:#ffea64;font:600 14px/1.1 Lexend,sans-serif;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%);padding:7px 25px 7px 12px;border-radius:4px 0 0 4px}
+.mm-ribbon svg{width:20px;height:20px}
+.mm4 .mm-print h1,.mm4 #book-form .mm-print-heading h2{color:var(--ink);font:700 clamp(28px,2.85vw,38px)/1.16 Lexend,sans-serif;letter-spacing:-.05em;margin:10px 0 8px}
+.mm4 .mm-print h1 span,.mm4 .mm-print-heading h2 span{color:var(--blue2);font:700 1.24em/1.05 Caveat,cursive;letter-spacing:-.025em;white-space:nowrap;background:linear-gradient(transparent 77%,light-dark(#ffe660,#815f06) 77% 89%,transparent 89%)}
+.mm-print-text>p,.mm-print-heading+p{font-size:15px;color:var(--soft);margin:7px 0 16px}
+.mm-print-drawing{width:100%;margin-left:3px}
+.mm-print-art{display:block;width:100%;max-width:290px;overflow:visible}
+.mm4 .mm-print #quick-book{display:grid;grid-template-columns:minmax(158px,1fr) 115px auto;gap:12px;align-items:end;max-width:655px;border:0;border-radius:0;background:none;margin:0;padding:0}
+.mm4 .mm-print #quick-book label{display:grid;gap:4px;font-size:14px;line-height:1.5;font-weight:600}
+.mm4 .mm-print #quick-book :is(input,select){border-color:color-mix(in srgb,var(--blue2) 28%,var(--paper));border-width:1.5px}
+.mm4 .mm-print #quick-book button,.mm4 #mm-find button{padding:10px 18px;font-size:16px;display:inline-flex;align-items:center;gap:11px;min-height:46px;justify-content:center;box-shadow:0 3px 0 #112073;background:#1b36b5;color:white}
+.mm4 .mm-print #quick-book button:hover,.mm4 #mm-find button:hover{background:#122998}
+.mm-print-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:3px}
+.mm4 .mm-print-links :is(button,a){display:inline-flex;align-items:center;min-height:44px;background:transparent;box-shadow:none;padding:0;font:500 14px/1.4 Lexend,sans-serif;text-underline-offset:4px;color:var(--blue2);gap:4px}
+.mm4 .mm-print-links button{color:var(--soft)}
+.mm4 .mm-print-links button:hover{text-decoration:underline}
+.mm-issue:not(:empty){color:var(--red);margin:0 0 7px;font-size:14px}
+.mm4 #mm-hero:not(:empty)~#hello{font-size:clamp(23px,2.2vw,29px);margin-bottom:18px}
+.mm4 #mm-hero:not(:empty)~#hello span{background:none}
+.mm4 #v-accueil{padding-top:24px}
+.mm4 #book-form{max-width:860px}
+.mm4 .mm-result:not(:disabled):hover{border-color:var(--blue2)}
+.mm4 #lesson-box .say.small{display:inline-grid}
+@media(max-width:980px){.mm4 .mm-print{grid-template-columns:minmax(0,1fr) 21%;padding-right:12px}.mm4 .mm-print #quick-book{grid-template-columns:minmax(145px,1fr) 85px auto;gap:8px}.mm4 .mm-print #quick-book button{padding-inline:12px;font-size:14px}}
+@media(max-width:760px){.mm4 .mm-print{grid-template-columns:1fr;padding:18px 18px 10px 35px;background-position:-9px 0}.mm-print-drawing{position:absolute;width:118px;right:13px;top:10px;pointer-events:none}.mm-print-text h1{max-width:calc(100% - 110px)}.mm4 .mm-print h1 span{display:block;width:fit-content}.mm4 .mm-print-links{gap:12px}}
+@media(max-width:530px){.mm4 .mm-print,.mm4 #v-accueil .mm-print{padding:16px 13px 10px 24px;background-position:-13px 0;margin-bottom:20px;border-radius:18px}.mm4 .mm-print #quick-book{grid-template-columns:minmax(0,1fr) 78px;gap:8px}.mm4 .mm-print #quick-book button{grid-column:1/-1;font-size:16px}.mm4 .mm-print #quick-book select{font-size:14px}.mm4 .mm-print-links :is(button,a){font-size:12px}.mm4 .mm-print-links{gap:0;justify-content:space-between}.mm4 .mm-print h1{font-size:clamp(22px,6.35vw,29px);max-width:calc(100% - 64px);margin-top:7px}.mm-print-drawing{width:25%;right:7px;top:40px}.mm-print-text>p{font-size:14px;margin:10px 0}.mm4 .mm-print .mm-ribbon{font-size:12px;padding:5px 21px 5px 7px}.mm4 .mm-print #quick-book label{font-size:13px}.mm4 #v-accueil{padding-top:16px}.mm4 #mm-hero:not(:empty)~#hello{font-size:20px;margin-bottom:12px}.mm4 .mm-print-links button{font-size:11px}.mm4 #book-form .mm-print-heading h2 span{display:block;width:fit-content}}
+@media(max-width:370px){.mm4 .mm-print-links #mm-example{display:none}.mm4 .mm-print h1{max-width:100%}.mm4 .mm-print-drawing{top:25px;width:23%}}
+
+@media(max-width:370px){.mm4 .mm-print-links #mm-example{display:inline-flex;font-size:12px}.mm4 .mm-print-links{flex-wrap:wrap;justify-content:flex-start;column-gap:12px}}
+@media(max-width:340px){.mm4 .mm-print-drawing{display:none}.mm4 .mm-print #quick-book{grid-template-columns:minmax(0,1fr) 68px}}
+
 </style>
 </head>
-<body>
+<body class="mm4">
 <noscript><h1>Mathématiques 6e année</h1><p>Micro Math 6e année (6e) : toutes les leçons et exercices de mathématiques de la 6e année du primaire, programme marocain. Gratuit, avec questions lues à voix haute.</p></noscript>
 <header class="top band">
   <div class="wrap bar">
@@ -304,12 +484,14 @@ footer a{color:inherit}
 </header>
 
 <main>
+<section id="v-manuel" class="band hide"><div class="wrap mm-narrow" id="book-form"></div></section>
+<section id="v-android" class="band hide"><div class="wrap mm-narrow" id="app-detail"></div></section>
   <section id="v-accueil" class="band hide"><div class="wrap">
     <h2 id="hello">Choisis ton année</h2>
     <p class="sub">Six manuels, de la 1re à la 6e année du primaire. Chaque leçon : l'essentiel à retenir, puis des exercices corrigés tout de suite.</p>
-    <div class="mystrip paper hide" id="mystrip"></div>
+    <div id="mm-hero"></div><div class="mystrip paper hide" id="mystrip"></div>
     <div class="covers" id="covers"></div>
-    <div class="homegrid">
+    <div id="mm-app"></div><div class="homegrid">
       <div class="paper" id="daily"></div>
       <div>
         <div class="stats">
@@ -332,7 +514,7 @@ footer a{color:inherit}
         <form class="row" id="act-form"><input type="text" id="act-code" placeholder="MM-CE2-AB3K-7QXT" autocomplete="off" aria-label="Code du manuel"><button>Activer</button></form>
         <p class="fb" id="act-fb" aria-live="polite"></p>
       </div>
-      <div class="jump" id="lv-jump"></div>
+      <div id="mm-view"></div><div class="jump" id="lv-jump"></div>
     </div></div>
     <div class="band"><div class="wrap" id="lv-units"></div></div>
   </section>
@@ -382,6 +564,7 @@ footer a{color:inherit}
     </div>
 
     <div id="adult" class="hide">
+    <div id="family"></div>
       <div class="bar" style="margin-bottom:14px">
         <h2>Espace adulte</h2>
         <button class="ghost" id="lock">Verrouiller et quitter</button>
@@ -404,7 +587,7 @@ footer a{color:inherit}
       <div id="tab-reglages" class="tabp hide"></div>
 
       <div id="tab-ajout" class="tabp hide">
-        <p class="sub">Photographie une page de notes, laisse Claude la transcrire, corrige le texte, puis ajoute la leçon au chemin de l'année choisie.</p>
+        <p class="sub">Photographie une page de notes, recopie le texte, puis ajoute la leçon au chemin de l'année choisie.</p>
         <div class="split">
           <div style="display:grid;gap:16px">
             <label class="drop" id="drop" for="photo">
@@ -412,7 +595,7 @@ footer a{color:inherit}
               <span id="ph-txt" class="hand" style="font-size:28px">Dépose une photo de tes notes<br>ou clique pour la choisir</span>
               <input type="file" id="photo" accept="image/*" class="hide">
             </label>
-            <div class="row"><button id="transcribe" disabled>Transcrire avec Claude</button><span id="tr-msg" class="note"></span></div>
+            <div class="row"><button id="transcribe" disabled>Transcription automatique</button><span id="tr-msg" class="note"></span></div>
             <div class="guide">
               <b>Le format d'une leçon</b>
               <ul>
@@ -490,6 +673,7 @@ footer a{color:inherit}
 
 <script>
 {
+const BOOKS={"6e": "couvertures/micro-math-6e.jpg", "ce1": "couvertures/micro-math-ce1.jpg", "ce2": "couvertures/micro-math-ce2.jpg", "cm1": "couvertures/micro-math-cm1.jpg", "cm2": "couvertures/micro-math-cm2.jpg", "cp": "couvertures/micro-math-cp.jpg"};
 /* Contenu des manuels Micro Math : niveaux, unités, leçons.
    Chaque leçon : [n°, titre, générateur, je retiens, page du manuel]
    Une évaluation : ['E', titre, 'eval' | 'evalS' | 'evalA', '', page] */
@@ -650,25 +834,25 @@ const LEVELS = [
 ]},
 {id:'cm1', name:'4e année', short:'CM1', color:'#0077b6', units:[
  {u:'I', s:1, items:[
-  [1,'Les nombres de 0 à 9 999','num:9999','Un nombre à 4 chiffres : unités de mille, centaines, dizaines, unités.\nExemple : 3 654 = trois mille six cent cinquante-quatre',null],
-  [2,'Quadrilatères usuels','formes:3','Un quadrilatère a 4 côtés, 4 sommets et 4 angles. Carré, rectangle, losange et parallélogramme sont des quadrilatères particuliers.',null],
+  [1,'Les nombres de 0 à 9 999','num:9999','Un nombre à 4 chiffres : unités de mille, centaines, dizaines, unités.\nExemple : 3 654 = trois mille six cent cinquante-quatre',12],
+  [2,'Quadrilatères usuels','formes:3','Un quadrilatère a 4 côtés, 4 sommets et 4 angles. Carré, rectangle, losange et parallélogramme sont des quadrilatères particuliers.',16],
   [3,'Les nombres de 0 à 999 999','num:999999','Les grands nombres se lisent par classes de 3 chiffres.\nExemple : 514 068 = cinq cent quatorze mille soixante-huit',20],
   [3,'Comparer les nombres de 0 à 999 999','cmp:999999','Le nombre qui a le plus de chiffres est le plus grand. S\'ils ont autant de chiffres, on compare chiffre à chiffre en partant de la gauche.\nExemple : 275 000 > 255 900',22],
   [4,'Organisation et traitement des données (1)','graph:4','On peut représenter des données par un tableau, un diagramme en barres ou une courbe.',24],
-  ['E','Évaluation et soutien de l\'unité 1','eval','',null]]},
+  ['E','Évaluation et soutien de l\'unité 1','eval','',28]]},
  {u:'II', s:1, items:[
   [5,'Technique usuelle de l\'addition et de la soustraction','ops:4','On commence par les unités, puis les dizaines, et ainsi de suite, sans oublier les retenues.\nExemple : 26 875 + 24 746 = 51 621',32],
   [6,'Mesure des aires : le mètre carré','aire:1','L\'aire mesure l\'étendue d\'une surface. On peut compter des carreaux ou utiliser le m².',36],
   [7,'Les multiples et les diviseurs','multdiv','Un multiple de 8 est dans la table de 8 : 8, 16, 24… Les diviseurs de 20 sont 1, 2, 4, 5, 10 et 20.',40],
-  [8,'Les fractions (1)','frac:2','Une fraction a/b : on partage l\'unité en b parts égales et on en prend a.',null],
-  ['E','Évaluation et soutien de l\'unité 2','eval','',null]]},
+  [8,'Les fractions (1)','frac:2','Une fraction a/b : on partage l\'unité en b parts égales et on en prend a.',44],
+  ['E','Évaluation et soutien de l\'unité 2','eval','',48]]},
  {u:'III', s:1, items:[
-  [9,'Technique usuelle de multiplication des nombres de 0 à 999 999','mulpose:5','On multiplie par chaque chiffre du multiplicateur en décalant d\'un rang, puis on additionne.\nExemple : 245 × 32 = 7 840',null],
-  [10,'Les translations et les rotations','transl','Une translation fait glisser une figure sans la tourner. Une rotation la fait tourner autour d\'un point.',null],
-  [11,'Les fractions (2)','fraccmp:2','Une fraction est plus petite que 1 quand le numérateur est plus petit que le dénominateur.\nExemple : 3/4 < 1 < 5/4',null],
-  [12,'Mesure de masses (1)','conv:mass3','1 t = 10 q = 1 000 kg. Le tableau des unités aide à convertir.\nExemple : 6 045 g = 6 kg 45 g',null],
-  ['E','Évaluation et soutien de l\'unité 3','eval','',null],
-  ['E','Évaluation et soutien du 1er semestre','evalS','',null]]},
+  [9,'Technique usuelle de multiplication des nombres de 0 à 999 999','mulpose:5','On multiplie par chaque chiffre du multiplicateur en décalant d\'un rang, puis on additionne.\nExemple : 245 × 32 = 7 840',52],
+  [10,'Les translations et les rotations','transl','Une translation fait glisser une figure sans la tourner. Une rotation la fait tourner autour d\'un point.',56],
+  [11,'Les fractions (2)','fraccmp:2','Une fraction est plus petite que 1 quand le numérateur est plus petit que le dénominateur.\nExemple : 3/4 < 1 < 5/4',60],
+  [12,'Mesure de masses (1)','conv:mass3','1 t = 10 q = 1 000 kg. Le tableau des unités aide à convertir.\nExemple : 6 045 g = 6 kg 45 g',64],
+  ['E','Évaluation et soutien de l\'unité 3','eval','',68],
+  ['E','Évaluation et soutien du 1er semestre','evalS','',70]]},
  {u:'IV', s:2, items:[
   [13,'La division (1)','div:4','Dividende = diviseur × quotient + reste, avec reste < diviseur.\nExemple : 157 = 12 × 13 + 1',74],
   [14,'Organisation et traitement des données (2)','graph:4','Pour lire un diagramme, on regarde la hauteur de chaque barre sur l\'axe gradué.',78],
@@ -795,6 +979,87 @@ const LEVELS = [
   ['E','Évaluation et soutien du 2e semestre','evalS','',134]]}
 ]}
 ];
+
+const V4DATA=/*CATALOG*/null/*ENDCAT*/;
+// Sommaire de Micro Maths CM1, Les Juniors, unité et numéro de leçon vérifiés.
+// https://cdnc.heyzine.com/files/uploaded/v2/560fb8eb450e7b5ed73d547d8eacdbb5519acb2d.pdf#page=3
+// Les pages couplées correspondent à une seule étape numérique du catalogue.
+const mmPrintIndex={
+  'cm1:0:0':['num:9999',12], 'cm1:0:1':['formes:3',16], 'cm1:0:5':['eval',28],
+  'cm1:1:2':['multdiv',40,42], 'cm1:1:3':['frac:2',44], 'cm1:1:4':['eval',48],
+  'cm1:2:0':['mulpose:5',52], 'cm1:2:1':['transl',56,58], 'cm1:2:2':['fraccmp:2',60,62],
+  'cm1:2:3':['conv:mass3',64,66], 'cm1:2:4':['eval',68], 'cm1:2:5':['evalS',70]
+};
+function mmCompletePages(data){
+  if(data.printIndex===1)return data;
+  for(const l of data.books){
+    if(l.id!=='cm1'||l.edition)continue;
+    for(const u of l.units)for(const r of u.items){
+      const entry=mmPrintIndex[r[5]];
+      if(entry&&r[2]===entry[0]&&r[4]==null)r[4]=entry[1];
+    }
+  }
+  data.printIndex=1;
+  return data;
+}
+function mmPrintPages(l,it){
+  if(!it.page)return [];
+  const row=mmPrintIndex[it.key];
+  return !l.edition&&row&&row[0]===it.gen&&row[1]===it.page?row.slice(1):[it.page];
+}
+
+// Les clés historiques sont fixées avant toute opération de classement.
+const initialCatalog = LEVELS.map(l => ({...l, state:'visible',edition:'',units:l.units.map((u,j)=>({...u,
+  id:l.id+'-u'+j,items:u.items.map((row,i)=>[...row.slice(0,4),row[4]||null,l.id+':'+j+':'+i])}))}));
+const defaultFeatures={manual:true,parents:true,android:true,yanis:true,list:true,design:true,bounds:true};
+const courseTypes = new Set(initialCatalog.flatMap(l=>l.units.flatMap(u=>u.items.map(row=>row[2]))));
+const initialKeys = new Map(initialCatalog.flatMap(l=>l.units.flatMap(u=>u.items.map(r=>[r[5],l.id]))));
+const coverValid = s=>!s || (typeof s==='string' && s.length<800000 && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(s));
+function validateCatalog(data){
+  const check=(test,msg)=>{if(!test)throw Error(msg)};
+  const txt=(v,n=120)=>typeof v==='string' && v.trim().length && v.length<=n && !/[<>]/.test(v);
+  check(data?.version===4 && Array.isArray(data.books) && data.books.length<=100,'Format de catalogue inconnu.');
+  check(data.features && Object.keys(defaultFeatures).every(k=>typeof data.features[k]==='boolean'),'Options incomplètes.');
+  const ids=new Set(),keys=new Set(),shorts=new Set(),uids=new Set();
+  for(const l of data.books){
+    const live=l.state==='visible';
+    check(['visible','draft','hidden'].includes(l.state),'État inconnu.');
+    check(typeof l.id==='string' && /^[a-z0-9]{1,10}$/.test(l.id) && !ids.has(l.id) && (initialCatalog.some(b=>b.id===l.id)||/^n[a-f0-9]{9}$/.test(l.id)),'Identifiant de niveau invalide ou en double.');
+    ids.add(l.id);
+    check(txt(l.name,60)&&txt(l.short,14)&&/^[A-Za-z0-9]+$/.test(l.short)&&!shorts.has(l.short.trim().toUpperCase())&&initialCatalog.every(x=>x.id!==l.id||x.short===l.short) && (!l.edition||txt(l.edition,60)),'Vérifiez le nom et l’abréviation unique, en lettres et chiffres. Les abréviations historiques sont fixes.');
+    shorts.add(l.short.trim().toUpperCase());
+    check(typeof l.color==='string'&&/^#[0-9a-f]{6}$/i.test(l.color) && coverValid(l.image),'Couleur ou couverture invalide.');
+    check(!l.guide || typeof l.guide==='string'&&/^https:\/\/micromath\.ma\/guides\/[a-zA-Z0-9_-]+\.pdf$/.test(l.guide),'Utilisez un PDF du dossier guides de micromath.ma.');
+    check(Array.isArray(l.units)&&(!live||l.units.length),'Ajoutez une unité avant affichage.');
+    let fam=false; const names=new Set();
+    for(const u of l.units){
+      check(txt(u.u,60)&&!names.has(u.u.trim())&&[1,2].includes(u.s)&&/^[a-z0-9-]+$/.test(u.id)&&!uids.has(u.id),'Unité invalide ou en double.');
+      names.add(u.u.trim());uids.add(u.id);
+      check(Array.isArray(u.items)&&(!live||u.items.some(r=>!r[2].startsWith('eval'))),'Chaque unité visible doit avoir une leçon.');
+      const titles=new Set();
+      for(const row of u.items){
+        const [n,t,g,r,p,key,a]=row;
+        check((Number.isInteger(n)&&n>=0||txt(n,18))&&txt(t,200)&&!titles.has(t.trim().toLowerCase()),'Leçon sans titre ou titre en double dans une unité.');
+        titles.add(t.trim().toLowerCase());
+        check(courseTypes.has(g)&&typeof r==='string'&&(g.startsWith('eval')||!live||r.trim()),'Choisissez un exercice et rédigez la règle.');
+        check(p===null || (Number.isInteger(p)&&p>0&&p<10000),'Saisissez une page valide ou laissez-la vide.');
+        check(typeof key==='string'&&!keys.has(key)&&(initialKeys.get(key)===l.id||new RegExp('^'+l.id+':x[a-f0-9]{16}$').test(key)),'Identifiant de leçon invalide ou en double.');
+        keys.add(key);
+        if(a){check(!g.startsWith('eval')&&txt(a.question,500)&&txt(a.answer,900)&&(!a.help||txt(a.help,500))&&coverValid(a.image),'Activité incomplète. Vérifiez la phrase et la réponse.');fam=true}
+        if(['multdiv','divis','diveu','partage'].includes(g)||/^(cmp|sub|add):/.test(g))fam=true;
+      }
+    }
+    check(!live||fam,'Ajoutez une activité familiale à une leçon avant affichage.');
+  }
+  check(initialCatalog.every(l=>ids.has(l.id)) && [...initialKeys.keys()].every(k=>keys.has(k)),'Des références historiques sont absentes.');
+  check(data.books.some(l=>l.state==='visible'),'Gardez au moins une année visible.');
+  return data;
+}
+const currentCatalog=mmCompletePages(V4DATA?validateCatalog(V4DATA):{version:4,books:initialCatalog,features:{...defaultFeatures}});
+const features=currentCatalog.features;
+const unavailable=id=>currentCatalog.books.find(l=>l.id===id && l.state!=='visible');
+const hiddenBook=id=>!!unavailable(id);
+LEVELS.splice(0,LEVELS.length,...currentCatalog.books.filter(l=>l.state==='visible'));
 
 //---------------------------------------------------------------------
 //
@@ -3272,7 +3537,7 @@ const GEN = {
     let a = R(0, N), b;
     if (Math.random() < .2) b = a; else if (N > 100) { const d = Math.pow(10, R(0, String(N).length - 2)); b = Math.max(0, a + pick([-1, 1]) * R(1, 9) * d); } else do b = R(0, N); while (b === a);
     if (N <= 10) { a = Math.max(a, N === 10 ? 0 : 1); b = Math.max(b, N === 10 ? 0 : 1); }
-    return mcq(`Compare : ${fmt(a)} … ${fmt(b)}`, a < b ? '<' : a > b ? '>' : '=', ['<', '>', '=']);
+    return {...mcq(`Compare : ${fmt(a)} … ${fmt(b)}`, a < b ? '<' : a > b ? '>' : '=', ['<', '>', '=']),mm:{kind:'cmp',a,b}};
   },
   pos() {
     const w = pick(['sur', 'sous', 'à gauche de', 'à droite de']);
@@ -3284,14 +3549,14 @@ const GEN = {
     const N = parseInt(arg), mode = arg.replace(/\d/g, ''); let a, b, t = 0;
     do { if (N <= 10) { a = R(0, N); b = R(0, N - a); } else { a = R(Math.floor(N / 10), N); b = R(1, N - a > 0 ? N - a : 1); if (N >= 1000) { a = R(N / 10, N * .6 | 0); b = R(N / 10, N * .35 | 0); } }
       const carry = (a % 10) + (b % 10) >= 10; t++; if (mode === 'n' && carry) continue; if (mode === 'r' && !carry) continue; break; } while (t < 50);
-    if (N <= 10 && Math.random() < .4) return free(`${a + b} = ${a} + ?`, b);
-    return free(`${fmt(a)} + ${fmt(b)} = ?`, fmt(a + b));
+    if (N <= 10 && Math.random() < .4) return free(`${a + b} = ${a} + ?`, b,{mm:{kind:'hole',a,total:a+b}});
+    return {...free(`${fmt(a)} + ${fmt(b)} = ?`, fmt(a + b)),mm:{kind:'add',a,b}};
   },
   sub(arg) {
     const N = parseInt(arg), mode = arg.replace(/\d/g, ''); let a, b, t = 0;
     do { a = R(N <= 10 ? 1 : Math.floor(N / 10), N); b = R(N <= 10 ? 0 : 1, a); const borrow = (a % 10) < (b % 10); t++; if (mode === 'n' && borrow) continue; if (!mode && N > 100 && !borrow && t < 20) continue; break; } while (t < 60);
-    if (N <= 10) return pick([free(`${a} − ${b} = ?`, a - b), free(`J'ai ${a} billes, j'en donne ${b}. Combien m'en reste-t-il ?`, a - b)]);
-    return free(`${fmt(a)} − ${fmt(b)} = ?`, fmt(a - b));
+    if (N <= 10) return pick([free(`${a} − ${b} = ?`, a - b,{mm:{kind:'sub',a,b}}), free(`J'ai ${a} billes, j'en donne ${b}. Combien m'en reste-t-il ?`, a - b,{mm:{kind:'sub',a,b}})]);
+    return {...free(`${fmt(a)} − ${fmt(b)} = ?`, fmt(a - b)),mm:{kind:'sub',a,b}};
   },
   long() {
     const names = shuf(['rouge', 'bleu', 'vert']); const L = shuf([160, 210, 260]);
@@ -3497,7 +3762,7 @@ const GEN = {
   },
   multdiv() {
     const a = R(2, 9), k = R(2, 12);
-    return pick([() => mcq(`${a * k} est-il un multiple de ${a} ?`, 'Oui', ['Oui', 'Non']), () => { const n = a * k + R(1, a - 1); return mcq(`${n} est-il un multiple de ${a} ?`, 'Non', ['Oui', 'Non']); }, () => free(`Quel est le ${k}e multiple de ${a} (en commençant par ${a} × 1) ?`, a * k), () => { const p = pick([[12, 18, 6], [20, 8, 4], [24, 36, 12], [15, 25, 5], [14, 21, 7], [16, 40, 8]]); return free(`Quel est le plus grand diviseur commun de ${p[0]} et ${p[1]} ?`, p[2]); }, () => { const n = pick([12, 18, 20, 16, 15]); const d = []; for (let i = 1; i <= n; i++) if (n % i === 0) d.push(i); return free(`Combien ${n} a-t-il de diviseurs ?`, d.length); }])();
+    return pick([() => mcq(`${a * k} est-il un multiple de ${a} ?`, 'Oui', ['Oui', 'Non'], {mm:{kind:'multiple',n:a*k,a}}), () => { const n = a * k + R(1, a - 1); return mcq(`${n} est-il un multiple de ${a} ?`, 'Non', ['Oui', 'Non'], {mm:{kind:'multiple',n,a}}); }, () => free(`Quel est le ${k}e multiple de ${a} (en commençant par ${a} × 1) ?`, a * k,{mm:{kind:'rank',a,k}}), () => { const p = pick([[12, 18, 6], [20, 8, 4], [24, 36, 12], [15, 25, 5], [14, 21, 7], [16, 40, 8]]); return free(`Quel est le plus grand diviseur commun de ${p[0]} et ${p[1]} ?`, p[2],{mm:{kind:'gcd',a:p[0],b:p[1]}}); }, () => { const n = pick([12, 18, 20, 16, 15]); const d = []; for (let i = 1; i <= n; i++) if (n % i === 0) d.push(i); return free(`Combien ${n} a-t-il de diviseurs ?`, d.length,{mm:{kind:'div',n}}); }])();
   },
   dec() {
     const n = R(1, 99) + R(1, 99) / 100;
@@ -3524,7 +3789,7 @@ const GEN = {
   },
   solfaces() { const q = pick([['Combien de faces a un cube ?', 6], ['Combien d\'arêtes a un cube ?', 12], ['Combien de sommets a un parallélépipède rectangle ?', 8], ['Combien de faces a un parallélépipède rectangle ?', 6], ['Combien d\'arêtes a un parallélépipède rectangle ?', 12]]); return free(q[0], q[1], {svg: solidSvg(q[0].includes('cube') ? 'cube' : 'pavé')}); },
   echelle() { const e = pick([10, 20, 50, 100]), d = R(2, 12); return Math.random() < .6 ? free(`Sur un plan, 1 cm représente ${e} m. Quelle distance réelle représentent ${d} cm (en m) ?`, d * e, {unit: 'm'}) : free(`Sur un plan, 1 cm représente ${e} m. Une distance réelle de ${d * e} m mesure combien de cm sur le plan ?`, d, {unit: 'cm'}); },
-  divis() { const d = pick([2, 3, 4, 5, 6, 9]); const yes = Math.random() < .5; let n; do n = R(100, 9999); while ((n % d === 0) !== yes); return mcq(`${fmt(n)} est-il divisible par ${d} ?`, yes ? 'Oui' : 'Non', ['Oui', 'Non']); },
+  divis() { const d = pick([2, 3, 4, 5, 6, 9]); const yes = Math.random() < .5; let n; do n = R(100, 9999); while ((n % d === 0) !== yes); return mcq(`${fmt(n)} est-il divisible par ${d} ?`, yes ? 'Oui' : 'Non', ['Oui', 'Non'],{mm:{kind:'divis',n,a:d}}); },
   airepoly(L) {
     const b = R(2, 15) * 2, h = R(2, 12), B = b + R(2, 10);
     const T = [() => free(`Aire d'un triangle de base ${b} cm et de hauteur ${h} cm (en cm²) ?`, b * h / 2, {unit: 'cm²'}), () => free(`Aire d'un losange de diagonales ${b} cm et ${h * 2} cm (en cm²) ?`, b * h, {unit: 'cm²'})];
@@ -3532,7 +3797,7 @@ const GEN = {
     return pick(T)();
   },
   puiss() { const n = R(2, 12), m = R(2, 6); return pick([() => free(`${n}² = ?`, n * n), () => free(`${m}³ = ?`, m ** 3), () => free(`Quel nombre a pour carré ${n * n} ?`, n), () => free(`Volume d'un cube d'arête ${m} cm (en cm³) ?`, m ** 3, {unit: 'cm³'})])(); },
-  moyenne() { const k = R(3, 5); let v; do v = Array.from({length: k}, () => R(5, 20)); while (v.reduce((a, b) => a + b) % k); const n = pick(NAMES); return free(`Les notes de ${n} sont ${v.join(' ; ')}. Quelle est sa moyenne ?`, v.reduce((a, b) => a + b) / k); },
+  moyenne() { const k = R(3, 5); let v; do v = Array.from({length: k}, () => R(5, 20)); while (v.reduce((a, b) => a + b) % k); const n = pick(NAMES); return free(`Les notes de ${n} sont ${v.join(' ; ')}. Quelle est sa moyenne ?`, v.reduce((a, b) => a + b) / k,{mm:{kind:'mean',v,k}}); },
   sexa() {
     const h1 = R(0, 3), m1 = R(10, 55), h2 = R(0, 2), m2 = R(10, 55); const add = Math.random() < .6;
     const t1 = h1 * 60 + m1, t2 = h2 * 60 + m2; const t = add ? t1 + t2 : Math.abs(t1 - t2);
@@ -3545,7 +3810,7 @@ const GEN = {
   fracops() { const r = Math.random(); if (r < .5) { const b = R(2, 6), d = pick([2, 3, 4, 5, 6].filter(x => x !== b)), a = R(1, b), c = R(1, d); const add = r < .3; const n = add ? a * d + c * b : a * d - c * b; if (!add && n < 0) return free(`${fr(c, d)} − ${fr(a, b)} = ?`, fr(-n, b * d)); return free(`${fr(a, b)} ${add ? '+' : '−'} ${fr(c, d)} = ?`, fr(n, b * d)); } return GEN.fracmul(); },
   vitesse() { const v = pick([40, 50, 60, 70, 80, 90, 100]), t = R(2, 5); return pick([() => free(`Une voiture parcourt ${v * t} km en ${t} h. Quelle est sa vitesse moyenne (en km/h) ?`, v, {unit: 'km/h'}), () => free(`Un car roule à ${v} km/h pendant ${t} h. Quelle distance parcourt-il (en km) ?`, v * t, {unit: 'km'}), () => free(`Un train roule à ${v} km/h. Combien d'heures lui faut-il pour ${v * t} km ?`, t, {unit: 'h'}), () => { const e = pick([1000, 5000, 10000]), d = R(2, 12); return free(`Sur une carte à l'échelle 1/${fmt(e * 10)}, 1 cm représente ${e / 10} m. Combien de mètres représentent ${d} cm ?`, d * e / 10, {unit: 'm'}); }])(); },
   airelat() { const h = R(3, 12); if (Math.random() < .5) { const a = R(2, 9), b = R(2, 9); return free(`Un prisme droit a une base rectangulaire de ${a} cm sur ${b} cm et une hauteur de ${h} cm. Quelle est son aire latérale (en cm²) ?`, 2 * (a + b) * h, {unit: 'cm²'}); } const r = R(1, 6); return free(`Un cylindre a un rayon de ${r} cm et une hauteur de ${h} cm. Quelle est son aire latérale (π = 3,14, en cm²) ?`, fmtD(2 * r * 3.14 * h, 2), {unit: 'cm²'}); },
-  premier() { const P = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]; if (Math.random() < .3) { const n = R(10, 90); return free(`Quel est le plus petit nombre premier plus grand que ${n} ?`, P.find(p => p > n)); } const n = R(2, 99); return mcq(`${n} est-il un nombre premier ?`, P.includes(n) ? 'Oui' : 'Non', ['Oui', 'Non']); },
+  premier() { const P = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]; if (Math.random() < .3) { const n = R(10, 90); return free(`Quel est le plus petit nombre premier plus grand que ${n} ?`, P.find(p => p > n),{mm:{kind:'nextprime',n,p:P.find(p => p > n)}}); } const n = R(2, 99); return mcq(`${n} est-il un nombre premier ?`, P.includes(n) ? 'Oui' : 'Non', ['Oui', 'Non'],{mm:{kind:'prime',n}}); },
   volume(L) {
     const a = R(2, 9), b = R(2, 8), c = R(2, 7);
     if (L === 1) return Math.random() < .5 ? free(`Volume d'un pavé droit de ${a} cm × ${b} cm × ${c} cm (en cm³) ?`, a * b * c, {unit: 'cm³'}) : free(`Volume d'un cube d'arête ${c} cm (en cm³) ?`, c ** 3, {unit: 'cm³'});
@@ -3553,7 +3818,7 @@ const GEN = {
   },
   interet() { const C = R(2, 20) * 1000, t = pick([2, 3, 4, 5, 6, 8, 10]); return Math.random() < .6 ? free(`Un capital de ${fmt(C)} DH est placé à ${t} % par an. Quel est l'intérêt annuel (en DH) ?`, fmt(C * t / 100), {unit: 'DH'}) : free(`Un capital de ${fmt(C)} DH rapporte ${fmt(C * t / 100)} DH en un an. Quel est le taux (en %) ?`, t, {unit: '%'}); },
   massevol() { if (Math.random() < .5) { const r = pick([[1, 'L\'eau'], [7.8, 'Le fer'], [2.7, 'L\'aluminium']]), v = R(2, 20); return free(`${r[1]} a une masse volumique de ${fmtD(r[0], 1)} g/cm³. Quelle est la masse de ${v} cm³ (en g) ?`, fmtD(r[0] * v, 1), {unit: 'g'}); } return GEN.echelle(); },
-  diveu() { const b = R(6, 25), q = R(8, 60), r = R(0, b - 1), a = b * q + r; return Math.random() < .5 ? free(`Division euclidienne de ${a} par ${b} : quel est le quotient ?`, q) : free(`Division euclidienne de ${a} par ${b} : quel est le reste ?`, r); },
+  diveu() { const b = R(6, 25), q = R(8, 60), r = R(0, b - 1), a = b * q + r; return Math.random() < .5 ? free(`Division euclidienne de ${a} par ${b} : quel est le quotient ?`, q,{mm:{kind:'quot',a,b,q,r}}) : free(`Division euclidienne de ${a} par ${b} : quel est le reste ?`, r,{mm:{kind:'rem',a,b,q,r}}); },
   quotapp() { const b = pick([3, 6, 7, 9]), a = R(10, 99); const p = Math.random() < .5 ? 1 : 2; const v = Math.floor(a / b * 10 ** p) / 10 ** p; return free(`Quotient de ${a} ÷ ${b} à ${p === 1 ? '0,1' : '0,01'} près par défaut ?`, fmtD(v, p)); },
   pctv() { return Math.random() < .5 ? GEN.pct() : GEN.vitesse(); }
 };
@@ -3639,7 +3904,7 @@ const P = () => PK(cur);
 const saveP = p => store.set('mm-p-' + cur, p);
 const ctrl = k => ({limit:0, from:0, to:24, lock:false, pause:'', ...(k && k.ctrl || {})});
 function logDay(f){ if (!cur) return; const p = P(); const d = p.days[dayKey()] || {sec:0, q:0, ok:0}; const b0 = {q:d.q, ok:d.ok}; const t = totals(p); f(d); t.q += d.q - b0.q; t.ok += d.ok - b0.ok; p.days[dayKey()] = d; const keys = Object.keys(p.days); if (keys.length > 40) delete p.days[keys[0]]; saveP(p); }
-const LV = id => LEVELS.find(l => l.id === id);
+const LV = id => LEVELS.find(l => l.id === id) || unavailable(id);
 const streakNow = p => (p.streak.last === dayKey() || p.streak.last === dayKey(-1)) ? p.streak.n : 0;
 function addXp(n){
   if (!cur) return; const p = P(); p.xp += n;
@@ -3649,7 +3914,7 @@ function addXp(n){
 }
 /* toutes les étapes d'un niveau, unités du manuel + leçons ajoutées */
 function units(lv){
-  const U = lv.units.map((u, ui) => ({u:u.u, s:u.s, items:u.items.map((it, ii) => ({key:lv.id + ':' + ui + ':' + ii, n:it[0], title:it[1], gen:it[2], retiens:it[3], page:it[4], ui, locked:ui > 0 && !isOpen(lv.id)}))}));
+  const U = lv.units.map((u, ui) => ({u:u.u, s:u.s, items:u.items.map((it, ii) => ({key:it[5] || lv.id + ':' + ui + ':' + ii, n:it[0], title:it[1], gen:it[2], retiens:it[3], page:it[4], ui, locked:ui > 0 && !isOpen(lv.id)}))}));
   const extra = mine.filter(m => m.level === lv.id && !m.archived).map(m => { const l = parse(m.src)[0]; return l && {key:'m:' + m.id, n:'+', title:l.title, custom:l, retiens:l.text.join('\n')}; }).filter(Boolean);
   if (extra.length) U.push({u:'+', s:0, items:extra, custom:true});
   return U;
@@ -3686,18 +3951,19 @@ function renderHome(){
   $('s-bar').style.width = (p.xp % 100) + '%';
   $('s-streak').textContent = streakNow(p);
   $('s-stars').textContent = LEVELS.reduce((s, lv) => s + starsOf(lv, p), 0);
-  renderDaily(); renderStrip();
+  renderDaily(); if(!k || LV(k.level))renderStrip();else $('mystrip').classList.remove('hide'); V.home(k);
 }
 $('covers').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; if (b.classList.contains('locked')){ toast('Cette année est verrouillée par un adulte.'); return; } location.hash = b.dataset.lv; });
 
 function renderDaily(){
   const box = $('daily'); box.removeAttribute('data-done');
-  const k = kid(); const lv = LV(k?.level) || LEVELS[0]; const p = P();
+  const k = kid(); const lv = k ? LV(k.level) : LV(V.lastLevel) || LEVELS[0];
+  if (!lv || hiddenBook(lv.id)) { box.innerHTML='<p>Cette année est indisponible.</p>';return; } const p = P();
   const items = units(lv).flatMap(u => u.items).filter(it => it.gen && !it.gen.startsWith('eval') && !it.locked);
   if (cur && blockReason(kid())){ box.innerHTML = `<div class="row" style="gap:16px">${mina(56, false)}<div><p class="kicker">Défi du jour</p><p class="qbig" style="margin:0">Pause pour aujourd'hui.</p></div></div>`; return; }
   if (p.daily === dayKey()){ box.innerHTML = `<div class="row" style="gap:16px">${mina(56)}<div><p class="kicker">Défi du jour</p><p class="qbig" style="margin:0">Fait ! Reviens demain.</p></div></div>`; return; }
   let h = 0; for (const c of dayKey() + (cur || '')) h = (h * 31 + c.charCodeAt(0)) % 100003;
-  const it = items[h % items.length]; const q = generate(it.gen);
+  const ordered=seqLocked(lv,k);for(let i=items.length-1;i>=0;i--)if(ordered.has(items[i].key))items.splice(i,1);if(!items.length){box.textContent='Pas encore de défi pour cette année.';return;} const it=items[h % items.length];const q=V.daily(it.gen);
   box.innerHTML = `<p class="kicker">Défi du jour · ${esc(lv.name)} · ${esc(it.title)} · +20 points</p>` + qHtml(q);
   qWidget(q, box, ok => { if (!cur) return; const p2 = P(); p2.daily = dayKey(); if (ok) p2.dailyOk = (p2.dailyOk || 0) + 1; saveP(p2); logDay(d => { d.q++; if (ok) d.ok++; }); if (ok){ addXp(20); box.classList.add('pop'); } checkBadges(); });
 }
@@ -3724,16 +3990,13 @@ function speakable(t){
     .replace(/</g, ' plus petit que ').replace(/>/g, ' plus grand que ').replace(/…/g, ' ... ').replace(/²/g, ' au carré').replace(/³/g, ' au cube').replace(/%/g, ' pour cent').replace(/°/g, ' degrés').replace(/π/g, 'pi');
   return s.replace(/(\d+) h\b/g, '$1 heures').replace(/\s+/g, ' ');
 }
-function say(text){
-  if (!('speechSynthesis' in window)){ toast('La lecture à voix haute n\'est pas disponible sur cet appareil.'); return; }
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(speakable(text)); u.lang = 'fr-FR'; if (frVoice) u.voice = frVoice; u.rate = .9; speechSynthesis.speak(u); } catch (e) {}
-}
+function say(text){ V.read(text); }
 const qSpeech = q => q.q + (q.opts ? '. Choisis : ' + q.opts.map(o => o.t).join(', ou ') + '.' : '');
 const autoRead = () => { const k = kid(); return !!k && (k.autoRead ?? ['cp', 'ce1'].includes(k.level)); };
 const CHEERS = ['Bravo !', 'Super !', 'Génial !', 'Bien joué !', 'Exact !', 'Parfait !'];
 function qWidget(q, box, onDone){
   const fb = box.querySelector('.fb');
-  const done = (ok, msg) => { fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.textContent = msg; if (!ok && q.hint){ const h = document.createElement('span'); h.className = 'hint'; h.textContent = 'Rappel : ' + q.hint; fb.appendChild(h); } if (autoRead()) say(msg.replace(/ \+10$/, '')); onDone(ok); };
+  const done = (ok, msg) => { fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.textContent = msg; if (!ok && q.hint){ const h = document.createElement('span'); h.className = 'hint'; h.textContent = 'Rappel : ' + q.hint; fb.appendChild(h); } onDone(ok); V.answer(box,ok); };
   box.querySelector('.say')?.addEventListener('click', () => say(qSpeech(q)));
   if (q.opts){
     box.querySelectorAll('button.opt').forEach((b, i) => b.addEventListener('click', () => {
@@ -3759,7 +4022,7 @@ function qWidget(q, box, onDone){
 const WAVE = [0, 6, 10, 6, 0, -6, -10, -6];
 let curLevel = null;
 function renderLevel(id){
-  const lv = LV(id); curLevel = lv; const p = P();
+  const lv = LV(id); curLevel = lv; V.lastLevel = lv.id; const p = P();
   document.documentElement.style.setProperty('--lv', lv.color);
   $('lv-title').textContent = lv.short + ' · ' + lv.name + ' du primaire';
   const tot = lessonCount(lv);
@@ -3803,34 +4066,39 @@ function makeQs(it, unit, lv){
     keys = pool.filter(x => x.gen && !x.gen.startsWith('eval')).map(x => x.gen);
   }
   const out = [], seen = new Set();
-  for (let t = 0; out.length < n && t < 60; t++){ const q = generate(keys[(out.length + t) % keys.length]); if (seen.has(q.q) && t < 50) continue; seen.add(q.q); out.push(q); }
+  for (let t = 0; out.length < n && t < 60; t++){ const q = mmQuestion(keys[(out.length + t) % keys.length]); if (seen.has(q.q) && t < 50) continue; seen.add(q.q); out.push(q); }
   const hint = String(it.retiens || '').split('\n').map(x => x.trim()).find(x => x && !/^exemple/i.test(x)) || '';
   const d = getDiff();
   return (it.gen.startsWith('eval') ? shuf(out) : out).map(q => ({...adapt(q, d), hint:it.gen.startsWith('eval') ? '' : hint}));
 }
 let curView = '';
 function show(v){
+  V.enter(v);
   curView = v;
   $('fab-back').classList.toggle('hide', v === 'accueil' || v === 'pause');
-  for (const k of ['accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference', 'collections', 'moi', 'verifier']) $('v-' + k).classList.toggle('hide', k !== v);
+  for (const k of ['manuel','android','accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference', 'collections', 'moi', 'verifier']) $('v-' + k).classList.toggle('hide', k !== v);
   for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils' || v === 'moi'], ['nav-reference', v === 'reference'], ['nav-collections', v === 'collections']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
 }
 function openLesson(it, unit, lv){
+  if (!it.preview && hiddenBook(lv.id)){V.missing();return;}
+  if (!it.preview && (it.locked || seqLocked(lv,kid()).has(it.key) || (kid() && ctrl(kid()).lock && kid().level!==lv.id))){toast('Cette leçon est verrouillée.');return;}
+  const returnToBook=curView==='manuel',fromHome=curView==='accueil';
+  V.beforeLesson(it,lv);
   if (!it.preview && cur && blockReason(kid())){ showPause(); return; }
   show('lesson'); window.scrollTo(0, 0);
   document.documentElement.style.setProperty('--lv', lv.color);
-  backHash = lv.id;
+  backHash = returnToBook?'manuel':fromHome?'accueil':lv.id;
   const box = $('lesson-box'); const res = []; let qs = [];
   const isEv = it.gen && it.gen.startsWith('eval');
   const meta = `${esc(lv.short)} · ${unit.custom ? 'Leçon ajoutée' : 'Unité ' + esc(unit.u)}${isEv ? '' : ' · Leçon ' + esc(it.n)}${it.page ? ' · Manuel p. ' + it.page : ''}`;
   const start = () => { qs = makeQs(it, unit, lv); res.length = 0; step(0); };
-  const step = i => {
+  const step = i => { V.stop();
     const dots = `<div class="dots">${qs.map((_, j) => `<i class="${j < i ? (res[j] ? 'ok' : 'no') : j === i ? 'cur' : ''}"></i>`).join('')}</div>`;
     if (i === -1){
       box.innerHTML = `<p class="kicker">${meta}</p><h2>${esc(it.title)}</h2>` + (isEv
         ? `<div class="idea"><p>Un mélange de questions sur ${it.gen === 'eval' ? 'toute l\'unité' : it.gen === 'evalS' ? 'tout le semestre' : 'toute l\'année'}. Prends ton temps !</p></div><button id="start" style="margin-top:8px">Je commence (10 questions)</button>`
         : `<span class="retiens">Je retiens</span> <button type="button" class="say small" id="say-ret" aria-label="Écouter « Je retiens »">${SPK}</button><div class="idea">${ideaHtml(it.retiens)}</div>` + (it.custom && !it.custom.qs.length ? '' : `<div class="diff"><span>Difficulté :</span><div class="seg" id="diff" role="group" aria-label="Difficulté">${DIFF.map(([v, t]) => `<button type="button" data-d="${v}" aria-pressed="${getDiff() === v}">${t}</button>`).join('')}</div></div><button id="start" style="margin-top:8px">Je m'entraîne (${it.custom ? it.custom.qs.length : 10} questions)</button>`));
-      $('start')?.addEventListener('click', start);
+      $('start')?.addEventListener('click', start); V.lesson(box,it,lv);
       $('diff')?.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; setDiff(b.dataset.d); $('diff').querySelectorAll('[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
       $('say-ret')?.addEventListener('click', () => say(it.title + '. ' + String(it.retiens).replace(/\n/g, '. ')));
       return;
@@ -3842,7 +4110,7 @@ function openLesson(it, unit, lv){
       box.innerHTML = `<div class="end pop">${mina(110, sc * 2 >= n)}<div><p class="kicker">${esc(it.title)}</p>${starsHtml(stars)}
         <p class="qbig" style="margin:8px 0">${sc} / ${n} · ${sc === n ? 'Parfait !' : sc * 2 >= n ? 'Bien joué !' : 'On réessaie ?'}</p>
         <p class="xp">${cur ? '+' + (sc * 10 + bonus) + ' points' + (bonus ? ' (dont 5 de bonus sans faute)' : '') : 'Crée un profil pour garder tes étoiles.'}</p></div></div>${dots}
-        <div class="row"><button id="cont">${it.preview ? 'Retour à l\'espace adulte' : 'Continuer le chemin'}</button><button class="ghost" id="again">Recommencer</button>${isEv ? '' : '<button class="ghost" id="reread">Relire « Je retiens »</button>'}</div>`;
+        <div class="row"><button id="cont">${it.preview ? 'Retour à l\'espace adulte' : backHash==='manuel'?'Retour au manuel':backHash==='accueil'?'Accueil':'Continuer le chemin'}</button><button class="ghost" id="again">Recommencer</button>${isEv ? '' : '<button class="ghost" id="reread">Relire « Je retiens »</button>'}</div>`;
       $('cont').addEventListener('click', () => { if (location.hash.slice(1) === backHash) route(); else location.hash = backHash; });
       $('again').addEventListener('click', start);
       $('reread')?.addEventListener('click', () => step(-1)); return;
@@ -3851,8 +4119,9 @@ function openLesson(it, unit, lv){
     box.innerHTML = `<p class="kicker">${esc(it.title)} · question ${i + 1} sur ${qs.length}</p>${dots}` + qHtml(qs[i]) + `<button class="hide" id="next" style="margin-top:6px">${i + 1 < qs.length ? 'Question suivante' : 'Voir mon score'}</button>`;
     qWidget(qs[i], box, ok => { res[i] = ok; if (!it.preview) logDay(d => { d.q++; if (ok) d.ok++; }); if (ok && !it.preview) addXp(10); $('next').classList.remove('hide'); $('next').focus(); });
     $('next').addEventListener('click', () => step(i + 1));
+    if(!isEv && !it.preview) V.help(box, qs[i], it, lv);
     box.querySelector('input')?.focus();
-    if (autoRead()) setTimeout(() => say(qSpeech(qs[i])), 250);
+
   };
   step(-1);
 }
@@ -3868,8 +4137,8 @@ let newColor = COLORS[0], newPhoto = null;
 function showNewPhoto(){ const v = $('kid-photo-prev'); v.style.background = newPhoto ? `url(${newPhoto}) center/cover` : 'var(--lock)'; v.textContent = newPhoto ? '' : '+'; $('kid-photo-del').classList.toggle('hide', !newPhoto); }
 $('kid-photo').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { newPhoto = await photoData(f); } catch (err) { toast('Impossible de lire cette photo.'); } showNewPhoto(); });
 $('kid-photo-del').addEventListener('click', () => { newPhoto = null; showNewPhoto(); });
-const levelOpts = sel => LEVELS.map(l => `<option value="${l.id}"${l.id === sel ? ' selected' : ''}>${esc(l.name)} (${esc(l.short)})</option>`).join('');
-$('kid-level').innerHTML = levelOpts('cp'); $('ad-level').innerHTML = levelOpts('cp');
+const levelOpts = sel => (hiddenBook(sel)?[LV(sel),...LEVELS]:LEVELS).map(l => `<option value="${l.id}"${l.id === sel ? ' selected' : ''}>${esc(l.name)} (${esc(l.short)})</option>`).join('');
+$('kid-level').innerHTML = levelOpts(LEVELS[0].id); $('ad-level').innerHTML = levelOpts(LEVELS[0].id);
 function renderKids(){
   $('kids').innerHTML = profiles.map(k => { const p = store.get('mm-p-' + k.id, {xp:0}); const lv = LV(k.level);
     return `<div class="kidwrap"><button class="kid" data-k="${esc(k.id)}"><span class="av" style="${avStyle(k)}">${avTxt(k)}</span>${esc(k.name)}<small>${esc(lv ? lv.name : '')} · ${p.xp} points</small></button></div>`; }).join('') +
@@ -3884,7 +4153,7 @@ $('kids').addEventListener('click', e => {
   logIn(b.dataset.k);
 });
 let loginKid = null;
-function logIn(id){ cur = id; store.set('mm-cur', cur); $('kidlogin').classList.add('hide'); renderChip(); toast('Connecté : ' + kid().name); if (location.hash.slice(1) === kid().level) route(); else location.hash = kid().level; }
+function logIn(id){ cur = id; store.set('mm-cur', cur); $('kidlogin').classList.add('hide'); renderChip(); toast('Connecté : ' + kid().name); if (location.hash.slice(1) === (kid().level||'accueil')) route(); else location.hash = kid().level || 'accueil'; }
 $('kidlogin').addEventListener('submit', async e => { e.preventDefault(); const k = profiles.find(x => x.id === loginKid); if (!k) return;
   if (await codeOk($('kl-code').value.trim(), k.code)) logIn(k.id); else { $('kl-msg').textContent = 'Ce n\'est pas le bon code. Demande à un adulte.'; $('kl-code').value = ''; } });
 $('kl-cancel').addEventListener('click', () => $('kidlogin').classList.add('hide'));
@@ -4020,8 +4289,8 @@ function renderGate(){
   $('pin2').classList.toggle('hide', gateMode !== 'create');
   $('forgot').classList.toggle('hide', gateMode !== 'enter');
   $('pin').maxLength = gateMode === 'reset' ? 5 : 4;
-  if (gateMode === 'create'){ $('gate-msg').textContent = 'Première visite : choisis un code parent à 4 chiffres. Il empêche les enfants d\'entrer ici.'; $('gate-btn').textContent = 'Créer le code'; }
-  else if (gateMode === 'enter'){ $('gate-msg').textContent = 'Entre ton code parent à 4 chiffres.'; $('gate-btn').textContent = 'Entrer'; }
+  if (gateMode === 'create'){ $('gate-msg').textContent = 'Choisissez un code parent à 4 chiffres, puis confirmez-le.'; $('gate-btn').textContent = 'Créer le code'; }
+  else if (gateMode === 'enter'){ $('gate-msg').textContent = 'Entrez votre code parent à 4 chiffres.'; $('gate-btn').textContent = 'Entrer'; }
   else { const a = R(12, 19), b = R(12, 19); resetAns = a * b; $('gate-msg').textContent = `Pour créer un nouveau code, réponds à ce calcul : ${a} × ${b} = ?`; $('gate-btn').textContent = 'Valider'; }
   setTimeout(() => $('pin').focus(), 0);
 }
@@ -4033,7 +4302,7 @@ $('gate-form').addEventListener('submit', async e => {
   if (gateMode === 'create'){ if (v !== $('pin2').value.trim()){ fb.textContent = 'Les deux codes ne sont pas identiques.'; return; } store.set('mm-pin', await hashCode(v)); }
   else if (!(await codeOk(v, store.get('mm-pin', null)))){ fb.textContent = 'Code incorrect.'; $('pin').value = ''; return; }
   else if (!String(store.get('mm-pin', '')).startsWith('h:')) store.set('mm-pin', await hashCode(v));
-  adultOpen = true; if (fromPause && cur){ adultTab = 'regles'; adultKid = cur; } fromPause = false; renderAdult();
+  if(location.hash!=='#adulte')return; adultOpen = true; V.resetFamily(!fromPause); if (fromPause && cur){ adultTab = 'regles'; adultKid = cur; } fromPause = false; renderAdult();
 });
 $('lock').addEventListener('click', () => { adultOpen = false; location.hash = 'accueil'; });
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b){ adultTab = b.dataset.tab; renderAdult(); } });
@@ -4042,6 +4311,7 @@ $('kidpick').addEventListener('click', e => { const b = e.target.closest('[data-
 function renderAdult(){
   $('gate').classList.toggle('hide', adultOpen); $('adult').classList.toggle('hide', !adultOpen);
   if (!adultOpen){ renderGate(); return; }
+  if(V.family())return;
   document.querySelectorAll('.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === adultTab));
   for (const t of ['suivi', 'regles', 'classe', 'reglages', 'manuels', 'ajout']) $('tab-' + t).classList.toggle('hide', t !== adultTab);
   if (!profiles.some(p => p.id === adultKid)) adultKid = cur && profiles.some(p => p.id === cur) ? cur : profiles[0]?.id || null;
@@ -4053,7 +4323,7 @@ function renderAdult(){
   if (adultTab === 'reglages'){ renderReglages(); return; }
   const k = profiles.find(p => p.id === adultKid);
   const box = $('tab-' + adultTab);
-  if (!k){ box.innerHTML = '<div class="box"><p>Aucun profil enfant pour l\'instant. Ajoute un enfant pour voir son suivi et régler son temps de jeu.</p></div>'; return; }
+  if(k && !LV(k.level) && adultTab==='suivi'){box.innerHTML='<p>Renseignez l’année dans Règles et contrôle.</p>';return;} if (!k){ box.innerHTML = '<div class="box"><p>Aucun profil enfant pour l\'instant. Ajoute un enfant pour voir son suivi et régler son temps de jeu.</p></div>'; return; }
   if (adultTab === 'suivi') renderSuivi(k, box); else renderRegles(k, box);
 }
 
@@ -4098,10 +4368,10 @@ function renderRegles(k, box){
   box.innerHTML = `<div class="form">
     <div class="field"><span>Photo</span><div class="row"><span class="av big" style="${avStyle(k)}">${avTxt(k)}</span><label class="btnlink ghost" for="r-photo">${okPhoto(k.photo) ? 'Changer la photo' : 'Ajouter une photo'}</label><input type="file" id="r-photo" accept="image/*" class="hide">${okPhoto(k.photo) ? '<button type="button" class="ghost" id="r-photo-del">Retirer</button>' : ''}</div><small>La photo reste sur cet appareil, elle n'est envoyée nulle part.</small></div>
     <div class="field"><label for="r-name">Prénom</label><input type="text" id="r-name" maxlength="20" value="${esc(k.name)}"></div>
-    <div class="field"><label for="r-level">Année</label><select id="r-level">${levelOpts(k.level)}</select></div>
+    <div class="field"><label for="r-level">Année</label><select id="r-level">${LV(k.level)?levelOpts(k.level):'<option value="" selected disabled>Année à renseigner</option>'+levelOpts(k.level)}</select></div>
     <div class="field"><span>Temps maximum par jour</span><div class="seg" id="r-limit">${[0, 15, 20, 30, 45, 60].map(v => `<button type="button" data-v="${v}" aria-pressed="${c.limit === v}">${v ? v + ' min' : 'Sans limite'}</button>`).join('')}</div><small>Aujourd'hui : ${used} min utilisées.</small></div>
     <div class="field"><span>Heures autorisées</span><div class="row"><label for="r-from">de</label><select id="r-from">${hours(c.from, true)}</select><label for="r-to">à</label><select id="r-to">${hours(c.to, false)}</select><button type="button" class="ghost" id="r-allday">Toute la journée</button></div><small>${c.from === 0 && c.to === 24 ? 'Actuellement : toute la journée.' : `Actuellement : de ${c.from} h à ${c.to} h.`}</small></div>
-    <label class="switch"><input type="checkbox" id="r-read"${(k.autoRead ?? ['cp', 'ce1'].includes(k.level)) ? ' checked' : ''}> Lire chaque question à voix haute automatiquement (conseillé en 1re et 2e année)</label>
+    <label class="switch"><input type="checkbox" id="r-read" disabled${(k.autoRead ?? ['cp', 'ce1'].includes(k.level)) ? ' checked' : ''}> La lecture démarre uniquement avec le bouton Écouter.</label>
     <label class="switch"><input type="checkbox" id="r-order"${c.order ? ' checked' : ''}> Débloquer les leçons dans l'ordre (la suivante s'ouvre quand la précédente est terminée)</label>
     <label class="switch"><input type="checkbox" id="r-lock"${c.lock ? ' checked' : ''}> Rester sur son année (les autres années sont verrouillées)</label>
     <div class="field"><span>Aujourd'hui</span><div class="row">
@@ -4140,17 +4410,17 @@ function renderRegles(k, box){
 const REF_PDF = { cp:'guide-micro-math-cp.pdf', ce1:'guide-micro-math-ce1.pdf', ce2:'guide-micro-math-ce2.pdf', cm1:'guide-micro-math-cm1.pdf', cm2:'guide-micro-math-cm2.pdf', '6e':'guide-micro-math-6e.pdf' };
 function renderCollections(){
   $('colgrid').innerHTML = LEVELS.map(l => `<div class="colcard" style="--c:${l.color}">
-    <img src="couvertures/micro-math-${l.id}.jpg" alt="Couverture Micro Maths ${esc(l.name)} (${esc(l.short)})" width="600" height="800" loading="lazy">
+    <img src="${esc(l.image || BOOKS[l.id] || MM_EMPTY_COVER)}" alt="Couverture Micro Maths ${esc(l.name)} (${esc(l.short)})" width="600" height="800" loading="lazy">
     <h3>${esc(l.name)} · ${esc(l.short)}</h3>
     <a class="btnlink" href="#${l.id}">Voir les leçons</a>
-    ${REF_PDF[l.id] ? `<a class="btnlink ghost" href="guides/${REF_PDF[l.id]}" target="_blank" rel="noopener">Guide pédagogique</a>` : ''}</div>`).join('');
+    ${(l.guide || REF_PDF[l.id]) ? `<a class="btnlink ghost" href="${l.guide || ('https://micromath.ma/guides/'+REF_PDF[l.id])}" target="_blank" rel="noopener">Guide pédagogique</a>` : ''}</div>`).join('');
 }
 function renderRef(){
   $('refgrid').innerHTML = LEVELS.map(l => {
-    const f = REF_PDF[l.id];
+    const f = l.guide || REF_PDF[l.id];
     const n = l.units.reduce((a, u) => a + u.items.length, 0);
     return `<div class="refcard" style="--c:${l.color}"><h3>${esc(l.name)}</h3><p>${esc(l.short)} · ${l.units.length} unités · ${n} leçons</p>`
-      + (f ? `<a class="btnlink" href="guides/${f}" target="_blank" rel="noopener">Ouvrir le guide (PDF)</a>` : `<p class="soon">PDF bientôt disponible</p>`)
+      + (f ? `<a class="btnlink" href="${l.guide || ('https://micromath.ma/guides/'+f)}" target="_blank" rel="noopener">Ouvrir le guide (PDF)</a>` : `<p class="soon">PDF bientôt disponible</p>`)
       + `<a class="btnlink ghost" href="#${l.id}">Voir les leçons</a></div>`;
   }).join('');
 }
@@ -4227,7 +4497,7 @@ function seqLocked(lv, k){
   return out;
 }
 function nextLesson(k){
-  const lv = LV(k.level); if (!lv) return null; const p = PK(k.id); const seq = seqLocked(lv, k);
+  const lv = LV(k.level); if (!lv || hiddenBook(k.level)) return null; const p = PK(k.id); const seq = seqLocked(lv, k);
   const U = units(lv); let firstWeak = null;
   for (const u of U) for (const it of u.items){
     if (it.locked || seq.has(it.key)) continue;
@@ -4268,7 +4538,7 @@ function issueCert(k, lvId){
   if (k.id === cur) checkBadges();
   return c;
 }
-function parseNum(n){ const m = String(n).toUpperCase().match(/^MM-(CP|CE1|CE2|CM1|CM2|6E)-(\d{4})(\d{2})(\d{2})-([2-9A-HJ-NP-Z]{4})$/); if (!m) return null; const lv = LEVELS.find(l => l.short.toUpperCase() === m[1]); return lv && {lv, date:`${m[2]}-${m[3]}-${m[4]}`}; }
+function parseNum(n){ const m = String(n).toUpperCase().match(/^MM-([A-Z0-9]{1,14})-(\d{4})(\d{2})(\d{2})-([2-9A-HJ-NP-Z]{4})$/); if (!m) return null; const lv = currentCatalog.books.find(l => l.short.toUpperCase() === m[1]); return lv && {lv, date:`${m[2]}-${m[3]}-${m[4]}`}; }
 
 /* certificat A4 : dessiné sur un canvas puis enveloppé dans un PDF */
 const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
@@ -4418,7 +4688,7 @@ function rewardsHtml(k){
 
 /* ---------- suivi de classe (enseignant, appareil partagé) ---------- */
 function classRows(){
-  return profiles.map(k => { const p = PK(k.id), lv = LV(k.level), pr = levelProgress(lv, p), w = weekSum(p, 0), s = kidStats(p);
+  return profiles.map(k => { const p=PK(k.id),lv=LV(k.level)||{name:'Année à renseigner',short:'',units:[]},pr=levelProgress(lv,p),w=weekSum(p, 0), s = kidStats(p);
     const last = p.hist[0]?.at; const weak = p.hist.filter(h => h.n && h.sc / h.n < .6).length;
     return {k, lv, pr, w, s, rate:w.q ? Math.round(100 * w.ok / w.q) : null, last, weak, xp:p.xp, stars:LEVELS.reduce((a, l) => a + starsOf(l, p), 0), certs:(p.certs || []).length}; });
 }
@@ -4483,19 +4753,510 @@ window.__mm = {LEVELS, P, PK, units, LV, saveP, checkBadges, issueCert, certUrl,
 /* un lien vers la page déjà dans l'adresse (ex. « Accueil » après « Continuer ») doit quand même y ramener */
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && !e.defaultPrevented && a.getAttribute('href') === location.hash && curView !== a.getAttribute('href').slice(1)){ e.preventDefault(); route(); window.scrollTo(0, 0); } });
 
+
+// Explications indépendantes de la validation de la série.
+function mmMath(m,cp=false){
+  if(!m)return null;
+  const {kind,a,b,n,k}=m;
+  if(Object.values(m).some(v=>typeof v==='number'&&(!Number.isSafeInteger(v)||v<0)))return null;
+  const divs=v=>Array.from({length:v},(_,i)=>i+1).filter(d=>v%d===0);
+  let hint='',why='',pic='';
+  if(kind==='multiple' && a>=2){
+    const t=Math.floor(n/a),r=n%a,lo=t*a,hi=lo+a;
+    hint=`Compte de ${a} en ${a} à partir de ${Math.max(t-2,0)*a}. Arrives-tu à ${n} ?`;
+    why=r?`Non. ${t} × ${a} = ${lo} et ${t+1} × ${a} = ${hi}. ${n} est entre ces deux multiples consécutifs. Il reste ${r} point${r===1?'':'s'}.`:
+      `Oui. ${t} × ${a} = ${n}. On peut faire ${t} rangée${t===1?'':'s'} de ${a} points. Donc ${n} est un multiple de ${a}.`;
+    if(n>0&&n<=160 && a<=14){
+      const size=Math.ceil(n/a)*a;
+      const desc=`${t} rangées complètes de ${a} points`+(r?`, puis ${r} points et ${a-r} emplacement(s) vide(s)`:'');
+      pic=`<div role="img" class="mm-dots" style="--cols:${a}" aria-label="${desc}">${Array.from({length:size},(_,i)=>i>=n?'<i class="vacant"></i>':i>=lo?'<i class="gold"></i>':'<i></i>').join('')}</div>`;
+    }
+  }else if(kind==='divis'){
+    const clues={2:'Regarde si le dernier chiffre est pair.',3:'Additionne les chiffres et teste la somme dans la table de 3.',4:'Les deux derniers chiffres forment-ils un multiple de 4 ?',5:'Le chiffre des unités doit être 0 ou 5.',6:'Vérifie à la fois la parité et la divisibilité par 3.',9:'Additionne les chiffres et cherche un multiple de 9.'};
+    hint=clues[a];
+    const rem=n%a,parts=Math.floor(n/a);
+    why=`${rem?'Non':'Oui'}. ${fmt(n)} = ${a} × ${fmt(parts)}${rem?' + '+rem:''}. ${rem?'Il reste '+rem+', donc la division n’est pas exacte.':'La division est exacte.'}`;
+  }else if(kind==='mean'){
+    const sum=m.v.reduce((s,v)=>s+v,0);
+    hint='Additionne les notes puis partage le total en autant de parts qu’il y a de notes.';
+    why=`${m.v.join(' + ')} = ${sum}. Il y a ${k} notes, donc la moyenne est ${sum} ÷ ${k} = ${sum/k}.`;
+  }else if(kind==='quot'||kind==='rem'){
+    hint=`Cherche le plus grand multiple de ${b} qui ne dépasse pas ${fmt(a)}. Soustrais-le à ${fmt(a)} pour obtenir le reste.`;
+    why=`${fmt(a)} = ${b} × ${m.q} + ${m.r}. Le reste ${m.r} est plus petit que ${b}. Le quotient est ${m.q} et le reste est ${m.r}.`;
+  }else if(kind==='prime'||kind==='nextprime'){
+    const value=kind==='prime'?n:m.p;
+    const divisors=divs(value);
+    hint=(kind==='prime'?'':'Avance à partir du nombre suivant. ')+'Un nombre premier possède exactement deux diviseurs positifs distincts.';
+    const between=kind==='nextprime'?Array.from({length:value-n-1},(_,i)=>n+i+1).map(x=>{const d=divs(x)[1];return `${x} = ${d} × ${x/d}`}):[];
+    why=(between.length?between.join(', ')+'. ':'')+(divisors.length===2?`${value} est premier. Ses seuls diviseurs sont 1 et ${value}.`:`${value} = ${divisors[1]} × ${value/divisors[1]}. Il possède un diviseur autre que 1 et lui-même, donc il n’est pas premier.`);
+  }else if(kind==='hole'){
+    hint='Compte les pas pour atteindre le total.';
+    why=`${m.total} − ${a} = ${m.total-a}. On vérifie en ajoutant ${m.total-a} à ${a}.`;
+    if(m.total>0)pic=mmCaps([a,m.total-a],true);
+  }else if(kind==='rank'){
+    hint='Multiplie le nombre de départ par le rang demandé.';
+    why=`Pour trouver le multiple de rang ${k}, calcule ${a} × ${k} = ${a*k}.`;
+  }else if(kind==='gcd'){
+    const common=divs(a).filter(d=>b%d===0);
+    hint='Liste les diviseurs de chaque nombre. Entoure ceux des deux listes.';
+    why=`Les diviseurs communs de ${a} et ${b} sont ${common.join(', ')}. Le plus grand est ${common.at(-1)}.`;
+  }else if(kind==='div'){
+    const list=divs(n);
+    hint='Cherche toutes les paires de nombres dont le produit donne ce nombre.';
+    why=`${n} a ${list.length} diviseurs. Les voici dans l’ordre croissant : ${list.join(', ')}.`;
+  }else if(kind==='cmp'){
+    const x=String(a),y=String(b),i=[...x].findIndex((c,j)=>c!==y[j]);
+    hint=cp?'Lequel vient en premier quand tu comptes ?':'Compare le nombre de chiffres, puis lis de gauche à droite.';
+    why=(a===b?'Les deux nombres sont identiques.':x.length!==y.length?`${fmt(a)} a ${x.length} chiffre(s) et ${fmt(b)} en a ${y.length}.`:`La première différence en partant de la gauche est entre ${x[i]} et ${y[i]}.`)+` Donc ${fmt(a)} ${a>b?'>':a<b?'<':'='} ${fmt(b)}.`;
+  }else if(kind==='add'||kind==='sub'){
+    const add=kind==='add',sign=add?'+':'−',res=add?a+b:a-b;
+    hint=cp?(add?'Pars du premier nombre et avance.':'Pars du premier nombre et recule.'):'Décompose le deuxième nombre par rangs, puis calcule par étapes.';
+    const parts=[...String(b)].map((c,i)=>Number(c)*10**(String(b).length-1-i)).filter(Boolean);
+    let sum=a;
+    why=parts.length<2?`${fmt(a)} ${sign} ${fmt(b)} = ${fmt(res)}. Pour vérifier, ${fmt(res)} ${add?'−':'+'} ${fmt(b)} = ${fmt(a)}.`:
+      `${fmt(b)} = ${parts.map(fmt).join(' + ')}. `+parts.map(v=>{const before=sum;sum+=add?v:-v;return `${fmt(before)} ${sign} ${fmt(v)} = ${fmt(sum)}.`}).join(' ');
+    if(Math.max(a,b,res)<=12&&a+b>0)pic=mmCaps([add?a:res,b],true,!add);
+  }else return null;
+  return {hint,why,pic};
+}
+function mmCaps(groups,together=false,cross=false){
+  const count=groups.reduce((a,b)=>a+b,0);
+  return `<div class="mm-caps ${together?'together':''} ${count>6?'many':''}" role="img" aria-label="${count} bouchons. ${groups.join(' puis ')}${cross?', dernier groupe barré':''}">${groups.map((n,i)=>n?`<span class="${(i===groups.length-1&&i>0&&(!groups.every(g=>g===n)||together))?'yellow':''} ${cross&&i?'cross':''}">${'<i></i>'.repeat(n)}</span>`:'').join('')}</div>`;
+}
+function mmActivity(it,lv){
+  const gen=it?.gen||'', extra=lv?.units.flatMap(u=>u.items).find(r=>r[5]===it?.key)?.[6];
+  if(extra)return {...extra,before:extra.image?`<img class="mm-ill" src="${extra.image}" alt="Illustration de l’activité">`:''};
+  if(['multdiv','divis','diveu','partage'].includes(gen)){
+    return {question:'Fais des groupes de quatre avec ces quatorze bouchons. Est-ce qu’il en reste ?',
+      answer:'Oui, il en reste deux. On a trois groupes de quatre et deux bouchons à part.',
+      help:'On fait le premier groupe ensemble ?',before:mmCaps([14]),after:mmCaps([4,4,4,2]),
+      more:'Et si on en ajoute deux ?',solution:'Avec 16 bouchons, on fait quatre groupes de quatre. Il ne reste rien.',
+      error:'Je crois que 14 est un multiple de 4. Tu peux vérifier ?',truth:'Non. 3 × 4 = 12 et 4 × 4 = 16. Avec 14, il reste deux bouchons.'};
+  }
+  if(gen.startsWith('cmp:'))return {question:'Regarde ces deux rangées de bouchons. Laquelle en a le plus ?',answer:'Celle de cinq. Cinq est plus grand que trois.',help:'Compare les bouchons deux par deux.',before:mmCaps([5])+mmCaps([3]),error:'Je crois que trois est plus grand que cinq. Tu peux vérifier ?',truth:'Trois est plus petit que cinq. Il manque deux bouchons pour en avoir cinq.'};
+  if(gen.startsWith('sub:'))return {question:'Voici neuf bouchons. J’en retire deux. Combien en reste-t-il ?',answer:'Il en reste sept. 9 − 2 = 7.',before:mmCaps([9]),after:mmCaps([7,2],true,true),help:'Cache deux bouchons avec ton doigt.'};
+  if(!it||gen.startsWith('add:')){
+    const little=!lv||lv.id==='cp'||parseInt(gen.split(':')[1])<10;
+    return little?{question:'Voici deux bouchons. J’en ajoute un. Combien y en a-t-il maintenant ?',answer:'Il y en a trois.',help:'On les compte ensemble ?',before:mmCaps([2,1]),after:mmCaps([2,1],true),error:'Je crois que deux et un font quatre. Tu peux vérifier ?',truth:'Deux et un font trois. Compte les deux bleus, puis le jaune.'}:
+    {question:'Voici huit bouchons bleus et cinq jaunes. Combien y en a-t-il en tout ?',answer:'Il y en a treize. Ajoute deux à huit pour faire dix, puis encore trois.',help:'On complète la dizaine ensemble ?',before:mmCaps([8,5]),after:mmCaps([10,3]),error:'Je crois que huit et cinq font douze. Tu peux vérifier ?',truth:'Huit et deux font dix. Il reste trois à ajouter, donc treize.'};
+  }
+  return null;
+}
+
+// Filtre de bornes de l’aperçu. Le générateur et le barème restent ceux du manuel.
+// Pour la borne 9 999, les deux plages utilisent N/10 comme minimum. Avec N=10 000,
+// ce minimum est entier et la somme maximale atteint 6 000 + 3 500, donc reste sous 9 999.
+function mmQuestion(gen){
+  if(!features.bounds)return generate(gen);
+  const limit=parseInt(gen.split(':')[1]);
+  for(let i=0;i<75;i++){
+    const q=generate(gen==='add:9999'?'add:10000':gen),m=q.mm;
+    if(m?.kind==='add'&&(!Number.isInteger(m.a+m.b)||m.a+m.b>limit||/[nr]$/.test(gen)&&((m.a%10+m.b%10>=10)!==gen.endsWith('r'))))continue;
+    if(m?.kind==='sub'&&gen.endsWith('n')&&m.a%10<m.b%10)continue;
+    if(m?.kind==='cmp'&&Math.max(m.a,m.b)>limit)continue;
+    return q;
+  }
+  throw Error('Aucun tirage conforme pour '+gen);
+}
+
+// Interface d’essai, entièrement en français et sans service distant.
+const MM_EMPTY_COVER='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="300" height="400" fill="#1b2fa6"/><text x="150" y="205" font-size="35" fill="white" text-anchor="middle">Micro Math</text></svg>');
+const mmRelease={"enabled": false, "approved": false, "url": "", "version": "", "bytes": 0, "sha256": "", "appId": "", "android": "", "googlePlay": ""};
+const V=(()=>{
+  const all=l=>units(l).flatMap(u=>u.items.map(it=>({it,u,lv:l})));
+  const mark=(it,l)=>it&&l?`<span class="mm-tag" data-lesson="${esc(it.key)}">${esc(l.short)}${it.page?' · Manuel p. '+it.page:''}</span>`:'';
+  const listen=`<button type="button" class="mm-link" data-play>${SPK} Écouter</button>`;
+  const audioBtn=document.createElement('button');
+  audioBtn.textContent='Arrêter';audioBtn.id='mm-stop';audioBtn.hidden=true;
+  document.body.append(audioBtn);
+  let speaking=null;
+  function stop(){
+    if(speaking)try{speechSynthesis.cancel()}catch{}
+    speaking=null;audioBtn.hidden=true;
+  }
+  audioBtn.onclick=stop;
+  function read(t){
+    stop();
+    const fallback=()=>toast('Aucune voix française locale disponible. Tu peux lire le texte à l’écran.');
+    try{
+      const voice=speechSynthesis.getVoices().find(v=>v.localService&&/^fr([-_]|$)/i.test(v.lang));
+      if(!voice)return fallback();
+      const s=new SpeechSynthesisUtterance(speakable(t));s.lang=voice.lang;s.voice=voice;s.rate=.9;
+      speaking=s;audioBtn.hidden=false;
+      s.onend=()=>{if(speaking===s)stop()};
+      s.onerror=()=>{if(speaking===s){stop();fallback()}};
+      speechSynthesis.speak(s);
+    }catch{stop();fallback()}
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  window.addEventListener('pagehide',stop);
+  const familyBox=$('family');
+  const title=features.parents?'Espace Parents':'Espace adulte';
+  $('nav-adulte').innerHTML=LOCK+title;
+  $('chip-av').setAttribute('aria-hidden','true');
+  $('gate').querySelector('h2').textContent=title;
+  $('adult').querySelector('h2').textContent=title;
+  $('lock').textContent='Quitter';
+  $('gate-fb').setAttribute('role','alert');
+  const homeNav=$('nav-accueil');
+  if(features.manual)homeNav.insertAdjacentHTML('afterend','<a id="nav-manuel" href="#manuel">Mon manuel</a>');
+  const nav=homeNav.parentNode;
+  if(features.android){
+    nav.insertAdjacentHTML('beforeend','<a id="nav-android" href="#android">Application Android</a>');
+    document.querySelector('footer a[href="#collections"]').insertAdjacentHTML('afterend',' · <a href="#android">Application Android</a>');
+  }
+  const opts=l=>`<option value="">Année</option>`+LEVELS.map(x=>`<option value="${x.id}" ${l===x.id?'selected':''}>${esc(x.name)} · ${esc(x.short)} ${esc(x.edition||'')}</option>`).join('');
+  let chosen=null,stage='ask',simple=true;
+  function resetFamily(start){
+    stop();chosen=null;simple=start&&features.parents;stage='ask';familyBox.replaceChildren();
+    $('adult').classList.remove('mm-simple');
+    if(start){for(const id of ['kidpick','tab-suivi','tab-regles','tab-classe','tab-reglages'])$(id).replaceChildren()}
+  }
+  const kidBtn=p=>`<button data-k="${esc(p.id)}" class="mm-kid" aria-pressed="${p.id===chosen}"><span class="av" style="${avStyle(p)}">${avTxt(p)}</span>${esc(p.name)}</button>`;
+  function family(){
+    $('adult').classList.toggle('mm-simple',simple);
+    if(!simple){
+      familyBox.innerHTML=features.parents?'<button class="mm-link" data-do="simple">← Activité en famille</button>':'';
+      return false;
+    }
+    const p=profiles.length===1?profiles[0]:profiles.find(k=>k.id===chosen);
+    if(p){chosen=p.id;adultKid=p.id}
+    const settings='<button class="mm-link" data-do="settings">Réglages</button>';
+    const create='<a href="#profils">Créer un profil</a>';
+    if(!p&&chosen!=='demo'){
+      familyBox.innerHTML=`<article class="mm-family">${profiles.length?`<h2>Avec qui voulez-vous jouer ?</h2><div class="mm-choose">${profiles.map(kidBtn).join('')}</div>`:`<h2>Un moment en famille</h2><p>Lisez une petite question à votre enfant, puis découvrez ensemble la réponse.</p><button data-do="demo">Essayer un exemple</button> ${create}`}</article>${settings}`;
+      return true;
+    }
+    const lv=p&&LEVELS.find(l=>l.id===p.level), items=lv?all(lv):[];
+    const history=(p?PK(p.id).hist||[]:[]).filter(h=>h.lv===lv?.id&&h.n>0&&h.sc>=0&&h.sc<=h.n&&items.some(x=>x.it.key===h.key));
+    const valid=items.filter(x=>!x.it.locked&&!seqLocked(lv,p).has(x.it.key)&&mmActivity(x.it,lv));
+    const recent=history.slice(0,6).filter((h,i,a)=>a.findIndex(v=>v.key===h.key)===i);
+    const match=h=>valid.find(x=>x.it.key===h.key);
+    const link=recent.filter(h=>h.sc/h.n<.7).map(match).find(Boolean)||history.map(match).find(Boolean);
+    const prefer={cp:'add:5',ce1:'add:999',ce2:'partage',cm1:'multdiv',cm2:'divis','6e':'diveu'};
+    const pick=link||valid.find(x=>x.it.gen===prefer[lv.id])||valid[0];
+    const act=mmActivity(pick?.it,lv), tag=mark(pick?.it,lv);
+    const switcher=profiles.length===2?`<div class="mm-choose" aria-label="Changer d’enfant">${profiles.map(kidBtn).join('')}</div>`:profiles.length>2?'<button class="mm-link" data-do="switch">Changer d’enfant</button>':'';
+    const head=`<div class="mm-fhead"><strong>${p?'Avec '+esc(p.name):'Exemple en famille'}</strong>${switcher}</div>`;
+    let body='',phrase='';
+    const go=(id,label,cls='')=>`<button class="${cls}" data-do="${id}">${label}</button>`;
+    if(stage==='progress'){
+      const lesson=h=>{const x=items.find(y=>y.it.key===h.key);return esc(x.it.title)+' '+mark(x.it,lv)};
+      const review=recent.find(h=>h.sc<h.n*.7),win=recent.find(h=>h.sc>0&&h!==review);
+      body=`<h2>Les progrès de ${esc(p.name)}</h2>${win?`<p>${win.sc} bonne${win.sc>1?'s':''} réponse${win.sc>1?'s':''} sur ${win.n} pour « ${lesson(win)} ».</p>`:''}${review?`<p>À revoir ensemble, « ${lesson(review)} » (${review.sc}/${review.n}).</p>`:''}${history.length?'':'<p>Aucune série terminée pour cette année sur cet appareil.</p>'}${go('ask','Retour au jeu')} ${LV(p.level)?go('report','Bilan détaillé','mm-link'):''}`;
+    }else if(stage==='done'){
+      body=`<h2>Bravo pour ce moment ensemble !</h2><p>Ce jeu en famille ne change pas les points des exercices.</p><a class="btnlink" href="#accueil">Terminer et quitter</a> ${act.error?go('prof','Le prof, c’est toi !','mm-link'):''} ${!p?create:''}`;
+    }else{
+      const states={
+        ask:[act.question,act.before,'answer','Voir la réponse','À dire à l’enfant'],
+        answer:[act.answer,act.after||act.before,'done','Terminer','La réponse'],
+        more:[act.more,mmCaps([14,2]),'solution','Voir la réponse','Pour aller plus loin'],
+        solution:[act.solution,mmCaps([4,4,4,4]),'done','Terminer','La réponse'],
+        prof:[act.error,act.before,'truth','Vérifier','Faites exprès de vous tromper'],
+        truth:[act.truth,act.after||act.before,'done','Terminer','Le prof, c’est toi !']
+      };
+      const [line,pic,to,label,heading]=states[stage];phrase=line;
+      body=`<div class="mm-row">${tag}<small>${link?'Pour reprendre la leçon':'Activité découverte'}</small></div>
+        <div class="mm-row"><b class="mm-label">${heading}</b>${listen}</div>
+        <h2>${esc(line)}</h2>${pic||''}<div class="mm-actions">${go(to,label)}${stage==='answer'&&act.more?go('more',act.more,'mm-link'):''}</div>
+        ${stage==='answer'&&act.help?`<p>Si besoin, demandez « ${esc(act.help)} »</p>`:''}`;
+    }
+    familyBox.innerHTML=head+`<article class="mm-family" aria-live="polite">${body}</article><div class="mm-row">${p&&stage!=='progress'?go('progress','Voir les progrès','mm-link'):''}${settings}</div>`;
+    familyBox.querySelector('[data-play]')?.addEventListener('click',()=>read(phrase));
+    return true;
+  }
+  familyBox.onclick=e=>{
+    const b=e.target.closest('button');if(!b||!adultOpen||b.hasAttribute('data-play'))return;
+    stop();
+    const d=b.dataset.do;
+    if(b.dataset.k){chosen=b.dataset.k;stage='ask'}
+    else if(d==='demo'){chosen='demo';stage='ask'}
+    else if(d==='switch'){chosen=null;stage='ask'}
+    else if(d==='simple'){chosen=adultKid;simple=true;stage='ask'}
+    else if(d==='settings'||d==='report'){simple=false;adultTab=d==='report'?'suivi':profiles.length?'regles':'reglages'}
+    else stage=d;
+    renderAdult();
+    const el=familyBox.querySelector('h2');if(el){el.tabIndex=-1;el.focus({preventScroll:true})}
+  };
+  let lastLevel='',previous='',scrollY=0,lastKid=null,search=null,layout='path';
+  function enter(v){
+    stop();
+    document.body.dataset.view=v;
+    if(!kid())$('chip-name').textContent='Mes profils';
+    for(const n of ['manuel','android']){
+      const a=$('nav-'+n);if(a){if(v===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+    }
+    if(lastKid!==cur){search=null;lastLevel=curLevel&&v==='level'?curLevel.id:'';lastKid=cur}
+    if(v===previous && curView==='lesson')requestAnimationFrame(()=>{if(curView===v)window.scrollTo(0,scrollY)});
+  }
+  // Le dessin utilise le numéro saisi, jamais une page supposée.
+  const signature=`Une page, un clic, <span>la leçon continue.</span>`;
+  const bookIcon=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q6 2 2 4v15q5-2 10 1 5-3 10-1V4q-4-2-10 2v14"/></svg>`;
+  const printArt=`<svg class="mm-print-art" viewBox="0 0 320 210" aria-hidden="true">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M45 115C-2 102 29 44 74 66c62 30 157 23 173-14 15-35-27-31-23-8 6 36 85 11 77 63" stroke="#719af0" stroke-width="2.4" stroke-dasharray="5 7"/>
+      <path d="M28 66l-10-6m19-8-4-12m19 5 5-10M278 135l17 5m-24 8 10 13" stroke="#f6af0b" stroke-width="4"/>
+      <g transform="rotate(-9 156 112)">
+        <path d="M41 63q54-18 105 3 55-20 112-3v118q-61-18-112 0-51-18-105-3Z" fill="#163480" stroke="#102c78" stroke-width="7"/>
+        <path d="M44 55q52-18 102 4 54-22 109-4v117q-57-17-109 0-49-20-102-3Z" fill="#d2e3ff" stroke="#3873de" stroke-width="3"/>
+        <path d="M51 47q44-15 95 9 44-25 102-8v113q-54-16-102 8-45-24-95-11Z" fill="#fffdf7" stroke="#1942a4" stroke-width="3"/>
+        <path d="M146 56v112" stroke="#96aed7" stroke-width="3"/><path d="M66 51v97" stroke="#fa9a9f" stroke-width="1.7"/>
+        <path d="M75 66q28-3 54 7M75 83q28-3 54 7M75 100q28-3 54 7M75 117q28-3 54 7M75 134q28-3 54 7" stroke="#aac4f0" stroke-width="3"/>
+        <path d="M73 87q24-2 44 5" stroke="#ffe54c" stroke-width="11"/><path d="M75 87q22-2 40 4" stroke="#3558ae" stroke-width="2.4"/>
+        <path d="M206 42q11-1 22 1v42l-12-9-10 8z" stroke="#c99000" stroke-width="1.6" fill="#ffe346"/>
+        <text data-art-page x="196" y="126" text-anchor="middle" fill="#193da2" font-family="Caveat, cursive" font-weight="700" font-size="46">?</text>
+        <path d="M174 134q20-6 44-4" stroke="#f7be1b" stroke-width="4"/>
+      </g>
+      <path d="m222 134 14 55 10-16 15 18 10-9-15-17 20-6Z" fill="#fff" stroke="#132662" stroke-width="4"/>
+      <path d="M221 123v-10m-9 13-9-8m6 18-13 3" stroke="#ed5466" stroke-width="3.6"/>
+    </g></svg>`;
+  function paperHome(hero,k){
+    if(!features.manual){hero.replaceChildren();return}
+    const selected=k?.level||lastLevel||'';
+    const sample=LEVELS.find(l=>l.id==='cm1'&&!l.edition);
+    const demo=!k&&sample&&all(sample).some(x=>x.it.key==='cm1:1:2'&&x.it.page===40&&!x.it.locked);
+    hero.innerHTML=`<section class="mm-print" aria-label="J’ai mon manuel">
+      <div class="mm-print-text"><div class="mm-ribbon">${bookIcon} J’ai mon manuel</div>
+      <h1>${signature}</h1>
+      <p>Choisis ton année et saisis la page de ton livre pour retrouver ta leçon et ses exercices.</p>
+      <form id="quick-book" novalidate>
+        <label>Mon année<select aria-label="Année du manuel">${opts(selected)}</select></label>
+        <label>Page<input type="text" aria-label="Page du manuel" inputmode="numeric" placeholder="Ex. 40" maxlength="4" autocomplete="off"></label>
+        <button type="submit">Ouvrir ma leçon <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="mm-print-links"><a href="#manuel" id="by-title">Chercher par titre</a>${demo?'<button id="mm-example" type="button">Essayer avec le CM1, page 40 <span aria-hidden="true">→</span></button>':''}</div>
+      <div class="mm-issue" role="status"></div></div>
+      <div class="mm-print-drawing">${printArt}</div></section>`;
+    const f=$('quick-book'),year=f.querySelector('select'),page=f.querySelector('input'),issue=hero.querySelector('.mm-issue');
+    function previewPage(){
+      issue.textContent='';
+      const num=page.value.trim();
+      const svgLabel=hero.querySelector('[data-art-page]');
+      svgLabel.textContent=/^[1-9]\d{0,3}$/.test(num)?num:'?';
+      svgLabel.setAttribute('font-size',num.length>3?31:42);
+    }
+    const follow=(id,p)=>{
+      search={year:id,page:p,title:'',run:true,openOnce:true};
+      location.hash='manuel';
+    };
+    year.onchange=()=>{
+      const lv=LEVELS.find(l=>l.id===year.value);
+      if(lv&&!all(lv).some(x=>x.it.page)){
+        page.disabled=true;page.value='';f.querySelector('button').textContent='Chercher par titre';
+        issue.textContent='Ce manuel se consulte par titre ou par unité.';
+      }else{
+        page.disabled=false;f.querySelector('button').innerHTML='Ouvrir ma leçon <span aria-hidden="true">→</span>';previewPage();
+      }
+    };
+    year.onchange();page.oninput=previewPage;
+    f.onsubmit=e=>{
+      e.preventDefault();const p=page.value.trim();
+      if(!year.value){issue.textContent='Choisis ton année pour retrouver la bonne édition.';year.focus();return}
+      if(page.disabled){$('by-title').click();return}
+      if(!/^[1-9]\d{0,3}$/.test(p)){issue.textContent='Indique un numéro de page entier, supérieur à zéro.';page.focus();return}
+      follow(year.value,p);
+    };
+    $('by-title').onclick=()=>{search={year:year.value,page:'',title:'',titleFocus:true}};
+    if(demo)$('mm-example').onclick=()=>follow('cm1','40');
+  }
+
+  function home(k){
+    const hero=$('mm-hero');
+    $('hello').innerHTML=k?`Bonjour ${esc(k.name)} !`:'Quelle leçon veux-tu <span>travailler ?</span>';
+    $('hello').nextElementSibling.textContent=features.manual?'Choisis ton année ou retrouve la page de ton manuel.':'Choisis ton année pour commencer.';
+    paperHome(hero,k);
+    $('hello').nextElementSibling.hidden=features.manual;
+    if(features.manual){
+      const wrap=hero.parentNode;
+      wrap.insertBefore(hero,$('hello'));
+      wrap.insertBefore($('mystrip'),$('hello'));
+    }
+    if(features.design)$('covers').innerHTML=LEVELS.map(l=>{
+      const locked=k&&ctrl(k).lock&&l.id!==k.level,src=l.image||BOOKS[l.id],total=lessonCount(l);
+      const stars=k?starsOf(l,P()):0;
+      return `<button type="button" class="mm-cover ${locked?'locked':''}" data-lv="${l.id}" style="--c:${l.color}" aria-disabled="${!!locked}">
+        ${src?`<img src="${src}" width="72" height="96" alt="">`:`<i>${esc(l.short)}</i>`}
+        <span><b>${esc(l.short)}</b><strong>${esc(l.name)}</strong><small>${locked?'Année verrouillée':esc(l.edition||l.units.length+' unités')+' · '+total+' étapes'}</small>${stars?`<small>${stars} étoiles</small>`:''}</span><em aria-hidden="true">${locked?LOCK:'→'}</em></button>`;
+    }).join('');
+    if(k){
+      let next=nextLesson(k);
+      const lv=LV(k.level);
+      if(next){
+        const valid=all(lv).filter(x=>!x.it.locked&&!seqLocked(lv,k).has(x.it.key));
+        next=P().hist.filter(h=>h.lv===lv.id).map(h=>valid.find(x=>x.it.key===h.key)).find(Boolean)||next;
+      }
+      $('mystrip').innerHTML=`<div class="ms-txt"><strong>${esc(lv?.name||'Mon année')}</strong><br>${next?esc(next.it.title):'Année indisponible. Tes résultats restent sur cet appareil.'}</div>${next?`<button id="strip-go">${P().hist.some(h=>h.lv===k.level)?'Reprendre':'Commencer'}</button>`:''}<a href="#moi">Mon espace</a><a href="#profils">Changer de profil</a>`;
+      if(next)$('strip-go').onclick=()=>openLesson(next.it,next.u,next.lv);
+    }
+    const stats=$('daily').nextElementSibling;
+    stats.hidden=!k||!P().hist.length&&!P().xp;
+    $('daily').parentNode.classList.toggle('mm-single',stats.hidden);
+    $('mm-app').innerHTML=`<p class="mm-save">${k?'Tes résultats restent sur cet appareil.':'Tu peux essayer sans profil. Tes résultats ne seront pas enregistrés.'}</p>`+(features.android?`<div class="mm-promo"><span>Micro Math sur ton téléphone</span><a href="#android">Application Android →</a></div>`:'');
+    if(features.android&&isAndroid())download($('mm-app').lastElementChild,true);
+  }
+  function path(){
+    const view=$('mm-view');
+    view.innerHTML=features.list?'<button data-layout="path">Mon chemin</button><button data-layout="list">Liste des leçons</button>':'';
+    const refresh=()=>{
+      $('lv-units').classList.toggle('mm-list',layout==='list');
+      view.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===layout)));
+    };
+    view.onclick=e=>{if(e.target.dataset.layout){layout=e.target.dataset.layout;refresh()}};
+    $('lv-units').querySelectorAll('.node').forEach(b=>{
+      const note=document.createElement('small');note.className='mm-state';
+      note.textContent=b.classList.contains('lockd')?'Verrouillée':b.classList.contains('done')?'✓ Terminée':'○ Disponible';
+      b.parentElement.querySelector('.lab').append(note);
+    });
+    refresh();
+  }
+  function unavailableView(){
+    $('book-form').innerHTML='<h2>Cette année est indisponible.</h2><p>Les résultats déjà enregistrés sont conservés.</p><a class="btnlink" href="#accueil">Retour à l’accueil</a>';
+    show('manuel');
+  }
+  const clean=t=>String(t).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[\s’'-]+/g,' ').trim();
+  function book(){
+    show('manuel');
+    const box=$('book-form'),s=search||{year:kid()?.level||lastLevel||''};
+    const direct=!!s.openOnce;s.openOnce=false;
+    box.innerHTML=`<div class="mm-print-heading"><span class="mm-ribbon">${bookIcon} Mon manuel</span>
+      <h2>${signature}</h2></div><p>Choisis ton année, puis saisis la page ou quelques mots du titre.</p>
+      <form class="mm-book" id="mm-find" novalidate>
+        <label>Année<select id="mm-year">${opts(s.year)}</select></label>
+        <label>Page<input id="mm-page" maxlength="4" inputmode="numeric" placeholder="40" value="${esc(s.page||'')}"></label>
+        <label>Titre ou unité<input id="mm-key" placeholder="Les multiples…" value="${esc(s.title||'')}"></label>
+        <button>Rechercher</button>
+      </form><div id="mm-found" aria-live="polite"></div>`;
+    const year=$('mm-year'),page=$('mm-page'),title=$('mm-key'),out=$('mm-found');
+    function suggest(){
+      const l=LV(year.value);page.disabled=!!l&&!all(l).some(x=>x.it.page);
+      if(page.disabled){page.value='';out.textContent='Recherche par titre ou par unité pour cette année.'}
+    }
+    function run(e,openNow=false,live=false){
+      e?.preventDefault();
+      const p=page.value.trim(),t=clean(title.value),l=LV(year.value);
+      search={year:year.value,page:p,title:title.value,run:true};
+      if(!l||hiddenBook(l.id)){if(live)return;out.textContent='Choisis d’abord une année.';return}
+      if(kid()&&ctrl(kid()).lock&&l.id!==kid().level){out.textContent='Cette année est verrouillée par un adulte.';return}
+      lastLevel=l.id;
+      if(p&&!/^[1-9]\d{0,3}$/.test(p)){out.textContent='Indique un numéro de page entier, supérieur à zéro.';return}
+      if(!p&&!t){if(live){out.replaceChildren();return}out.textContent='Écris une page, un titre ou le nom d’une unité.';return}
+      const matches=all(l).filter(({it,u})=>p?mmPrintPages(l,it).includes(Number(p)):clean(it.title).includes(t)||clean('unité '+u.u)===t||clean(u.u)===t);
+      if(!matches.length){if(live&&p){out.replaceChildren();return}out.textContent=p?'Je ne trouve pas cette page. Cherche le titre de ta leçon.':'Aucun titre trouvé. Essaie un autre mot.';return}
+      const locks=seqLocked(l,kid());
+      const display=it=>p&&it.page!==Number(p)?{...it,page:Number(p)}:it;
+      out.innerHTML=(matches.length>1?'<p>Plusieurs leçons correspondent. Choisis la tienne.</p>':'')+matches.map(({it,u},i)=>{
+        const locked=it.locked||locks.has(it.key);
+        return `<button type="button" class="mm-result" data-result="${i}" ${locked?'disabled':''}>${mark(display(it),l)}<span>${esc(it.title)}<small>${u.custom?'Leçon ajoutée':'Unité '+esc(u.u)}${locked?' · Verrouillée':''}</small></span>${locked?LOCK:'→'}</button>`;
+      }).join('');
+      const choose=x=>{
+        if(curView!=='manuel'||!x)return;
+        openLesson(display(x.it),x.u,l);
+      };
+      out.onclick=ev=>{const b=ev.target.closest('[data-result]');if(b&&!b.disabled)choose(matches[b.dataset.result])};
+      if(openNow&&matches.length===1&&!matches[0].it.locked&&!locks.has(matches[0].it.key))choose(matches[0]);
+    }
+    const refresh=()=>run(null,false,true);
+    year.onchange=()=>{out.replaceChildren();suggest();search=null;if(page.value||title.value)refresh()};
+    page.oninput=()=>{title.value='';refresh()};
+    title.oninput=()=>{page.value='';refresh()};
+    $('mm-find').onsubmit=e=>run(e,true);
+    suggest();if(s.run)run(null,direct);if(s.titleFocus){s.titleFocus=false;title.focus()}
+  }
+  let lessonMark='';
+  function beforeLesson(it,l){
+    handlers.delete($('lesson-box'));
+    previous=curView;scrollY=window.scrollY;lessonMark=mark(it,l);
+    $('back').textContent=previous==='manuel'?'← Retour à la recherche':previous==='accueil'?'← Accueil':'← Retour au chemin';
+  }
+  function lesson(box,it,l){
+    const kicker=box.querySelector('.kicker');
+    if(kicker){const label=kicker.textContent.split(' · ').slice(1).filter(t=>!t.startsWith('Manuel p.')).join(' · ');
+      kicker.innerHTML=lessonMark+' '+esc(label)}
+  }
+  const handlers=new WeakMap();
+  function help(box,q,it,l){
+    if(!features.yanis)return;
+    const detail=mmMath(q.mm,l.id==='cp');
+    const hint=detail?.hint || String(it.retiens||'').split('\n').find(t=>t.trim()&&!/^exemple/i.test(t))||'Relis doucement la question.';
+    const node=document.createElement('div');node.className='mm-yanis';
+    const fb=box.querySelector('.fb');fb.before(node);
+    const top=box.querySelector('.kicker');if(top)top.innerHTML=lessonMark+' '+esc(top.textContent.split(' · ').filter(t=>!t.startsWith('Manuel p.')&&t!==l.short).join(' · '));
+    node.innerHTML=`<button class="mm-link" aria-expanded="false"><i>?</i>${detail?'Un indice avec Yanis':'Revoir la règle'}</button><div hidden><p>${esc(hint)}</p>${listen}</div>`;
+    node.querySelector('button').onclick=e=>{
+      stop();const d=node.querySelector('div');d.hidden=!d.hidden;e.currentTarget.setAttribute('aria-expanded',!d.hidden);
+    };
+    node.querySelector('[data-play]').onclick=()=>read(hint);
+    handlers.set(box,ok=>{
+      if(!detail){node.remove();return}
+      fb.after(node);
+      node.innerHTML=`<div><div class="mm-row"><b>Yanis t’explique</b>${listen}</div><p>${esc(detail.why)}</p>${detail.pic}</div>`;
+      node.querySelector('[data-play]').onclick=()=>read(detail.why);
+      if(ok)return;
+      node.insertAdjacentHTML('beforeend','<button class="mm-link" data-try>Refaire un exemple sans points</button>');
+      node.querySelector('[data-try]').onclick=()=>{
+        stop();let retry;
+        if(q.mm.kind==='multiple'){
+          const {a,n}=q.mm,target=n%a?n+a-n%a:n+1;
+          retry=mcq(`${target} est-il un multiple de ${a} ?`,target%a?'Non':'Oui',['Oui','Non'],{mm:{...q.mm,n:target}});
+        }else{
+          for(let i=0;i<60;i++){retry=mmQuestion(it.gen);if(retry.q!==q.q&&retry.mm?.kind===q.mm.kind)break}
+        }
+        const sub=document.createElement('div');sub.className='mm-practice';
+        node.querySelector('[data-try]').replaceWith(sub);
+        sub.innerHTML='<b>Entraînement sans points</b>'+qHtml(retry);
+        qWidget(retry,sub,()=>{
+          const d=mmMath(retry.mm);
+          if(d)sub.insertAdjacentHTML('beforeend',`<p>${esc(d.why)}</p>${d.pic}`);
+        });
+      };
+    });
+  }
+  function answer(box,ok){stop();const f=handlers.get(box);handlers.delete(box);if(f)f(ok)}
+  const daily=mmQuestion;
+  const isAndroid=()=>/Android/i.test(navigator.userAgent);
+  const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+  const publicPage='https://micromath.ma/#android';
+  async function download(el,mini=false){
+    const r=mmRelease;
+    if(!r.enabled||isIOS())return;
+    if(!/^https:\/\/micromath\.ma\/applications\/micro-math-[0-9]+(?:\.[0-9]+){1,3}\.apk$/.test(r.url)||!r.url.endsWith('-'+r.version+'.apk')||!Number.isSafeInteger(r.bytes)||r.bytes<1||!r.approved||!/^[a-f0-9]{64}$/.test(r.sha256)||!r.appId||!r.android)return;
+    try{
+      const meta=await fetch(r.url,{method:'HEAD',redirect:'error',cache:'no-store',credentials:'omit'});
+      if(!meta.ok||Number(meta.headers.get('content-length'))!==r.bytes||meta.headers.get('content-type')?.split(';')[0]!=='application/vnd.android.package-archive'||!/^attachment/i.test(meta.headers.get('content-disposition')||''))throw Error();
+      const link=`<a class="btnlink" download href="${r.url}">Télécharger l’application Android</a>`;
+      if(mini){el.innerHTML=link+' <a href="#android">Comment installer ?</a>';return}
+      el.innerHTML=`<p>Fichier APK · Version ${esc(r.version)} · ${r.bytes.toLocaleString('fr-FR')} octets · ${esc(r.android)}</p>`;
+      if(isAndroid()){el.insertAdjacentHTML('afterbegin',link);return}
+      const qr=qrcode(0,'M');qr.addData(publicPage);qr.make();
+      el.insertAdjacentHTML('beforeend',`<div class="mm-qr">${qr.createSvgTag(5,20)}</div><p>Scanne ce code avec ton téléphone Android</p><a href="${publicPage}">${publicPage}</a>`);
+    }catch{if(!mini)el.textContent='Le fichier est momentanément indisponible. Tu peux continuer les exercices sur le site.'}
+  }
+  function android(){
+    const box=$('app-detail');
+    box.innerHTML=`<article class="mm-family"><p class="mm-label">Application Android</p><h2>Micro Math sur ton téléphone</h2><p>Retrouve Micro Math sur ta tablette ou ton téléphone Android.</p><div id="mm-release" role="status">${isIOS()?'Le fichier APK est réservé aux appareils Android. ':''}Le téléchargement sera bientôt disponible.</div>
+      <a class="btnlink" href="#accueil">Continuer sur le site</a><details><summary>Comment installer l’application ?</summary><ol><li>Demande l’aide d’un adulte.</li><li>Télécharge le fichier depuis micromath.ma lorsqu’il sera disponible.</li><li>Ouvre le fichier et confirme l’installation sur Android si tu reconnais l’application.</li></ol><p>Le téléphone peut demander une autorisation pour cette source. En cas d’avertissement, arrête-toi et demande à un adulte.</p></details></article>`;
+    show('android');download($('mm-release'));
+  }
+  return {enter,home,path,book,android,missing:unavailableView,resetFamily,family,stop,read,beforeLesson,lesson,help,answer,daily,
+    get lastLevel(){return lastLevel},set lastLevel(id){lastLevel=id}};
+})();
+
 function route(){
   const h = location.hash.slice(1);
   renderChip();
-  if (h !== 'adulte') adultOpen = false;
+  if (h !== 'adulte'){adultOpen=false; V.resetFamily(true);}
+  if(h==='android' && features.android){V.android();return;}
+  if(h==='manuel' && features.manual && !blockReason(kid())){V.book();return;}
+  if(hiddenBook(h)){V.missing();return;}
   if (h === 'adulte'){ renderAdult(); show('adulte'); return; }
-  if (h === 'moi'){ renderMoi(); show('moi'); return; }
+  if (h === 'moi'){ if(kid()&&!LV(kid().level)){V.missing();return;}renderMoi(); show('moi'); return; }
   if (h.startsWith('verifier')){ renderVerif(h.split('?')[1]); show('verifier'); return; }
   if (h === 'collections'){ renderCollections(); show('collections'); return; }
   if (h === 'guides' || h === 'reference'){ renderRef(); show('reference'); return; }
-  if (h === 'profils' || (!kid() && !profiles.length && h !== 'accueil' && !LV(h))){ renderKids(); show('profils'); if (!profiles.length) $('newkid').classList.remove('hide'); return; }
+  if(h==='profils'){renderKids();show('profils');$('newkid').classList.add('hide');return;}
   const k = kid();
   if (k && blockReason(k)){ showPause(); return; }
-  if (LV(h)){ if (k && ctrl(k).lock && k.level !== h){ toast('Cette année est verrouillée par un adulte.'); location.hash = k.level; return; } renderLevel(h); show('level'); return; }
+  if (LV(h)){ if (k && ctrl(k).lock && k.level !== h){ toast('Cette année est verrouillée par un adulte.'); location.hash = k.level; return; } renderLevel(h); show('level'); V.path(); return; }
   renderHome(); show('accueil');
 }
 window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
@@ -4504,7 +5265,7 @@ route();
 $('tr-msg').textContent = 'Ajoute une photo pour activer la transcription.';
 
 (async () => {
-  const c = window.claude; if (!c?.use){ $('tr-msg').textContent = 'Transcription automatique indisponible ici : recopie le texte.'; return; }
+  const c = null; if (!c?.use){ $('tr-msg').textContent = 'Transcription automatique indisponible ici : recopie le texte.'; return; }
   c.use('sample').then(s => { sampleFn = s; if (!s) $('tr-msg').textContent = 'Transcription automatique indisponible ici : recopie le texte.'; else if (photo) $('transcribe').disabled = false; }).catch(() => {});
   try {
     const [d, u] = await Promise.all([c.use('db'), c.use('user')]);

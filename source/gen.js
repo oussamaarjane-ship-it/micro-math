@@ -176,7 +176,7 @@ const GEN = {
     let a = R(0, N), b;
     if (Math.random() < .2) b = a; else if (N > 100) { const d = Math.pow(10, R(0, String(N).length - 2)); b = Math.max(0, a + pick([-1, 1]) * R(1, 9) * d); } else do b = R(0, N); while (b === a);
     if (N <= 10) { a = Math.max(a, N === 10 ? 0 : 1); b = Math.max(b, N === 10 ? 0 : 1); }
-    return mcq(`Compare : ${fmt(a)} … ${fmt(b)}`, a < b ? '<' : a > b ? '>' : '=', ['<', '>', '=']);
+    return {...mcq(`Compare : ${fmt(a)} … ${fmt(b)}`, a < b ? '<' : a > b ? '>' : '=', ['<', '>', '=']),mm:{kind:'cmp',a,b}};
   },
   pos() {
     const w = pick(['sur', 'sous', 'à gauche de', 'à droite de']);
@@ -188,14 +188,14 @@ const GEN = {
     const N = parseInt(arg), mode = arg.replace(/\d/g, ''); let a, b, t = 0;
     do { if (N <= 10) { a = R(0, N); b = R(0, N - a); } else { a = R(Math.floor(N / 10), N); b = R(1, N - a > 0 ? N - a : 1); if (N >= 1000) { a = R(N / 10, N * .6 | 0); b = R(N / 10, N * .35 | 0); } }
       const carry = (a % 10) + (b % 10) >= 10; t++; if (mode === 'n' && carry) continue; if (mode === 'r' && !carry) continue; break; } while (t < 50);
-    if (N <= 10 && Math.random() < .4) return free(`${a + b} = ${a} + ?`, b);
-    return free(`${fmt(a)} + ${fmt(b)} = ?`, fmt(a + b));
+    if (N <= 10 && Math.random() < .4) return free(`${a + b} = ${a} + ?`, b,{mm:{kind:'hole',a,total:a+b}});
+    return {...free(`${fmt(a)} + ${fmt(b)} = ?`, fmt(a + b)),mm:{kind:'add',a,b}};
   },
   sub(arg) {
     const N = parseInt(arg), mode = arg.replace(/\d/g, ''); let a, b, t = 0;
     do { a = R(N <= 10 ? 1 : Math.floor(N / 10), N); b = R(N <= 10 ? 0 : 1, a); const borrow = (a % 10) < (b % 10); t++; if (mode === 'n' && borrow) continue; if (!mode && N > 100 && !borrow && t < 20) continue; break; } while (t < 60);
-    if (N <= 10) return pick([free(`${a} − ${b} = ?`, a - b), free(`J'ai ${a} billes, j'en donne ${b}. Combien m'en reste-t-il ?`, a - b)]);
-    return free(`${fmt(a)} − ${fmt(b)} = ?`, fmt(a - b));
+    if (N <= 10) return pick([free(`${a} − ${b} = ?`, a - b,{mm:{kind:'sub',a,b}}), free(`J'ai ${a} billes, j'en donne ${b}. Combien m'en reste-t-il ?`, a - b,{mm:{kind:'sub',a,b}})]);
+    return {...free(`${fmt(a)} − ${fmt(b)} = ?`, fmt(a - b)),mm:{kind:'sub',a,b}};
   },
   long() {
     const names = shuf(['rouge', 'bleu', 'vert']); const L = shuf([160, 210, 260]);
@@ -401,7 +401,7 @@ const GEN = {
   },
   multdiv() {
     const a = R(2, 9), k = R(2, 12);
-    return pick([() => mcq(`${a * k} est-il un multiple de ${a} ?`, 'Oui', ['Oui', 'Non']), () => { const n = a * k + R(1, a - 1); return mcq(`${n} est-il un multiple de ${a} ?`, 'Non', ['Oui', 'Non']); }, () => free(`Quel est le ${k}e multiple de ${a} (en commençant par ${a} × 1) ?`, a * k), () => { const p = pick([[12, 18, 6], [20, 8, 4], [24, 36, 12], [15, 25, 5], [14, 21, 7], [16, 40, 8]]); return free(`Quel est le plus grand diviseur commun de ${p[0]} et ${p[1]} ?`, p[2]); }, () => { const n = pick([12, 18, 20, 16, 15]); const d = []; for (let i = 1; i <= n; i++) if (n % i === 0) d.push(i); return free(`Combien ${n} a-t-il de diviseurs ?`, d.length); }])();
+    return pick([() => mcq(`${a * k} est-il un multiple de ${a} ?`, 'Oui', ['Oui', 'Non'], {mm:{kind:'multiple',n:a*k,a}}), () => { const n = a * k + R(1, a - 1); return mcq(`${n} est-il un multiple de ${a} ?`, 'Non', ['Oui', 'Non'], {mm:{kind:'multiple',n,a}}); }, () => free(`Quel est le ${k}e multiple de ${a} (en commençant par ${a} × 1) ?`, a * k,{mm:{kind:'rank',a,k}}), () => { const p = pick([[12, 18, 6], [20, 8, 4], [24, 36, 12], [15, 25, 5], [14, 21, 7], [16, 40, 8]]); return free(`Quel est le plus grand diviseur commun de ${p[0]} et ${p[1]} ?`, p[2],{mm:{kind:'gcd',a:p[0],b:p[1]}}); }, () => { const n = pick([12, 18, 20, 16, 15]); const d = []; for (let i = 1; i <= n; i++) if (n % i === 0) d.push(i); return free(`Combien ${n} a-t-il de diviseurs ?`, d.length,{mm:{kind:'div',n}}); }])();
   },
   dec() {
     const n = R(1, 99) + R(1, 99) / 100;
@@ -428,7 +428,7 @@ const GEN = {
   },
   solfaces() { const q = pick([['Combien de faces a un cube ?', 6], ['Combien d\'arêtes a un cube ?', 12], ['Combien de sommets a un parallélépipède rectangle ?', 8], ['Combien de faces a un parallélépipède rectangle ?', 6], ['Combien d\'arêtes a un parallélépipède rectangle ?', 12]]); return free(q[0], q[1], {svg: solidSvg(q[0].includes('cube') ? 'cube' : 'pavé')}); },
   echelle() { const e = pick([10, 20, 50, 100]), d = R(2, 12); return Math.random() < .6 ? free(`Sur un plan, 1 cm représente ${e} m. Quelle distance réelle représentent ${d} cm (en m) ?`, d * e, {unit: 'm'}) : free(`Sur un plan, 1 cm représente ${e} m. Une distance réelle de ${d * e} m mesure combien de cm sur le plan ?`, d, {unit: 'cm'}); },
-  divis() { const d = pick([2, 3, 4, 5, 6, 9]); const yes = Math.random() < .5; let n; do n = R(100, 9999); while ((n % d === 0) !== yes); return mcq(`${fmt(n)} est-il divisible par ${d} ?`, yes ? 'Oui' : 'Non', ['Oui', 'Non']); },
+  divis() { const d = pick([2, 3, 4, 5, 6, 9]); const yes = Math.random() < .5; let n; do n = R(100, 9999); while ((n % d === 0) !== yes); return mcq(`${fmt(n)} est-il divisible par ${d} ?`, yes ? 'Oui' : 'Non', ['Oui', 'Non'],{mm:{kind:'divis',n,a:d}}); },
   airepoly(L) {
     const b = R(2, 15) * 2, h = R(2, 12), B = b + R(2, 10);
     const T = [() => free(`Aire d'un triangle de base ${b} cm et de hauteur ${h} cm (en cm²) ?`, b * h / 2, {unit: 'cm²'}), () => free(`Aire d'un losange de diagonales ${b} cm et ${h * 2} cm (en cm²) ?`, b * h, {unit: 'cm²'})];
@@ -436,7 +436,7 @@ const GEN = {
     return pick(T)();
   },
   puiss() { const n = R(2, 12), m = R(2, 6); return pick([() => free(`${n}² = ?`, n * n), () => free(`${m}³ = ?`, m ** 3), () => free(`Quel nombre a pour carré ${n * n} ?`, n), () => free(`Volume d'un cube d'arête ${m} cm (en cm³) ?`, m ** 3, {unit: 'cm³'})])(); },
-  moyenne() { const k = R(3, 5); let v; do v = Array.from({length: k}, () => R(5, 20)); while (v.reduce((a, b) => a + b) % k); const n = pick(NAMES); return free(`Les notes de ${n} sont ${v.join(' ; ')}. Quelle est sa moyenne ?`, v.reduce((a, b) => a + b) / k); },
+  moyenne() { const k = R(3, 5); let v; do v = Array.from({length: k}, () => R(5, 20)); while (v.reduce((a, b) => a + b) % k); const n = pick(NAMES); return free(`Les notes de ${n} sont ${v.join(' ; ')}. Quelle est sa moyenne ?`, v.reduce((a, b) => a + b) / k,{mm:{kind:'mean',v,k}}); },
   sexa() {
     const h1 = R(0, 3), m1 = R(10, 55), h2 = R(0, 2), m2 = R(10, 55); const add = Math.random() < .6;
     const t1 = h1 * 60 + m1, t2 = h2 * 60 + m2; const t = add ? t1 + t2 : Math.abs(t1 - t2);
@@ -449,7 +449,7 @@ const GEN = {
   fracops() { const r = Math.random(); if (r < .5) { const b = R(2, 6), d = pick([2, 3, 4, 5, 6].filter(x => x !== b)), a = R(1, b), c = R(1, d); const add = r < .3; const n = add ? a * d + c * b : a * d - c * b; if (!add && n < 0) return free(`${fr(c, d)} − ${fr(a, b)} = ?`, fr(-n, b * d)); return free(`${fr(a, b)} ${add ? '+' : '−'} ${fr(c, d)} = ?`, fr(n, b * d)); } return GEN.fracmul(); },
   vitesse() { const v = pick([40, 50, 60, 70, 80, 90, 100]), t = R(2, 5); return pick([() => free(`Une voiture parcourt ${v * t} km en ${t} h. Quelle est sa vitesse moyenne (en km/h) ?`, v, {unit: 'km/h'}), () => free(`Un car roule à ${v} km/h pendant ${t} h. Quelle distance parcourt-il (en km) ?`, v * t, {unit: 'km'}), () => free(`Un train roule à ${v} km/h. Combien d'heures lui faut-il pour ${v * t} km ?`, t, {unit: 'h'}), () => { const e = pick([1000, 5000, 10000]), d = R(2, 12); return free(`Sur une carte à l'échelle 1/${fmt(e * 10)}, 1 cm représente ${e / 10} m. Combien de mètres représentent ${d} cm ?`, d * e / 10, {unit: 'm'}); }])(); },
   airelat() { const h = R(3, 12); if (Math.random() < .5) { const a = R(2, 9), b = R(2, 9); return free(`Un prisme droit a une base rectangulaire de ${a} cm sur ${b} cm et une hauteur de ${h} cm. Quelle est son aire latérale (en cm²) ?`, 2 * (a + b) * h, {unit: 'cm²'}); } const r = R(1, 6); return free(`Un cylindre a un rayon de ${r} cm et une hauteur de ${h} cm. Quelle est son aire latérale (π = 3,14, en cm²) ?`, fmtD(2 * r * 3.14 * h, 2), {unit: 'cm²'}); },
-  premier() { const P = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]; if (Math.random() < .3) { const n = R(10, 90); return free(`Quel est le plus petit nombre premier plus grand que ${n} ?`, P.find(p => p > n)); } const n = R(2, 99); return mcq(`${n} est-il un nombre premier ?`, P.includes(n) ? 'Oui' : 'Non', ['Oui', 'Non']); },
+  premier() { const P = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]; if (Math.random() < .3) { const n = R(10, 90); return free(`Quel est le plus petit nombre premier plus grand que ${n} ?`, P.find(p => p > n),{mm:{kind:'nextprime',n,p:P.find(p => p > n)}}); } const n = R(2, 99); return mcq(`${n} est-il un nombre premier ?`, P.includes(n) ? 'Oui' : 'Non', ['Oui', 'Non'],{mm:{kind:'prime',n}}); },
   volume(L) {
     const a = R(2, 9), b = R(2, 8), c = R(2, 7);
     if (L === 1) return Math.random() < .5 ? free(`Volume d'un pavé droit de ${a} cm × ${b} cm × ${c} cm (en cm³) ?`, a * b * c, {unit: 'cm³'}) : free(`Volume d'un cube d'arête ${c} cm (en cm³) ?`, c ** 3, {unit: 'cm³'});
@@ -457,7 +457,7 @@ const GEN = {
   },
   interet() { const C = R(2, 20) * 1000, t = pick([2, 3, 4, 5, 6, 8, 10]); return Math.random() < .6 ? free(`Un capital de ${fmt(C)} DH est placé à ${t} % par an. Quel est l'intérêt annuel (en DH) ?`, fmt(C * t / 100), {unit: 'DH'}) : free(`Un capital de ${fmt(C)} DH rapporte ${fmt(C * t / 100)} DH en un an. Quel est le taux (en %) ?`, t, {unit: '%'}); },
   massevol() { if (Math.random() < .5) { const r = pick([[1, 'L\'eau'], [7.8, 'Le fer'], [2.7, 'L\'aluminium']]), v = R(2, 20); return free(`${r[1]} a une masse volumique de ${fmtD(r[0], 1)} g/cm³. Quelle est la masse de ${v} cm³ (en g) ?`, fmtD(r[0] * v, 1), {unit: 'g'}); } return GEN.echelle(); },
-  diveu() { const b = R(6, 25), q = R(8, 60), r = R(0, b - 1), a = b * q + r; return Math.random() < .5 ? free(`Division euclidienne de ${a} par ${b} : quel est le quotient ?`, q) : free(`Division euclidienne de ${a} par ${b} : quel est le reste ?`, r); },
+  diveu() { const b = R(6, 25), q = R(8, 60), r = R(0, b - 1), a = b * q + r; return Math.random() < .5 ? free(`Division euclidienne de ${a} par ${b} : quel est le quotient ?`, q,{mm:{kind:'quot',a,b,q,r}}) : free(`Division euclidienne de ${a} par ${b} : quel est le reste ?`, r,{mm:{kind:'rem',a,b,q,r}}); },
   quotapp() { const b = pick([3, 6, 7, 9]), a = R(10, 99); const p = Math.random() < .5 ? 1 : 2; const v = Math.floor(a / b * 10 ** p) / 10 ** p; return free(`Quotient de ${a} ÷ ${b} à ${p === 1 ? '0,1' : '0,01'} près par défaut ?`, fmtD(v, p)); },
   pctv() { return Math.random() < .5 ? GEN.pct() : GEN.vitesse(); }
 };
