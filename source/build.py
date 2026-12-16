@@ -1,7 +1,14 @@
-import pathlib, json, re
+import pathlib, json, re, hashlib
 d = pathlib.Path(__file__).parent
 root = d.parent
 s = (d/'shell.html').read_text()
+# Une nouvelle couverture doit être chargée même si le nom du fichier est conservé.
+def cover_version(match):
+    name = match.group(1)
+    digest = hashlib.sha256((root / name).read_bytes()).hexdigest()[:12]
+    return f'"{name}?v={digest}"'
+
+s = re.sub(r'"(couvertures/[a-z0-9-]+\.(?:jpg|jpeg|png|webp))"', cover_version, s)
 s = s.replace('/*FONTS*/', (root/'fonts'/'fonts.css').read_text())
 for k, f in [('DATA','data.js'),('QR','qrcode.js'),('GEN','gen.js'),('APP','app.js'),('PLUS','plus.js')]:
     s = s.replace('/*%s*/' % k, (d/f).read_text())
