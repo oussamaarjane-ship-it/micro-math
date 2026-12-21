@@ -19,6 +19,9 @@ Hébergé avec GitHub Pages. Pour un nom de domaine personnalisé, ajouter un fi
 
 © 2025 Dar Ouma. Tous droits réservés. Toute reproduction ou diffusion, même partielle, est interdite sans l'autorisation écrite de l'éditeur.
 
-## QR codes
+## QR codes des manuels
 
-`python3 outils/qr.py https://votre-domaine` génère un QR code par année (dossier `qr/`, PNG + planche PDF A4). Chaque QR ouvre directement l'année : `https://votre-domaine/#ce2`.
+Les QR imprimés dans les livres pointent vers des liens fixes : `https://micromath.ma/app` (général) et `https://micromath.ma/app/ce2` (un par manuel : cp, ce1, ce2, cm1, cm2, 6e). Ces adresses ne doivent jamais changer.
+
+- `python3 outils/app_liens.py` crée les pages `app/`. Aujourd'hui elles mènent au site, dans la bonne année. Quand l'application sera sur Google Play, mettre son lien dans `PLAY_STORE` en haut du script et le relancer : les téléphones Android iront vers l'application, les autres resteront sur le site. Les livres déjà imprimés n'ont rien à changer.
+- `python3 outils/qr.py micromath.ma qr/` génère les QR (SVG vectoriel, PNG 300 dpi avec titre, planche PDF A4). Dépendances : `pip install qrcode pillow reportlab`.
