@@ -21,7 +21,7 @@ Hébergé avec GitHub Pages. Pour un nom de domaine personnalisé, ajouter un fi
 
 ## QR codes des manuels
 
-Les QR imprimés dans les livres pointent vers des liens fixes : `https://micromath.ma/app` (général) et `https://micromath.ma/app/ce2` (un par manuel : cp, ce1, ce2, cm1, cm2, 6e). Ces adresses ne doivent jamais changer.
+Les QR imprimés dans les livres pointent vers des liens fixes : `https://micromath.ma/app` (général) et `https://micromath.ma/app/ce2` (un par manuel : cp, ce1, ce2, cm1, cm2, ce6). Ces adresses ne doivent jamais changer.
 
 - `python3 outils/app_liens.py` crée les pages `app/`. Aujourd'hui elles mènent au site, dans la bonne année. Quand l'application sera sur Google Play, mettre son lien dans `PLAY_STORE` en haut du script et le relancer : les téléphones Android iront vers l'application, les autres resteront sur le site. Les livres déjà imprimés n'ont rien à changer.
 - `python3 outils/qr.py micromath.ma qr/` génère les QR (SVG vectoriel, PNG 300 dpi avec titre, planche PDF A4). Dépendances : `pip install qrcode pillow reportlab`.

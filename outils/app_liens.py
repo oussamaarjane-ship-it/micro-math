@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIENS = [('', '', 'Micro Math'),
          ('cp', 'CP', 'Micro Math · 1re année'), ('ce1', 'CE1', 'Micro Math · 2e année'),
          ('ce2', 'CE2', 'Micro Math · 3e année'), ('cm1', 'CM1', 'Micro Math · 4e année'),
-         ('cm2', 'CM2', 'Micro Math · 5e année'), ('6e', '6E', 'Micro Math · 6e année')]
+         ('cm2', 'CM2', 'Micro Math · 5e année'), ('ce6', '6E', 'Micro Math · 6e année (CE6)')]
 
 PAGE = """<!doctype html>
 <html lang="fr">

@@ -21,7 +21,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 L = [('app', '', 'Micro Math'), ('cp', 'cp', 'Micro Math · 1re année (CP)'),
      ('ce1', 'ce1', 'Micro Math · 2e année (CE1)'), ('ce2', 'ce2', 'Micro Math · 3e année (CE2)'),
      ('cm1', 'cm1', 'Micro Math · 4e année (CM1)'), ('cm2', 'cm2', 'Micro Math · 5e année (CM2)'),
-     ('6e', '6e', 'Micro Math · 6e année')]
+     ('ce6', 'ce6', 'Micro Math · 6e année (CE6)')]
 font = lambda s, b=True: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if b else ''), s)
 
 def qr(data, **kw):
