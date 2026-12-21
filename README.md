@@ -10,6 +10,8 @@ Site d'entraînement de la collection **Micro Math** : mathématiques de l'ensei
 
 - `index.html` : le site complet (un seul fichier, aucune dépendance serveur).
 - `source/` : les sources (`data.js` contenu des manuels, `gen.js` générateurs d'exercices, `app.js` application, `shell.html` mise en page). Reconstruire avec `python3 source/build.py`.
+- Pages des leçons : `build.py` crée aussi une page par leçon (`/CE2/<titre-de-la-lecon>/`) avec « Je retiens », 3 exemples corrigés et un bouton vers la leçon dans le site (`/#manuel/<année>/<page>`). Elles sont ajoutées au `sitemap.xml`. La construction demande Node.js (`source/lecons.js` lit `data.js` et `gen.js`).
+- `og-image.jpg` : image de partage (WhatsApp, Facebook), 1200 × 630.
 
 ## Mise en ligne
 
