@@ -438,6 +438,19 @@ footer a{color:inherit}
 @media(max-width:370px){.mm4 .mm-print-links #mm-example{display:inline-flex;font-size:12px}.mm4 .mm-print-links{flex-wrap:wrap;justify-content:flex-start;column-gap:12px}}
 @media(max-width:340px){.mm4 .mm-print-drawing{display:none}.mm4 .mm-print #quick-book{grid-template-columns:minmax(0,1fr) 68px}}
 
+/* « J'ai compris ! » : les figures sont dessinées pour un fond clair, les cartes restent donc claires */
+#compris-box{max-width:760px}
+#compris-box .cp-sub{font-weight:600;margin:0 0 4px;color:var(--blue2)}
+.cp-lv{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0 10px}
+#compris-box .cp-lv a{display:grid;place-items:center;min-height:46px;padding:0;border:2px solid var(--c);border-radius:12px;background:#fff;color:color-mix(in srgb,var(--c) 80%,#000);font-weight:600;font-size:15px;text-decoration:none}
+#compris-box .cp-lv a[aria-current]{background:color-mix(in srgb,var(--c) 85%,#000);color:#fff}
+.mm4 .cp-un{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.mm4 .cp-un button{background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:99px;box-shadow:none;font-size:14px;padding:0 14px}
+.mm4 .cp-un button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+/*COMPRIS_CSS*/
+.cp-go{margin:18px 0 0}
+.cp-more{margin-top:8px}.cp-more small{font-weight:400;margin-left:8px}
+@media(max-width:680px){.mm4 .top nav{grid-template-columns:repeat(4,auto)}.mm4 .top nav a{font-size:clamp(11px,3vw,13px)}}
 </style>
 </head>
 <body class="mm4">
@@ -450,6 +463,7 @@ footer a{color:inherit}
     </div>
     <nav>
       <a href="#accueil" id="nav-accueil">Accueil</a>
+      <a href="#compris" id="nav-compris">J’ai compris !</a>
       <a href="#adulte" id="nav-adulte">Espace adulte</a>
       <a href="#collections" id="nav-collections">Nos collections</a>
       <a href="#guides" id="nav-reference">Guides pédagogiques</a>
@@ -459,6 +473,7 @@ footer a{color:inherit}
 
 <main>
 <section id="v-manuel" class="band hide"><div class="wrap mm-narrow" id="book-form"></div></section>
+<section id="v-compris" class="band hide"><div class="wrap" id="compris-box"></div></section>
 <section id="v-android" class="band hide"><div class="wrap mm-narrow" id="app-detail"></div></section>
   <section id="v-accueil" class="band hide"><div class="wrap">
     <h2 id="hello">Choisis ton année</h2>
@@ -488,7 +503,7 @@ footer a{color:inherit}
         <form class="row" id="act-form"><input type="text" id="act-code" placeholder="MM-CE2-AB3K-7QXT" autocomplete="off" aria-label="Code du manuel"><button>Activer</button></form>
         <p class="fb" id="act-fb" aria-live="polite"></p>
       </div>
-      <div id="mm-view"></div><div class="jump" id="lv-jump"></div>
+      <p style="margin:12px 0 0"><a class="btnlink" id="lv-compris">J’ai compris ! · Exercices corrigés</a></p><div id="mm-view"></div><div class="jump" id="lv-jump"></div>
     </div></div>
     <div class="band"><div class="wrap" id="lv-units"></div></div>
   </section>
@@ -640,7 +655,7 @@ footer a{color:inherit}
   <div class="fjun"><img src="logo-juniors.png" alt="Les Juniors, Édition et Diffusion" width="480" height="327"></div>
   <p><b>Micro Math</b> · Mathématiques, enseignement primaire de la 1re à la 6e année · Adapté au programme marocain.</p>
   <p>Auteurs : équipe d'inspecteurs pédagogiques et de professeurs. Éditeur : Dar Ouma.</p>
-  <p><a href="#verifier">Vérifier un certificat</a> · <a href="#guides">Guides pédagogiques</a> · <a href="#collections">Nos collections</a></p>
+  <p><a href="#verifier">Vérifier un certificat</a> · <a href="#compris">J’ai compris ! Exercices corrigés</a> · <a href="#guides">Guides pédagogiques</a> · <a href="#collections">Nos collections</a></p>
   <p>Les profils, résultats et photos restent sur l'appareil utilisé : rien n'est envoyé en ligne.</p>
   <p>© 2025 Dar Ouma. Tous droits réservés. Toute reproduction ou diffusion, même partielle, du contenu de ce site est interdite sans l'autorisation écrite de l'éditeur.</p>
 </div></footer>

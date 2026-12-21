@@ -195,6 +195,7 @@ function renderLevel(id){
   $('lv-title').textContent = lv.short + ' · ' + lv.name + ' du primaire';
   const tot = lessonCount(lv);
   $('lv-act').classList.toggle('hide', isOpen(lv.id));
+  $('lv-compris').href = '#compris/' + lv.id; $('lv-compris').classList.toggle('hide', !COMPRIS_V[lv.id]);
   $('act-fb').textContent = '';
   $('lv-sub').textContent = `${tot} étapes · ${starsOf(lv, p)} étoiles sur ${tot * 3}. Lis « Je retiens », puis gagne jusqu'à 3 étoiles par leçon.`;
   $('lv-legend').innerHTML = `<span><i style="background:var(--ok,#0f8a5f)"></i>Terminée (✓)</span><span><i style="background:var(--lv)"></i>Disponible</span><span><i style="background:var(--lock)"></i>Verrouillée</span>` + (kid() && ctrl(kid()).order ? '<span>· Les leçons s\'ouvrent dans l\'ordre</span>' : '');
@@ -244,8 +245,8 @@ function show(v){
   V.enter(v);
   curView = v;
   $('fab-back').classList.toggle('hide', v === 'accueil' || v === 'pause');
-  for (const k of ['manuel','android','accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference', 'collections', 'moi', 'verifier']) $('v-' + k).classList.toggle('hide', k !== v);
-  for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils' || v === 'moi'], ['nav-reference', v === 'reference'], ['nav-collections', v === 'collections']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
+  for (const k of ['manuel','android','compris','accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference', 'collections', 'moi', 'verifier']) $('v-' + k).classList.toggle('hide', k !== v);
+  for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils' || v === 'moi'], ['nav-reference', v === 'reference'], ['nav-collections', v === 'collections'], ['nav-compris', v === 'compris']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
 }
 function openLesson(it, unit, lv){
   if (!it.preview && hiddenBook(lv.id)){V.missing();return;}
@@ -259,13 +260,16 @@ function openLesson(it, unit, lv){
   const box = $('lesson-box'); const res = []; let qs = [];
   const isEv = it.gen && it.gen.startsWith('eval');
   const meta = `${esc(lv.short)} · ${unit.custom ? 'Leçon ajoutée' : 'Unité ' + esc(unit.u)}${isEv ? '' : ' · Leçon ' + esc(it.n)}${it.page ? ' · Manuel p. ' + it.page : ''}`;
+  const cHash = isEv || it.custom ? '' : C.hash(it, lv);
+  const comprisBtn = cHash ? ` <button type="button" class="ghost cp-more" data-compris>J’ai compris !<small>Exercices corrigés</small></button>` : '';
+  box.onclick = e => { if (e.target.closest('[data-compris]')) location.hash = cHash; };
   const start = () => { qs = makeQs(it, unit, lv); res.length = 0; step(0); };
   const step = i => { V.stop();
     const dots = `<div class="dots">${qs.map((_, j) => `<i class="${j < i ? (res[j] ? 'ok' : 'no') : j === i ? 'cur' : ''}"></i>`).join('')}</div>`;
     if (i === -1){
       box.innerHTML = `<p class="kicker">${meta}</p><h2>${esc(it.title)}</h2>` + (isEv
         ? `<div class="idea"><p>Un mélange de questions sur ${it.gen === 'eval' ? 'toute l\'unité' : it.gen === 'evalS' ? 'tout le semestre' : 'toute l\'année'}. Prends ton temps !</p></div><button id="start" style="margin-top:8px">Je commence (10 questions)</button>`
-        : `<span class="retiens">Je retiens</span> <button type="button" class="say small" id="say-ret" aria-label="Écouter « Je retiens »">${SPK}</button><div class="idea">${ideaHtml(it.retiens)}</div>` + (it.custom && !it.custom.qs.length ? '' : `<div class="diff"><span>Difficulté :</span><div class="seg" id="diff" role="group" aria-label="Difficulté">${DIFF.map(([v, t]) => `<button type="button" data-d="${v}" aria-pressed="${getDiff() === v}">${t}</button>`).join('')}</div></div><button id="start" style="margin-top:8px">Je m'entraîne (${it.custom ? it.custom.qs.length : 10} questions)</button>`));
+        : `<span class="retiens">Je retiens</span> <button type="button" class="say small" id="say-ret" aria-label="Écouter « Je retiens »">${SPK}</button><div class="idea">${ideaHtml(it.retiens)}</div>` + (it.custom && !it.custom.qs.length ? '' : `<div class="diff"><span>Difficulté :</span><div class="seg" id="diff" role="group" aria-label="Difficulté">${DIFF.map(([v, t]) => `<button type="button" data-d="${v}" aria-pressed="${getDiff() === v}">${t}</button>`).join('')}</div></div><button id="start" style="margin-top:8px">Je m'entraîne (${it.custom ? it.custom.qs.length : 10} questions)</button>`) + comprisBtn);
       $('start')?.addEventListener('click', start); V.lesson(box,it,lv);
       $('diff')?.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; setDiff(b.dataset.d); $('diff').querySelectorAll('[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
       $('say-ret')?.addEventListener('click', () => say(it.title + '. ' + String(it.retiens).replace(/\n/g, '. ')));
@@ -278,7 +282,7 @@ function openLesson(it, unit, lv){
       box.innerHTML = `<div class="end pop">${mina(110, sc * 2 >= n)}<div><p class="kicker">${esc(it.title)}</p>${starsHtml(stars)}
         <p class="qbig" style="margin:8px 0">${sc} / ${n} · ${sc === n ? 'Parfait !' : sc * 2 >= n ? 'Bien joué !' : 'On réessaie ?'}</p>
         <p class="xp">${cur ? '+' + (sc * 10 + bonus) + ' points' + (bonus ? ' (dont 5 de bonus sans faute)' : '') : 'Crée un profil pour garder tes étoiles.'}</p></div></div>${dots}
-        <div class="row"><button id="cont">${it.preview ? 'Retour à l\'espace adulte' : backHash==='manuel'?'Retour au manuel':backHash==='accueil'?'Accueil':'Continuer le chemin'}</button><button class="ghost" id="again">Recommencer</button>${isEv ? '' : '<button class="ghost" id="reread">Relire « Je retiens »</button>'}</div>`;
+        <div class="row"><button id="cont">${it.preview ? 'Retour à l\'espace adulte' : backHash==='manuel'?'Retour au manuel':backHash==='accueil'?'Accueil':'Continuer le chemin'}</button><button class="ghost" id="again">Recommencer</button>${isEv ? '' : '<button class="ghost" id="reread">Relire « Je retiens »</button>'}${comprisBtn}</div>`;
       $('cont').addEventListener('click', () => { if (location.hash.slice(1) === backHash) route(); else location.hash = backHash; });
       $('again').addEventListener('click', start);
       $('reread')?.addEventListener('click', () => step(-1)); return;
@@ -439,7 +443,7 @@ let lastAct = Date.now(), warned = '';
 for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, () => { lastAct = Date.now(); }, true);
 setInterval(() => {
   if (!cur || document.hidden || Date.now() - lastAct > 90000) return;
-  if (!['lesson', 'level', 'accueil'].includes(curView)) return;
+  if (!['lesson', 'level', 'accueil', 'compris'].includes(curView)) return;
   logDay(d => { d.sec += 5; });
   const r = blockReason(kid());
   if (r && curView !== 'lesson') showPause();
@@ -593,6 +597,7 @@ function renderRef(){
   }).join('');
 }
 /*PLUS*/
+/*COMPRIS*/
 
 // Explications indépendantes de la validation de la série.
 function mmMath(m,cp=false){
@@ -1090,6 +1095,7 @@ function route(){
   if(h==='manuel' && features.manual && !blockReason(kid())){V.book();return;}
   { const m = h.match(/^manuel\/(cp|ce1|ce2|cm1|cm2|6e)\/(\d{1,4})$/); if (m && features.manual && !blockReason(kid()) && !hiddenBook(m[1])){ V.openPage(m[1], m[2]); return; } }
   if(hiddenBook(h)){V.missing();return;}
+  if(C.route(h))return;
   if (h === 'adulte'){ renderAdult(); show('adulte'); return; }
   if (h === 'moi'){ if(kid()&&!LV(kid().level)){V.missing();return;}renderMoi(); show('moi'); return; }
   if (h.startsWith('verifier')){ renderVerif(h.split('?')[1]); show('verifier'); return; }

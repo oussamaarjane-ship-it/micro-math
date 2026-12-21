@@ -30,6 +30,33 @@ details{font-size:15px;color:#0f6b4a}summary{cursor:pointer;color:#1942a4;font-w
 footer{text-align:center;font-size:12px;color:#5b6a99;padding:20px}"""
 
 
+# Style des exercices « J'ai compris ! », partagé par l'application (shell.html) et les pages des leçons.
+COMPRIS_CSS = """.cp-card{color-scheme:light;background:#fff;color:#15234c;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 6px 20px #14267712;--cc:color-mix(in srgb,var(--lv) 80%,#000)}
+.cp-t{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;font-size:13px;color:#5b6a99}.cp-t b{color:var(--cc)}
+.cp-card h3{font:600 18px/1.35 Lexend,Arial,sans-serif;margin:4px 0 12px}
+.cp-s{border-top:2px dashed #d5def5;margin-top:18px;padding-top:16px}.cp-s:first-of-type{border:0;margin-top:0;padding-top:4px}
+.cp-k{margin:0;font:700 24px Caveat,cursive;color:var(--cc)}.cp-ex{margin:4px 0 0}.cp-ex b{display:inline-block;background:var(--cc);color:#fff;border-radius:9px;padding:2px 12px}
+.cp-s :is(.cp-q,.cp-a) p{margin:10px 0}.cp-s .sc{overflow-x:auto;margin:10px 0}
+.cp-s table{border-collapse:collapse;text-align:center}.cp-s :is(th,td){border:1.5px solid #c9d4f0;padding:7px 9px}.cp-s th{font-size:14px;background:#f1f5ff;font-weight:600}
+.cp-s td svg{min-width:46px}.cp-s :is(td svg[aria-label=Horloge],.gd td svg){min-width:88px}
+.cp-s .v{color:#6b77a0;font-style:normal;font-weight:700}.cp-s .r{color:#0f6b4a;font-weight:700}.cp-s .x{font-style:normal}.cp-s .em{font-size:26px;letter-spacing:4px}
+.cp-s .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}.cp-s .g span:not(.fr){background:#f1f5ff;border-radius:10px;padding:8px 6px;text-align:center}.cp-a .g>span:not(.fr){background:#fff}
+.cp-s .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 3px}.cp-s .fr i{font-style:normal;padding:1px 4px}.cp-s .fr i+i{border-top:2px solid}
+.cp-s .fg{display:flex;flex-wrap:wrap;gap:14px 24px;margin:10px 0;align-items:flex-end}.cp-s .fg>div{text-align:center}
+.cp-s pre{font:600 18px/1.35 ui-monospace,Menlo,Consolas,monospace;margin:8px 0;text-align:left;overflow-x:auto}
+.cp-s svg{overflow:visible;display:block;width:100%;margin:8px 0}.cp-s .fg svg{margin:auto;min-width:110px}
+.cp-s details{margin-top:14px;border-top:1px solid #e2e9f8;font-size:inherit;color:inherit}.cp-s summary{cursor:pointer;color:#1942a4;font-weight:700;font-size:16px;padding:12px 0}
+.cp-a{background:#ebf8f1;border-radius:12px;padding:4px 14px 8px}.cp-a .f{font-weight:700;color:#0f6b4a}"""
+
+
+def compris_section(c):
+    """« J'ai compris ! » : une question de chaque partie de la leçon, avec sa correction."""
+    return ('<section class="cp-card"><h2>J’ai compris !</h2><p style="margin:0">Exercices corrigés du manuel. Cherche d’abord, puis regarde la correction.</p>' + ''.join(
+        f'<div class="cp-s"><p class="cp-k">{esc(q["partie"])}</p><p class="cp-ex"><b>Exercice {esc(q["exercice"])}</b></p>'
+        f'<div class="cp-q">{q["enonce"]}</div><details><summary>Voir la correction</summary><div class="cp-a">{q["correction"]}</div></details></div>'
+        for q in c['questions']) + '</section>')
+
+
 def idea(txt):
     lines = [l.strip() for l in str(txt or '').split('\n') if l.strip()]
     out = []
@@ -41,7 +68,7 @@ def idea(txt):
     return ''.join(out)
 
 
-def lesson_page(site, tag, lv, unit, it, slug, siblings, prev, nxt, og_image, fonts):
+def lesson_page(site, tag, lv, unit, it, slug, siblings, prev, nxt, og_image, fonts, compris):
     url = f'{site}/{tag}/{slug}/'
     short = lv['short'] if lv['id'] != '6e' else 'CE6'
     title = f"{it['title']} – {short} ({lv['name']}) | Micro Math"
@@ -95,15 +122,17 @@ def lesson_page(site, tag, lv, unit, it, slug, siblings, prev, nxt, og_image, fo
 {og_image}<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{fonts.replace('url(fonts/', 'url(/fonts/')}
-{CSS}</style>
+{CSS}
+{COMPRIS_CSS}</style>
 </head>
-<body style="--c:{esc(lv['color'])}">
+<body style="--c:{esc(lv['color'])};--lv:{esc(lv['color'])}">
 <header><a href="/"><img src="/logo-micro-blanc.svg" alt="" width="34" height="34"><span>Micro <b>Math</b></span></a></header>
 <main>
 <nav class="bc" aria-label="Fil d’Ariane"><a href="/">Accueil</a> › <a href="/{tag}/">{esc(short)} · {esc(lv['name'])}</a> › Unité {esc(unit['u'])}</nav>
 <h1>{esc(it['title'])}</h1>
 <ul class="meta"><li>{esc(short)} · {esc(lv['name'])}</li><li>Unité {esc(unit['u'])}{sem}</li><li>Manuel Micro Math p. {esc(it['page'])}</li></ul>
 <section class="card ret"><h2>Je retiens</h2>{idea(it['retiens'])}</section>
+{compris_section(compris)}
 {ex}
 <a class="cta" href="{app}">Je m’entraîne : 10 questions corrigées →</a>
 <p class="small">Gratuit · questions lues à voix haute · étoiles et suivi parental</p>
@@ -116,7 +145,7 @@ def lesson_page(site, tag, lv, unit, it, slug, siblings, prev, nxt, og_image, fo
 """
 
 
-def write_level(root, site, tag, lv, og_image, fonts):
+def write_level(root, site, tag, lv, og_image, fonts, compris):
     """Écrit les pages des leçons d'une année ; renvoie [(slug, titre)] dans l'ordre."""
     seen, rows = set(), []
     for unit in lv['units']:
@@ -135,5 +164,5 @@ def write_level(root, site, tag, lv, og_image, fonts):
         nxt = (rows[i + 1][2], rows[i + 1][1]['title']) if i + 1 < len(rows) else None
         p = root / tag / slug
         p.mkdir(parents=True, exist_ok=True)
-        (p / 'index.html').write_text(lesson_page(site, tag, lv, unit, it, slug, sib, prev, nxt, og_image, fonts))
+        (p / 'index.html').write_text(lesson_page(site, tag, lv, unit, it, slug, sib, prev, nxt, og_image, fonts, compris[i]))
     return [(slug, it['title']) for _, it, slug in rows]
