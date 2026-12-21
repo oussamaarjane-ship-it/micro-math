@@ -1088,7 +1088,10 @@ const V=(()=>{
 })();
 
 function route(){
-  const h = location.hash.slice(1);
+  /* La 6e année s'appelle CE6 : l'identifiant interne reste « 6e », l'adresse affichée est #ce6. */
+  const h = location.hash.slice(1).replace(/^((?:compris|manuel)\/)?ce6(?=\/|$)/, (_, p) => (p || '') + '6e');
+  const shown = h.replace(/^((?:compris|manuel)\/)?6e(?=\/|$)/, '$1ce6');
+  if (shown !== location.hash.slice(1)) try { history.replaceState(null, '', '#' + shown); } catch (e) {}
   renderChip();
   if (h !== 'adulte'){adultOpen=false; V.resetFamily(true);}
   if(h==='android' && features.android){V.android();return;}
@@ -1108,7 +1111,7 @@ function route(){
   renderHome(); show('accueil');
 }
 window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
-{ const m = location.pathname.match(/\/(cp|ce1|ce2|cm1|cm2|6e)\/?$/i); if (m && !location.hash){ try { history.replaceState(null, '', '/#' + m[1].toLowerCase()); } catch (e) { location.hash = m[1].toLowerCase(); } } }
+{ const m = location.pathname.match(/\/(cp|ce1|ce2|cm1|cm2|ce6|6e)\/?$/i); if (m && !location.hash){ try { history.replaceState(null, '', '/#' + m[1].toLowerCase()); } catch (e) { location.hash = m[1].toLowerCase(); } } }
 route();
 $('tr-msg').textContent = 'Ajoute une photo pour activer la transcription.';
 

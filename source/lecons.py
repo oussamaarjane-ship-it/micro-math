@@ -70,14 +70,14 @@ def idea(txt):
 
 def lesson_page(site, tag, lv, unit, it, slug, siblings, prev, nxt, og_image, fonts, compris):
     url = f'{site}/{tag}/{slug}/'
-    short = lv['short'] if lv['id'] != '6e' else 'CE6'
+    short = lv['short']
     title = f"{it['title']} – {short} ({lv['name']}) | Micro Math"
     first = next((l.strip() for l in str(it['retiens'] or '').split('\n') if l.strip()), '')
     desc = (f"{first} Leçon et exercices corrigés de mathématiques, {lv['name']} du primaire "
             f"(programme marocain), manuel Micro Math p. {it['page']}.").strip()
     if len(desc) > 300:
         desc = desc[:297] + '…'
-    app = f"/#manuel/{lv['id']}/{it['page']}" if it.get('page') else f"/#{lv['id']}"
+    app = f"/#manuel/{tag.lower()}/{it['page']}" if it.get('page') else f"/#{tag.lower()}"
     ld = [{
         "@context": "https://schema.org", "@type": "LearningResource", "name": it['title'],
         "description": desc, "url": url, "inLanguage": "fr-MA", "isAccessibleForFree": True,
