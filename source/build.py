@@ -13,8 +13,10 @@ def cover_version(match):
 s = re.sub(r'"(couvertures/[a-z0-9-]+\.(?:jpg|jpeg|png|webp))"', cover_version, s)
 FONTS = (root/'fonts'/'fonts.css').read_text()
 s = s.replace('/*FONTS*/', FONTS)
-for k, f in [('DATA','data.js'),('QR','qrcode.js'),('GEN','gen.js'),('APP','app.js'),('PLUS','plus.js')]:
+for k, f in [('DATA','data.js'),('QR','qrcode.js'),('GEN','gen.js'),('APP','app.js'),('PLUS','plus.js'),('COMPRIS','compris.js')]:
     s = s.replace('/*%s*/' % k, (d/f).read_text())
+
+s = s.replace('/*COMPRIS_CSS*/', lecons.COMPRIS_CSS)
 
 SITE = 'https://micromath.ma'
 # Image de partage (WhatsApp, Facebook…) : 1200 × 630, versionnée pour forcer la mise à jour des aperçus.
@@ -46,6 +48,17 @@ def seo(title, desc, url, extra=''):
 # Pages statiques des leçons (une par leçon, pour Google) : données lues par Node.js.
 LECONS = json.loads(subprocess.run(['node', str(d/'lecons.js')], check=True, capture_output=True, text=True).stdout)
 
+# « J'ai compris ! » : une question corrigée de chaque partie de la leçon, un fichier par année.
+COMPRIS = {}
+(root/'compris').mkdir(exist_ok=True)
+for lv in LECONS:
+    txt = (d/'compris'/f"{lv['id']}.json").read_text()
+    COMPRIS[lv['id']] = json.loads(txt)
+    want = [(it['title'], it['page']) for u in lv['units'] for it in u['items'] if not it['eval']]
+    assert [(x['titre'], x['page']) for x in COMPRIS[lv['id']]] == want, f"compris/{lv['id']}.json ne suit pas les leçons de data.js"
+    (root/'compris'/f"{lv['id']}.json").write_text(txt)
+s = s.replace('/*COMPRIS_V*/{}', json.dumps({k: hashlib.sha256((root/'compris'/f'{k}.json').read_bytes()).hexdigest()[:12] for k in COMPRIS}))
+
 def noscript(h1, txt):
     return f'<noscript><h1>{h1}</h1><p>{txt}</p></noscript>\n'
 
@@ -62,7 +75,7 @@ for tag, name, lid in YEARS:
            f"du primaire, programme marocain. Gratuit, avec questions lues à voix haute.")
     p = root / tag; p.mkdir(exist_ok=True)
     lv = next(l for l in LECONS if l['id'] == lid)
-    links = lecons.write_level(root, SITE, tag, lv, OG_IMAGE, FONTS)
+    links = lecons.write_level(root, SITE, tag, lv, OG_IMAGE, FONTS, COMPRIS[lid])
     more = '<ul>' + ''.join(f'<li><a href="/{tag}/{slug}/">{lecons.esc(t)}</a></li>' for slug, t in links) + '</ul>'
     (p/'index.html').write_text(page(f'Maths {name} primaire : leçons et exercices | Micro Math', dsc,
                                      f'{SITE}/{tag}/', f'Mathématiques {name}', base=True, more=more))
