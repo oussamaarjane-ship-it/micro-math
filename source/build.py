@@ -28,7 +28,7 @@ OG_IMAGE = (f'<meta property="og:image" content="{SITE}/og-image.jpg?v={OG_VER}"
 DESC = ("Micro Math : exercices de mathématiques gratuits pour l'école primaire au Maroc, de la 1re à la 6e année "
         "(CP, CE1, CE2, CM1, CM2, CE6). Leçons, questions lues à voix haute, suivi parental. Collection Micro, Les Juniors.")
 YEARS = [('CP','1re année','cp'),('CE1','2e année','ce1'),('CE2','3e année','ce2'),
-         ('CM1','4e année','cm1'),('CM2','5e année','cm2'),('6E','6e année','6e')]
+         ('CM1','4e année','cm1'),('CM2','5e année','cm2'),('CE6','6e année','6e')]
 
 def seo(title, desc, url, extra=''):
     ld = {"@context":"https://schema.org","@type":"WebSite","name":"Micro Math","url":SITE+'/',
@@ -71,7 +71,7 @@ def page(title, desc, url, h1, base=False, more=''):
 (root/'404.html').write_text(page('Micro Math', DESC, SITE + '/', 'Micro Math', base=True))
 urls = [SITE + '/']
 for tag, name, lid in YEARS:
-    dsc = (f"Micro Math {name} ({tag if tag!='6E' else 'CE6'}) : toutes les leçons et exercices de mathématiques de la {name} "
+    dsc = (f"Micro Math {name} ({tag}) : toutes les leçons et exercices de mathématiques de la {name} "
            f"du primaire, programme marocain. Gratuit, avec questions lues à voix haute.")
     p = root / tag; p.mkdir(exist_ok=True)
     lv = next(l for l in LECONS if l['id'] == lid)
@@ -81,6 +81,14 @@ for tag, name, lid in YEARS:
                                      f'{SITE}/{tag}/', f'Mathématiques {name}', base=True, more=more))
     urls.append(f'{SITE}/{tag}/')
     urls += [f'{SITE}/{tag}/{slug}/' for slug, _ in links]
+# Ancienne adresse de la 6e année : /6E/ renvoie vers /CE6/.
+(root/'6E').mkdir(exist_ok=True)
+(root/'6E'/'index.html').write_text(f'''<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Micro Math CE6</title>
+<link rel="canonical" href="{SITE}/CE6/"><meta http-equiv="refresh" content="0; url=/CE6/">
+<script>location.replace('/CE6/' + location.hash)</script></head>
+<body><p><a href="/CE6/">Micro Math CE6</a></p></body></html>
+''')
 (root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 (root/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
