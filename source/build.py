@@ -1,4 +1,6 @@
-import pathlib, json, re, hashlib
+import pathlib, json, re, hashlib, subprocess, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import lecons
 d = pathlib.Path(__file__).parent
 root = d.parent
 s = (d/'shell.html').read_text()
@@ -9,11 +11,18 @@ def cover_version(match):
     return f'"{name}?v={digest}"'
 
 s = re.sub(r'"(couvertures/[a-z0-9-]+\.(?:jpg|jpeg|png|webp))"', cover_version, s)
-s = s.replace('/*FONTS*/', (root/'fonts'/'fonts.css').read_text())
+FONTS = (root/'fonts'/'fonts.css').read_text()
+s = s.replace('/*FONTS*/', FONTS)
 for k, f in [('DATA','data.js'),('QR','qrcode.js'),('GEN','gen.js'),('APP','app.js'),('PLUS','plus.js')]:
     s = s.replace('/*%s*/' % k, (d/f).read_text())
 
 SITE = 'https://micromath.ma'
+# Image de partage (WhatsApp, Facebook…) : 1200 × 630, versionnée pour forcer la mise à jour des aperçus.
+OG_VER = hashlib.sha256((root / 'og-image.jpg').read_bytes()).hexdigest()[:12]
+OG_IMAGE = (f'<meta property="og:image" content="{SITE}/og-image.jpg?v={OG_VER}">\n'
+            '<meta property="og:image:type" content="image/jpeg">\n'
+            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="Micro Math : les maths du primaire, de la 1re à la 6e année">\n')
 DESC = ("Micro Math : exercices de mathématiques gratuits pour l'école primaire au Maroc, de la 1re à la 6e année "
         "(CP, CE1, CE2, CM1, CM2, CE6). Leçons, questions lues à voix haute, suivi parental. Collection Micro, Les Juniors.")
 YEARS = [('CP','1re année','cp'),('CE1','2e année','ce1'),('CE2','3e année','ce2'),
@@ -30,16 +39,19 @@ def seo(title, desc, url, extra=''):
             f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Micro Math">\n'
             f'<meta property="og:locale" content="fr_MA">\n'
             f'<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n'
-            f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}/logo-micro.png">\n'
-            f'<meta name="twitter:card" content="summary">\n'
+            f'<meta property="og:url" content="{url}">\n' + OG_IMAGE +
+            f'<meta name="twitter:card" content="summary_large_image">\n'
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+
+# Pages statiques des leçons (une par leçon, pour Google) : données lues par Node.js.
+LECONS = json.loads(subprocess.run(['node', str(d/'lecons.js')], check=True, capture_output=True, text=True).stdout)
 
 def noscript(h1, txt):
     return f'<noscript><h1>{h1}</h1><p>{txt}</p></noscript>\n'
 
-def page(title, desc, url, h1, base=False):
+def page(title, desc, url, h1, base=False, more=''):
     out = s.replace('<title>Micro Math</title>', seo(title, desc, url, '<base href="/">\n' if base else ''), 1)
-    return out.replace('<body class="mm4">\n', '<body class="mm4">\n' + noscript(h1, desc), 1)
+    return out.replace('<body class="mm4">\n', '<body class="mm4">\n' + noscript(h1, desc).replace('</noscript>', more + '</noscript>'), 1)
 
 (root/'index.html').write_text(page('Micro Math : mathématiques du primaire au Maroc, de la 1re à la 6e année',
                                     DESC, SITE + '/', 'Micro Math, les mathématiques du primaire'))
@@ -49,9 +61,13 @@ for tag, name, lid in YEARS:
     dsc = (f"Micro Math {name} ({tag if tag!='6E' else 'CE6'}) : toutes les leçons et exercices de mathématiques de la {name} "
            f"du primaire, programme marocain. Gratuit, avec questions lues à voix haute.")
     p = root / tag; p.mkdir(exist_ok=True)
+    lv = next(l for l in LECONS if l['id'] == lid)
+    links = lecons.write_level(root, SITE, tag, lv, OG_IMAGE, FONTS)
+    more = '<ul>' + ''.join(f'<li><a href="/{tag}/{slug}/">{lecons.esc(t)}</a></li>' for slug, t in links) + '</ul>'
     (p/'index.html').write_text(page(f'Maths {name} primaire : leçons et exercices | Micro Math', dsc,
-                                     f'{SITE}/{tag}/', f'Mathématiques {name}', base=True))
+                                     f'{SITE}/{tag}/', f'Mathématiques {name}', base=True, more=more))
     urls.append(f'{SITE}/{tag}/')
+    urls += [f'{SITE}/{tag}/{slug}/' for slug, _ in links]
 (root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 (root/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')

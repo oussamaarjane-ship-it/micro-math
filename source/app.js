@@ -954,6 +954,7 @@ const V=(()=>{
     show('manuel');
   }
   const clean=t=>String(t).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[\s’'-]+/g,' ').trim();
+  function openPage(id,p){search={year:id,page:String(p),title:'',run:true,openOnce:true};book();}
   function book(){
     show('manuel');
     const box=$('book-form'),s=search||{year:kid()?.level||lastLevel||''};
@@ -1077,7 +1078,7 @@ const V=(()=>{
       <a class="btnlink" href="#accueil">Continuer sur le site</a><details><summary>Comment installer l’application ?</summary><ol><li>Demande l’aide d’un adulte.</li><li>Télécharge le fichier depuis micromath.ma lorsqu’il sera disponible.</li><li>Ouvre le fichier et confirme l’installation sur Android si tu reconnais l’application.</li></ol><p>Le téléphone peut demander une autorisation pour cette source. En cas d’avertissement, arrête-toi et demande à un adulte.</p></details></article>`;
     show('android');download($('mm-release'));
   }
-  return {enter,home,path,book,android,missing:unavailableView,resetFamily,family,stop,read,beforeLesson,lesson,help,answer,daily,
+  return {enter,home,path,book,openPage,android,missing:unavailableView,resetFamily,family,stop,read,beforeLesson,lesson,help,answer,daily,
     get lastLevel(){return lastLevel},set lastLevel(id){lastLevel=id}};
 })();
 
@@ -1087,6 +1088,7 @@ function route(){
   if (h !== 'adulte'){adultOpen=false; V.resetFamily(true);}
   if(h==='android' && features.android){V.android();return;}
   if(h==='manuel' && features.manual && !blockReason(kid())){V.book();return;}
+  { const m = h.match(/^manuel\/(cp|ce1|ce2|cm1|cm2|6e)\/(\d{1,4})$/); if (m && features.manual && !blockReason(kid()) && !hiddenBook(m[1])){ V.openPage(m[1], m[2]); return; } }
   if(hiddenBook(h)){V.missing();return;}
   if (h === 'adulte'){ renderAdult(); show('adulte'); return; }
   if (h === 'moi'){ if(kid()&&!LV(kid().level)){V.missing();return;}renderMoi(); show('moi'); return; }
