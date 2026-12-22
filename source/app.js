@@ -740,17 +740,23 @@ const V=(()=>{
   window.addEventListener('pagehide',stop);
   const familyBox=$('family');
   const title=features.parents?'Espace Parents':'Espace adulte';
-  $('nav-adulte').innerHTML=LOCK+title;
+  $('nav-adulte').querySelector('b').textContent=title;
   $('chip-av').setAttribute('aria-hidden','true');
   $('gate').querySelector('h2').textContent=title;
   $('adult').querySelector('h2').textContent=title;
   $('lock').textContent='Quitter';
   $('gate-fb').setAttribute('role','alert');
-  const homeNav=$('nav-accueil');
-  if(features.manual)homeNav.insertAdjacentHTML('afterend','<a id="nav-manuel" href="#manuel">Mon manuel</a>');
-  const nav=homeNav.parentNode;
+  if(features.manual)$('nav-manuel').classList.remove('hide');
+  const menu=$('menu'),menuBtn=$('menu-btn');
+  const setMenu=open=>{menu.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open))};
+  menuBtn.addEventListener('click',()=>setMenu(menu.hidden));
+  menu.addEventListener('click',e=>{if(e.target.closest('a,button'))setMenu(false)});
+  document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#menu,#menu-btn'))setMenu(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);menuBtn.focus()}});
+  document.addEventListener('focusin',e=>{if(!menu.hidden&&!e.target.closest('#menu,#menu-btn'))setMenu(false)});
+  window.addEventListener('hashchange',()=>setMenu(false));
   if(features.android){
-    nav.insertAdjacentHTML('beforeend','<a id="nav-android" href="#android">Application Android</a>');
+    $('nav-android').classList.remove('hide');
     document.querySelector('footer a[href="#collections"]').insertAdjacentHTML('afterend',' · <a href="#android">Application Android</a>');
   }
   const opts=l=>`<option value="">Année</option>`+LEVELS.map(x=>`<option value="${x.id}" ${l===x.id?'selected':''}>${esc(x.name)} · ${esc(x.short)} ${esc(x.edition||'')}</option>`).join('');

@@ -14,6 +14,7 @@ Site d'entraînement de la collection **Micro Math** : mathématiques de l'ensei
 - « J'ai compris ! » : exercices corrigés du manuel, une question de chaque partie de chaque leçon. Données dans `source/compris/<année>.json` (même ordre que les leçons de `data.js`, vérifié par `build.py`), affichage dans `source/compris.js`. Adresses : `/#compris`, `/#compris/ce2`, `/#compris/ce2/5`. `build.py` copie les données dans `/compris/` et les ajoute aux pages des leçons.
 - « Calcul mental » : les bandeaux « Calcul Mental » des manuels, en séries de 6 questions sur une ardoise, avec 3 choix (2 quand la question n'a que 2 réponses possibles) et la lecture à voix haute. Données dans `source/mental/<année>.json` (même ordre que les leçons de `data.js`), affichage dans `source/mental.js`. Adresses : `/#mental`, `/#mental/ce2`, `/#mental/ce2/5`, `/#mental/ce2/5/2` (deuxième série). `build.py` vérifie les données et les copie dans `/mental/`.
 - « Espace enseignant » : `/enseignants/`, les solutions des manuels, ouvertes par un code. Tout est chiffré (`enseignants/p/*.bin`) ; ni les solutions ni les codes ne sont dans ce dépôt. Page dans `source/enseignants.html`, codes gérés par `outils/enseignants.py` avec un dossier secret gardé hors du dépôt.
+- Menu du haut : un seul bouton « Menu » (`#menu-btn`), qui ouvre deux groupes, « Pour l'élève » et « Pour les adultes » (`#menu` dans `source/shell.html`). Test : `node tests/menu.js`.
 - `og-image.jpg` : image de partage (WhatsApp, Facebook), 1200 × 630.
 
 ## Mise en ligne

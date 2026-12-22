@@ -25,7 +25,6 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-
 .wrap{max-width:1240px;margin:0 auto}
 .top{background:var(--band);color:#fff;padding-bottom:18px}
 .bar{display:grid;grid-template-columns:1fr auto;align-items:start;gap:14px 20px}
-.bar nav{grid-column:1/-1}
 .acct{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .acct a{color:var(--blue);background:#fff;text-decoration:none;padding:3px 12px 3px 3px;border-radius:999px;min-height:34px;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;box-shadow:0 2px 0 #0b1660}
 .acct .av{width:26px;height:26px;min-width:26px;font-size:13px}
@@ -41,12 +40,9 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-
 .fjun img{height:90px;width:auto;display:block}
 .edlogo{height:clamp(56px,7vw,84px);width:auto;border-radius:12px;border:2px solid #ffffff55;flex:none}
 .pub{font-size:13px;opacity:.85;margin:2px 0 0}
-nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-nav a{color:#fff;text-decoration:none;padding:6px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid #ffffff55}
 .navbtn{background:transparent;color:#fff;border:1.5px solid #ffffff55;border-radius:999px;padding:6px 14px;min-height:44px;display:inline-flex;align-items:center;gap:8px;box-shadow:none;font:500 15px Lexend,sans-serif}
 .navbtn:hover{background:#ffffff22}
 .kidlogin{max-width:420px;margin-top:18px;display:grid;gap:12px}
-nav a[aria-current=page]{background:#fff;color:var(--blue);border-color:#fff;font-weight:600}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 .av{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;font:700 22px/1 Caveat,cursive;color:#fff;flex:none;border:2px solid #fff}
 .xpchip{font:700 22px/1 Caveat,cursive;white-space:nowrap}
@@ -267,11 +263,6 @@ footer a{color:inherit}
 .mm4 .mlogo{height:56px}
 .mm4 .logo{font-size:42px}
 .mm4 .pub{font-size:12px}
-.mm4 nav{gap:5px;border-top:1px solid #ffffff36;padding-top:9px}
-.mm4 nav a{font-size:14px;border:0;padding:7px 14px;border-radius:10px}
-.mm4 nav a:hover:not([aria-current]){background:#ffffff1a}
-.mm4 #nav-adulte svg{width:17px;height:20px}
-.mm4 #nav-collections{margin-left:auto}
 .mm4 .acct a,.mm4 .navbtn,.mm4 button.small,.mm4 .say.small{min-height:44px;min-width:44px}
 .mm4 #chip-av{background:var(--wash);width:32px;height:32px}
 .mm4 #chip{border-radius:16px;padding-right:15px}
@@ -369,7 +360,7 @@ footer a{color:inherit}
 .mm-dots .gold{background:#efac12}
 .mm-dots .vacant{background:none;border:1px dashed var(--soft)}
 #mm-stop{position:fixed;right:14px;bottom:14px;background:#822432;color:white;z-index:11}
-.mm4[data-view=lesson] .pub,.mm4[data-view=lesson] nav,.mm4[data-view=lesson] #logout{display:none}
+.mm4[data-view=lesson] .pub,.mm4[data-view=lesson] #menu-btn,.mm4[data-view=lesson] #menu{display:none}
 .mm4[data-view=lesson] .mlogo{height:40px}
 .mm4[data-view=lesson] .logo{font-size:33px}
 .mm4 #v-lesson{padding-top:14px}
@@ -377,14 +368,12 @@ footer a{color:inherit}
 .mm4 summary{min-height:44px;cursor:pointer;font-weight:600}
 .mm4 #mm-release{padding:16px;border-radius:12px;background:var(--wash)}
 .mm-qr svg{background:white;max-width:100%}
-@media(min-width:1050px){.mm4 .top .bar{grid-template-columns:auto 1fr auto;gap:20px}.mm4 .top nav{grid-column:2;grid-row:1;justify-content:center;padding:0;border:0;gap:3px}.mm4 .acct{grid-column:3}.mm4 .top .pub,.mm4 #nav-android{display:none}.mm4 #nav-collections{margin-left:0}.mm4 nav a{padding:6px 9px;font-size:13px}.mm4 .logo{font-size:36px}.mm4 .mlogo{height:50px}.mm4 #logout span{display:none}}
-@media(max-width:940px){.mm4 #covers{grid-template-columns:repeat(2,minmax(0,1fr))}.mm4 #quick-book,.mm4 .mm-book{grid-template-columns:1fr 94px auto;gap:10px}.mm4 #quick-book strong{grid-column:1/3}.mm4 #quick-book a{grid-column:3;grid-row:1}.mm4 .mm-book label:last-of-type{grid-row:2;grid-column:1/3}.mm4 .mm-book button{grid-row:2;grid-column:3}.mm4 #nav-collections{margin-left:0}}
+@media(min-width:1050px){.mm4 .top .pub{display:none}.mm4 .logo{font-size:36px}.mm4 .mlogo{height:50px}}
+@media(max-width:940px){.mm4 #covers{grid-template-columns:repeat(2,minmax(0,1fr))}.mm4 #quick-book,.mm4 .mm-book{grid-template-columns:1fr 94px auto;gap:10px}.mm4 #quick-book strong{grid-column:1/3}.mm4 #quick-book a{grid-column:3;grid-row:1}.mm4 .mm-book label:last-of-type{grid-row:2;grid-column:1/3}.mm4 .mm-book button{grid-row:2;grid-column:3}}
 @media(max-width:680px){
-.mm4 .band{padding-inline:16px}.mm4 .top{padding:11px 12px 7px}.mm4 .mlogo{height:38px}.mm4 .top .pub,.mm4 #chip-xp,.mm4 #logout span{display:none}
+.mm4 .band{padding-inline:16px}.mm4 .top{padding:11px 12px 7px}.mm4 .mlogo{height:38px}.mm4 .top .pub,.mm4 #chip-xp{display:none}
 .mm4 .top .brand{gap:4px}.mm4 .logo,.mm4[data-view=lesson] .logo{font-size:30px}.mm4 .top .bar{gap:9px 4px;grid-template-columns:auto 1fr}
 .mm4 #chip{font-size:13px;border-radius:14px;padding:4px 9px;overflow-wrap:anywhere;max-width:100%}.mm4 #chip-av{display:none}
-.mm4 nav{display:grid;grid-template-columns:auto 1fr 1.3fr;gap:2px;padding-top:5px}.mm4 nav a{font-size:clamp(11px,3.2vw,14px);padding:6px 2px;justify-content:center;line-height:1.3;text-align:center}.mm4 #nav-adulte{gap:3px}
-.mm4 #nav-collections,.mm4 #nav-reference,.mm4 #nav-prof,.mm4 #nav-android{font-size:11px;color:#e3e7ff}.mm4 .top nav a[aria-current]{color:#1b2fa6!important}
 .mm4 #hello{font-size:28px}.mm4 #covers{grid-template-columns:1fr;gap:12px}
 .mm4 .mm-cover{padding:12px 16px;grid-template-columns:61px 1fr 32px;gap:18px;border-radius:15px}
 .mm-cover b{font-size:21px}.mm-cover strong{font-size:15px}.mm-cover small{font-size:12px}
@@ -476,8 +465,22 @@ footer a{color:inherit}
 @media(prefers-reduced-motion:no-preference){.cm-sp.on{animation:cmsp .7s infinite alternate}@keyframes cmsp{to{transform:scale(1.14)}}}
 .mm4 main a.cm-nx{color:#3b2a10;font-weight:400}.mm4 main a.cm-nx.alt{color:#ffe27a}
 .cp-more{margin-top:8px}.cp-more small{font-weight:400;margin-left:8px}
-@media(min-width:1050px){.mm4 .top .bar{gap:10px}.mm4 .top nav{gap:0}.mm4 .top nav a{padding:6px 4px;font-size:12px;white-space:nowrap}}
-@media(max-width:680px){.mm4 .top nav{grid-template-columns:repeat(3,auto)}.mm4 .top nav a{font-size:clamp(11px,3vw,13px)}}
+/* Menu : un seul bouton, deux groupes. */
+.mm4 .bar{position:relative}
+.mm4 #menu-btn{border-radius:16px;font-weight:600;gap:8px}
+#menu-btn path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#menu-btn .m-close,#menu-btn[aria-expanded=true] .m-open{display:none}#menu-btn[aria-expanded=true] .m-close{display:inline}
+.mm4 #menu-btn[aria-expanded=true]{background:#fff;color:var(--blue);border-color:#fff}
+#menu{position:absolute;z-index:9;top:calc(100% + 8px);right:0;width:min(660px,100%);max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain;padding:16px;border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--edge),0 12px 34px #0b166047;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+#menu h2{margin:0;padding:2px 12px 6px;font:700 28px/1.1 Caveat,cursive;color:var(--blue2)}
+#menu a{display:flex;align-items:center;gap:12px;min-height:56px;padding:7px 12px;border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.35}
+#menu a:hover,#menu a[aria-current=page]{background:var(--wash)}
+#menu a svg{flex:none;width:38px;height:38px;padding:9px;border-radius:11px;background:var(--wash);color:var(--blue2);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#menu a[aria-current=page] svg{background:var(--blue);color:#fff}
+#menu b{display:block;font-weight:600;font-size:15px}#menu small{display:block;font-size:13px;color:var(--soft)}
+#logout{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none;font-size:15px}
+@media(min-width:1050px){.mm4 #menu #nav-android{display:none}}
+@media(max-width:680px){#menu{grid-template-columns:minmax(0,1fr);padding:10px}#menu h2{font-size:24px}#menu a{min-height:50px;padding-block:5px}.mm4 #menu-btn span{display:none}.mm4 #menu-btn{padding:6px 10px}.mm4 .acct{flex-wrap:nowrap;gap:6px;padding-left:8px}.mm4 #chip-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 </style>
 </head>
 <body class="mm4">
@@ -486,16 +489,23 @@ footer a{color:inherit}
     <div class="brand"><img src="logo-micro-blanc.svg" alt="Collection Micro" class="mlogo" width="120" height="120"><div><a href="#accueil" class="logo">Micro <span>Math</span></a><p class="pub">Mathématiques · enseignement primaire · Les Juniors, Édition et Diffusion</p></div></div>
     <div class="acct">
       <a href="#profils" id="chip"><span class="av" id="chip-av">?</span><span id="chip-name">Se connecter</span><span class="xpchip" id="chip-xp"></span></a>
-      <button type="button" id="logout" class="navbtn hide" aria-label="Se déconnecter"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Se déconnecter</span></button>
+      <button type="button" id="menu-btn" class="navbtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="m-open" d="M4 7h16M4 12h16M4 17h16"/><path class="m-close" d="M6 6l12 12M18 6 6 18"/></svg><span>Menu</span></button>
     </div>
-    <nav>
-      <a href="#accueil" id="nav-accueil">Accueil</a>
-      <a href="#compris" id="nav-compris">J’ai compris !</a>
-      <a href="#mental" id="nav-mental">Calcul mental</a>
-      <a href="#adulte" id="nav-adulte">Espace adulte</a>
-      <a href="#collections" id="nav-collections">Nos collections</a>
-      <a href="#guides" id="nav-reference">Guides pédagogiques</a>
-      <a href="/enseignants/" id="nav-prof">Enseignants</a>
+    <nav id="menu" aria-label="Menu" hidden>
+      <div><h2>Pour l’élève</h2>
+        <a href="#accueil" id="nav-accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span><b>Accueil</b><small>Ton année et tes points</small></span></a>
+        <a href="#manuel" id="nav-manuel" class="hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-8-1.6V18c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6V4.4C17 4 14 4.4 12 6zM12 6v13.6"/></svg><span><b>Mon manuel</b><small>Retrouve la page de ton livre</small></span></a>
+        <a href="#compris" id="nav-compris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><b>J’ai compris !</b><small>Exercices corrigés</small></span></a>
+        <a href="#mental" id="nav-mental"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h6M8 5v6M14 8h6M5.5 14.5l5 5M10.5 14.5l-5 5M14 15.5h6M14 19h6"/></svg><span><b>Calcul mental</b><small>Calcule dans ta tête</small></span></a>
+      </div>
+      <div><h2>Pour les adultes</h2>
+        <a href="#adulte" id="nav-adulte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg><span><b>Espace adulte</b><small>Suivre les progrès de l’enfant</small></span></a>
+        <a href="/enseignants/" id="nav-prof"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20l4-4 4 4M7 9h6M7 12h4"/></svg><span><b>Enseignants</b><small>Les solutions des manuels</small></span></a>
+        <a href="#guides" id="nav-reference"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9.5 11h6M9.5 15h6"/></svg><span><b>Guides pédagogiques</b><small>Les guides à consulter</small></span></a>
+        <a href="#collections" id="nav-collections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16.2 5.8l3.8-1 2 14.2-3.8 1z"/></svg><span><b>Nos collections</b><small>Tous les livres</small></span></a>
+        <a href="#android" id="nav-android" class="hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h10v19H7zM11 18.5h2"/></svg><span><b>Application Android</b><small>Micro Math sur ton téléphone</small></span></a>
+      </div>
+      <button type="button" id="logout" class="hide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Se déconnecter</span></button>
     </nav>
   </div>
 </header>

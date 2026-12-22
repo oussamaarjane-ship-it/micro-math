@@ -22,7 +22,7 @@ ok(await p.isVisible('#cont'),'écran de fin de leçon');
 const st=await p.evaluate(()=>{const M=__mm;const p=M.P();return {q:p.tot.q,days:p.days[M.dayKey()].q,hist:p.hist.length}});
 ok(st.q===10&&st.days===10&&st.hist===1,'progression sauvegardée '+JSON.stringify(st));
 // daily challenge
-await p.click('#nav-accueil');await p.waitForTimeout(400);
+await p.click('.logo');await p.waitForTimeout(400);
 {const opt=await p.$('#daily button.opt');if(opt)await opt.click();else{await p.fill('#daily input.ans','0');await p.click('#daily .go');}}
 await p.waitForTimeout(200);ok(await p.evaluate(()=>__mm.P().daily===__mm.dayKey()),'défi du jour enregistré');
 // simulate full level with real stars via saved results
