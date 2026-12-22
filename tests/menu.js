@@ -12,6 +12,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     ok(!await open(), n + 'menu fermé au départ');
     const links = ['manuel', 'compris', 'mental', 'adulte', 'collections', 'guides'];
     for (const l of links){ await p.click('#menu-btn'); await p.click(`#menu a[href="#${l}"]`); await p.waitForTimeout(200); if (!p.url().endsWith('#' + l) || await open()) ok(false, n + 'lien ' + l); }
+    ok((await p.locator('#menu h2').allTextContents()).join() === 'Espace élève,Espace parents,Espace enseignant', n + 'trois espaces');
     ok(await p.getAttribute('#nav-prof', 'href') === '/enseignants/', n + 'tous les liens ouvrent leur page');
     await p.goto(B + '#mental'); await p.waitForTimeout(300); await p.click('#menu-btn');
     ok(await p.locator('#menu [aria-current=page]').count() === 1 && await p.getAttribute('#nav-mental', 'aria-current') === 'page', n + 'page en cours marquée');

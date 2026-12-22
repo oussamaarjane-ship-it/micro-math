@@ -740,7 +740,6 @@ const V=(()=>{
   window.addEventListener('pagehide',stop);
   const familyBox=$('family');
   const title=features.parents?'Espace Parents':'Espace adulte';
-  $('nav-adulte').querySelector('b').textContent=title;
   $('chip-av').setAttribute('aria-hidden','true');
   $('gate').querySelector('h2').textContent=title;
   $('adult').querySelector('h2').textContent=title;
