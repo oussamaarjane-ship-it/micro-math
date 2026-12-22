@@ -18,12 +18,13 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), n + 'pas de défilement horizontal');
     ok(await p.evaluate(() => { const r = document.getElementById('menu').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; }), n + 'menu entier dans l’écran');
     ok(await p.evaluate(() => { const y = e => { const r = document.querySelector(e).getBoundingClientRect(); return r.top + r.height / 2; }; return Math.abs(y('#menu-btn') - y('.brand')) < 12; }), n + 'en-tête sur une ligne');
+    ok(await p.evaluate(() => document.getElementById('menu-btn').getBoundingClientRect().right <= document.getElementById('chip').getBoundingClientRect().left), n + 'bouton Menu avant le profil');
     if (SHOTS){ await p.screenshot({path: `${SHOTS}/${w}-${scheme}.png`}); }
     await p.keyboard.press('Escape'); ok(!await open() && await p.evaluate(() => document.activeElement.id) === 'menu-btn', n + 'Échap ferme le menu');
-    if (SHOTS && scheme === 'light') await p.screenshot({path: `${SHOTS}/${w}-ferme.png`});
     await p.click('#menu-btn'); await p.mouse.click(5, h - 5); ok(!await open(), n + 'toucher à côté ferme le menu');
     await p.click('#menu-btn'); await p.click('#logout'); await p.waitForTimeout(200);
     ok(!await open() && await p.textContent('#chip-name') === 'Mes profils', n + 'déconnexion depuis le menu');
+    if (SHOTS && scheme === 'light'){ await p.goto(B + '#mental'); await p.waitForTimeout(300); await p.screenshot({path: `${SHOTS}/${w}-ferme.png`}); await p.click('#menu-btn'); await p.screenshot({path: `${SHOTS}/${w}-ouvert.png`}); }
     ok(!errs.length, n + 'aucune erreur ' + errs.join()); await c.close();
   } }));
   await b.close(); console.log(fails ? fails + ' échec(s)' : 'Tout est bon'); process.exit(fails ? 1 : 0);
