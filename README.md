@@ -12,6 +12,7 @@ Site d'entraînement de la collection **Micro Math** : mathématiques de l'ensei
 - `source/` : les sources (`data.js` contenu des manuels, `gen.js` générateurs d'exercices, `app.js` application, `shell.html` mise en page). Reconstruire avec `python3 source/build.py`.
 - Pages des leçons : `build.py` crée aussi une page par leçon (`/CE2/<titre-de-la-lecon>/`) avec « Je retiens », 3 exemples corrigés et un bouton vers la leçon dans le site (`/#manuel/<année>/<page>`). Elles sont ajoutées au `sitemap.xml`. La construction demande Node.js (`source/lecons.js` lit `data.js` et `gen.js`).
 - « J'ai compris ! » : exercices corrigés du manuel, une question de chaque partie de chaque leçon. Données dans `source/compris/<année>.json` (même ordre que les leçons de `data.js`, vérifié par `build.py`), affichage dans `source/compris.js`. Adresses : `/#compris`, `/#compris/ce2`, `/#compris/ce2/5`. `build.py` copie les données dans `/compris/` et les ajoute aux pages des leçons.
+- « Espace enseignant » : `/enseignants/`, les solutions des manuels, ouvertes par un code. Tout est chiffré (`enseignants/p/*.bin`) ; ni les solutions ni les codes ne sont dans ce dépôt. Page dans `source/enseignants.html`, codes gérés par `outils/enseignants.py` avec un dossier secret gardé hors du dépôt.
 - `og-image.jpg` : image de partage (WhatsApp, Facebook), 1200 × 630.
 
 ## Mise en ligne
