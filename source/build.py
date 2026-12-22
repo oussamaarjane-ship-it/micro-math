@@ -13,7 +13,7 @@ def cover_version(match):
 s = re.sub(r'"(couvertures/[a-z0-9-]+\.(?:jpg|jpeg|png|webp))"', cover_version, s)
 FONTS = (root/'fonts'/'fonts.css').read_text()
 s = s.replace('/*FONTS*/', FONTS)
-for k, f in [('DATA','data.js'),('QR','qrcode.js'),('GEN','gen.js'),('APP','app.js'),('PLUS','plus.js'),('COMPRIS','compris.js')]:
+for k, f in [('DATA','data.js'),('QR','qrcode.js'),('GEN','gen.js'),('APP','app.js'),('PLUS','plus.js'),('COMPRIS','compris.js'),('MENTAL','mental.js')]:
     s = s.replace('/*%s*/' % k, (d/f).read_text())
 
 s = s.replace('/*COMPRIS_CSS*/', lecons.COMPRIS_CSS)
@@ -58,6 +58,19 @@ for lv in LECONS:
     assert [(x['titre'], x['page']) for x in COMPRIS[lv['id']]] == want, f"compris/{lv['id']}.json ne suit pas les leçons de data.js"
     (root/'compris'/f"{lv['id']}.json").write_text(txt)
 s = s.replace('/*COMPRIS_V*/{}', json.dumps({k: hashlib.sha256((root/'compris'/f'{k}.json').read_bytes()).hexdigest()[:12] for k in COMPRIS}))
+
+# « Calcul mental » : une ou deux séries de 6 questions par leçon, un fichier par année.
+MENTAL = {}
+(root/'mental').mkdir(exist_ok=True)
+for lv in LECONS:
+    txt = (d/'mental'/f"{lv['id']}.json").read_text()
+    MENTAL[lv['id']] = json.loads(txt)
+    assert [x['titre'] for x in MENTAL[lv['id']]] == [x['titre'] for x in COMPRIS[lv['id']]], f"mental/{lv['id']}.json ne suit pas les leçons de data.js"
+    for q in (q for x in MENTAL[lv['id']] for se in x['series'] for q in se['q']):
+        assert q['no'] and len({q['ok'], *q['no']}) == 1 + len(q['no']), f"mental/{lv['id']}.json : choix en double, {q}"
+    (root/'mental'/f"{lv['id']}.json").write_text(txt)
+s = s.replace('/*MENTAL_V*/{}', json.dumps({k: hashlib.sha256((root/'mental'/f'{k}.json').read_bytes()).hexdigest()[:12] for k in MENTAL}))
+s = s.replace('/*MENTAL_N*/{}', json.dumps({k: [len(x['series']) for x in v] for k, v in MENTAL.items()}, separators=(',', ':')))
 
 def noscript(h1, txt):
     return f'<noscript><h1>{h1}</h1><p>{txt}</p></noscript>\n'

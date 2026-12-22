@@ -196,6 +196,7 @@ function renderLevel(id){
   const tot = lessonCount(lv);
   $('lv-act').classList.toggle('hide', isOpen(lv.id));
   $('lv-compris').href = '#compris/' + lv.id; $('lv-compris').classList.toggle('hide', !COMPRIS_V[lv.id]);
+  $('lv-mental').href = '#mental/' + lv.id; $('lv-mental').classList.toggle('hide', !MENTAL_V[lv.id]);
   $('act-fb').textContent = '';
   $('lv-sub').textContent = `${tot} étapes · ${starsOf(lv, p)} étoiles sur ${tot * 3}. Lis « Je retiens », puis gagne jusqu'à 3 étoiles par leçon.`;
   $('lv-legend').innerHTML = `<span><i style="background:var(--ok,#0f8a5f)"></i>Terminée (✓)</span><span><i style="background:var(--lv)"></i>Disponible</span><span><i style="background:var(--lock)"></i>Verrouillée</span>` + (kid() && ctrl(kid()).order ? '<span>· Les leçons s\'ouvrent dans l\'ordre</span>' : '');
@@ -245,8 +246,8 @@ function show(v){
   V.enter(v);
   curView = v;
   $('fab-back').classList.toggle('hide', v === 'accueil' || v === 'pause');
-  for (const k of ['manuel','android','compris','accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference', 'collections', 'moi', 'verifier']) $('v-' + k).classList.toggle('hide', k !== v);
-  for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils' || v === 'moi'], ['nav-reference', v === 'reference'], ['nav-collections', v === 'collections'], ['nav-compris', v === 'compris']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
+  for (const k of ['manuel','android','compris','mental','accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference', 'collections', 'moi', 'verifier']) $('v-' + k).classList.toggle('hide', k !== v);
+  for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils' || v === 'moi'], ['nav-reference', v === 'reference'], ['nav-collections', v === 'collections'], ['nav-compris', v === 'compris'], ['nav-mental', v === 'mental']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
 }
 function openLesson(it, unit, lv){
   if (!it.preview && hiddenBook(lv.id)){V.missing();return;}
@@ -261,8 +262,9 @@ function openLesson(it, unit, lv){
   const isEv = it.gen && it.gen.startsWith('eval');
   const meta = `${esc(lv.short)} · ${unit.custom ? 'Leçon ajoutée' : 'Unité ' + esc(unit.u)}${isEv ? '' : ' · Leçon ' + esc(it.n)}${it.page ? ' · Manuel p. ' + it.page : ''}`;
   const cHash = isEv || it.custom ? '' : C.hash(it, lv);
-  const comprisBtn = cHash ? ` <button type="button" class="ghost cp-more" data-compris>J’ai compris !<small>Exercices corrigés</small></button>` : '';
-  box.onclick = e => { if (e.target.closest('[data-compris]')) location.hash = cHash; };
+  const mHash = isEv || it.custom ? '' : CM.hash(it, lv);
+  const comprisBtn = (cHash ? ` <button type="button" class="ghost cp-more" data-compris>J’ai compris !<small>Exercices corrigés</small></button>` : '') + (mHash ? ` <button type="button" class="ghost cp-more" data-mental>Calcul mental<small>Avec le son</small></button>` : '');
+  box.onclick = e => { if (e.target.closest('[data-compris]')) location.hash = cHash; if (e.target.closest('[data-mental]')) location.hash = mHash; };
   const start = () => { qs = makeQs(it, unit, lv); res.length = 0; step(0); };
   const step = i => { V.stop();
     const dots = `<div class="dots">${qs.map((_, j) => `<i class="${j < i ? (res[j] ? 'ok' : 'no') : j === i ? 'cur' : ''}"></i>`).join('')}</div>`;
@@ -443,7 +445,7 @@ let lastAct = Date.now(), warned = '';
 for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, () => { lastAct = Date.now(); }, true);
 setInterval(() => {
   if (!cur || document.hidden || Date.now() - lastAct > 90000) return;
-  if (!['lesson', 'level', 'accueil', 'compris'].includes(curView)) return;
+  if (!['lesson', 'level', 'accueil', 'compris', 'mental'].includes(curView)) return;
   logDay(d => { d.sec += 5; });
   const r = blockReason(kid());
   if (r && curView !== 'lesson') showPause();
@@ -598,6 +600,7 @@ function renderRef(){
 }
 /*PLUS*/
 /*COMPRIS*/
+/*MENTAL*/
 
 // Explications indépendantes de la validation de la série.
 function mmMath(m,cp=false){
@@ -1089,8 +1092,8 @@ const V=(()=>{
 
 function route(){
   /* La 6e année s'appelle CE6 : l'identifiant interne reste « 6e », l'adresse affichée est #ce6. */
-  const h = location.hash.slice(1).replace(/^((?:compris|manuel)\/)?ce6(?=\/|$)/, (_, p) => (p || '') + '6e');
-  const shown = h.replace(/^((?:compris|manuel)\/)?6e(?=\/|$)/, '$1ce6');
+  const h = location.hash.slice(1).replace(/^((?:compris|mental|manuel)\/)?ce6(?=\/|$)/, (_, p) => (p || '') + '6e');
+  const shown = h.replace(/^((?:compris|mental|manuel)\/)?6e(?=\/|$)/, '$1ce6');
   if (shown !== location.hash.slice(1)) try { history.replaceState(null, '', '#' + shown); } catch (e) {}
   renderChip();
   if (h !== 'adulte'){adultOpen=false; V.resetFamily(true);}
@@ -1098,7 +1101,7 @@ function route(){
   if(h==='manuel' && features.manual && !blockReason(kid())){V.book();return;}
   { const m = h.match(/^manuel\/(cp|ce1|ce2|cm1|cm2|6e)\/(\d{1,4})$/); if (m && features.manual && !blockReason(kid()) && !hiddenBook(m[1])){ V.openPage(m[1], m[2]); return; } }
   if(hiddenBook(h)){V.missing();return;}
-  if(C.route(h))return;
+  if(C.route(h)||CM.route(h))return;
   if (h === 'adulte'){ renderAdult(); show('adulte'); return; }
   if (h === 'moi'){ if(kid()&&!LV(kid().level)){V.missing();return;}renderMoi(); show('moi'); return; }
   if (h.startsWith('verifier')){ renderVerif(h.split('?')[1]); show('verifier'); return; }
