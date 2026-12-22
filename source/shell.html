@@ -360,7 +360,7 @@ footer a{color:inherit}
 .mm-dots .gold{background:#efac12}
 .mm-dots .vacant{background:none;border:1px dashed var(--soft)}
 #mm-stop{position:fixed;right:14px;bottom:14px;background:#822432;color:white;z-index:11}
-.mm4[data-view=lesson] .pub,.mm4[data-view=lesson] #menu-btn,.mm4[data-view=lesson] #nav-accueil,.mm4[data-view=lesson] #menu{display:none}
+.mm4[data-view=lesson] .pub,.mm4[data-view=lesson] #menu{display:none}
 .mm4[data-view=lesson] .mlogo{height:40px}
 .mm4[data-view=lesson] .logo{font-size:33px}
 .mm4 #v-lesson{padding-top:14px}
@@ -465,29 +465,31 @@ footer a{color:inherit}
 @media(prefers-reduced-motion:no-preference){.cm-sp.on{animation:cmsp .7s infinite alternate}@keyframes cmsp{to{transform:scale(1.14)}}}
 .mm4 main a.cm-nx{color:#3b2a10;font-weight:400}.mm4 main a.cm-nx.alt{color:#ffe27a}
 .cp-more{margin-top:8px}.cp-more small{font-weight:400;margin-left:8px}
-/* Menu : un seul bouton, trois espaces. */
+/* Menu : Accueil et trois espaces. */
 .mm4 .bar{position:relative}
-.mm4 #menu-btn,.mm4 #nav-accueil{border-radius:16px;padding:6px 14px;font-weight:600;font-size:14px;gap:8px}
-.mm4 #nav-accueil{background:transparent;color:#fff;box-shadow:none}.mm4 #nav-accueil:hover{background:#ffffff22}.mm4 #nav-accueil[aria-current=page]{background:#fff;color:var(--blue);border-color:#fff;outline:0}.mm4 #nav-accueil:focus-visible{outline:3px solid var(--hl)}
-#nav-accueil svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#menu-btn path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-#menu-btn .m-close,#menu-btn[aria-expanded=true] .m-open{display:none}#menu-btn[aria-expanded=true] .m-close{display:inline}
-.mm4 #menu-btn[aria-expanded=true]{background:#fff;color:var(--blue);border-color:#fff}
-#menu{position:absolute;z-index:9;top:calc(100% + 8px);right:0;width:min(900px,100%);max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain;padding:16px;border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--edge),0 12px 34px #0b166047;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px}
-#menu h2{margin:0;padding:2px 12px 6px;font:700 28px/1.1 Caveat,cursive;color:var(--blue2)}
-#menu a{display:flex;align-items:center;gap:12px;min-height:56px;padding:7px 12px;border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.35}
-#menu a:hover,#menu a[aria-current=page]{background:var(--wash)}
-#menu a svg{flex:none;width:38px;height:38px;padding:9px;border-radius:11px;background:var(--wash);color:var(--blue2);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#menu a[aria-current=page] svg{background:var(--blue);color:#fff}
+.mm4 .top .logo{white-space:nowrap}.mm4 .acct{flex-wrap:nowrap}
+.mm4 #chip-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#menu{grid-column:1/-1;display:flex;justify-content:center;gap:6px}
+#menu i{font-style:normal}
+#menu .tab,#menu .grp>button{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:44px;padding:6px 12px;border:0;border-radius:12px;background:transparent;box-shadow:none;color:#fff;font:600 14px/1.25 Lexend,sans-serif;text-decoration:none;white-space:nowrap}
+#menu .tab{width:auto}
+#menu .tab:hover,#menu .grp>button:hover{background:#ffffff22}
+#menu .tab[aria-current=page],#menu .grp>button[aria-expanded=true],#menu .grp:has([aria-current=page])>button{background:#fff;color:var(--blue)}
+#menu:has([aria-expanded=true]) :is(.tab[aria-current=page],.grp:has([aria-current=page])>button[aria-expanded=false]){background:#ffffff2e;color:#fff}
+#menu .chev{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#menu [aria-expanded=true] .chev{transform:rotate(180deg)}
+#menu .grp{position:relative}
+#menu .panel{position:absolute;z-index:9;top:calc(100% + 8px);left:0;width:310px;padding:8px;border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--edge),0 12px 34px #0b166047}
+#menu .panel a{display:flex;align-items:center;gap:12px;min-height:56px;padding:7px 12px;border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.35}
+#menu .panel a:hover,#menu .panel a[aria-current=page]{background:var(--wash)}
+#menu .panel a svg{flex:none;width:38px;height:38px;padding:9px;border-radius:11px;background:var(--wash);color:var(--blue2);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#menu .panel a[aria-current=page] svg{background:var(--blue);color:#fff}
 #menu b{display:block;font-weight:600;font-size:15px}#menu small{display:block;font-size:13px;color:var(--soft)}
-#logout{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none;font-size:15px}
-@media(min-width:1050px){.mm4 #menu #nav-android{display:none}}
-@media(max-width:940px){#menu{grid-template-columns:repeat(2,minmax(0,1fr))}#menu>div:first-child{grid-row:span 2}}
-@media(max-width:680px){#menu>div:first-child{grid-row:auto}#menu{grid-template-columns:minmax(0,1fr);padding:10px}#menu h2{font-size:24px}#menu a{min-height:50px;padding-block:5px}.mm4 #menu-btn span,.mm4 #nav-accueil span{display:none}.mm4 #menu-btn,.mm4 #nav-accueil{padding:6px 10px;justify-content:center}.mm4 .acct{flex-wrap:nowrap;gap:6px;padding-left:8px}.mm4 #chip-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-.mm4 .top .logo{white-space:nowrap}@media(max-width:1049px){.mm4 .top .pub{display:none}}
-@media(min-width:681px) and (max-width:900px){.mm4 .logo{font-size:34px}.mm4 .mlogo{height:46px}.mm4 #chip-xp{display:none}.mm4 .acct{flex-wrap:nowrap}.mm4 #chip-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:clamp(100px,calc(100vw - 590px),180px)}}
-@media(max-width:430px){.mm4 .mlogo{display:none}}
-@media(max-width:350px){.mm4 #chip-av{display:grid}.mm4 #chip-name{position:absolute;width:1px;height:1px;clip-path:inset(50%)}.mm4 #chip{padding:4px 6px}}
+#logout{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:6px;background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none;font-size:15px}
+@media(min-width:1050px){.mm4 .top .bar{grid-template-columns:auto 1fr auto}#menu{grid-column:2;grid-row:1}.mm4 .acct{grid-column:3}.mm4 #chip-name{max-width:150px}}
+@media(min-width:1050px) and (max-width:1239px){#menu{gap:0}#menu .tab,#menu .grp>button{padding-inline:9px}.mm4 #chip-xp{display:none}}
+@media(max-width:1049px){.mm4 .top .pub{display:none}#menu .grp:last-child .panel{left:auto;right:0}}
+@media(max-width:680px){#menu{display:grid;grid-template-columns:repeat(4,auto);justify-content:stretch;gap:2px}#menu i{display:none}#menu span{text-transform:capitalize}#menu .panel span,#menu .panel button span{text-transform:none}#menu .tab,#menu .grp>button{width:100%;padding-inline:4px;gap:2px;font-size:clamp(12px,3.6vw,14px)}#menu .grp{position:static}#menu .grp .panel,#menu .grp:last-child .panel{left:0;right:0;width:auto}}
 </style>
 </head>
 <body class="mm4">
@@ -495,26 +497,24 @@ footer a{color:inherit}
   <div class="wrap bar">
     <div class="brand"><img src="logo-micro-blanc.svg" alt="Collection Micro" class="mlogo" width="120" height="120"><div><a href="#accueil" class="logo">Micro <span>Math</span></a><p class="pub">Mathématiques · enseignement primaire · Les Juniors, Édition et Diffusion</p></div></div>
     <div class="acct">
-      <a href="#accueil" id="nav-accueil" class="navbtn" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a>
-      <button type="button" id="menu-btn" class="navbtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="m-open" d="M4 7h16M4 12h16M4 17h16"/><path class="m-close" d="M6 6l12 12M18 6 6 18"/></svg><span>Menu</span></button>
       <a href="#profils" id="chip"><span class="av" id="chip-av">?</span><span id="chip-name">Se connecter</span><span class="xpchip" id="chip-xp"></span></a>
     </div>
-    <nav id="menu" aria-label="Menu" hidden>
-      <div><h2>Espace élève</h2>
+    <nav id="menu" aria-label="Menu">
+      <a href="#accueil" id="nav-accueil" class="tab">Accueil</a>
+      <div class="grp"><button type="button" aria-expanded="false" aria-controls="esp-eleve"><span><i>Espace </i>élève</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+        <div class="panel" id="esp-eleve" hidden>
         <a href="#manuel" id="nav-manuel" class="hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-8-1.6V18c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6V4.4C17 4 14 4.4 12 6zM12 6v13.6"/></svg><span><b>Mon manuel</b><small>Retrouve la page de ton livre</small></span></a>
         <a href="#compris" id="nav-compris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><b>J’ai compris !</b><small>Exercices corrigés</small></span></a>
         <a href="#mental" id="nav-mental"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h6M8 5v6M14 8h6M5.5 14.5l5 5M10.5 14.5l-5 5M14 15.5h6M14 19h6"/></svg><span><b>Calcul mental</b><small>Calcule dans ta tête</small></span></a>
-      </div>
-      <div><h2>Espace parents</h2>
-        <a href="#adulte" id="nav-adulte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg><span><b>Suivi de mon enfant</b><small>Progrès, temps et règles</small></span></a>
-        <a href="#android" id="nav-android" class="hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h10v19H7zM11 18.5h2"/></svg><span><b>Application Android</b><small>Micro Math sur ton téléphone</small></span></a>
-      </div>
-      <div><h2>Espace enseignant</h2>
+      <button type="button" id="logout" class="hide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Se déconnecter</span></button>
+        </div></div>
+      <a href="#adulte" id="nav-adulte" class="tab"><span><i>Espace </i>parents</span></a>
+      <div class="grp"><button type="button" aria-expanded="false" aria-controls="esp-prof"><span><i>Espace </i>enseignant</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+        <div class="panel" id="esp-prof" hidden>
         <a href="/enseignants/" id="nav-prof"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20l4-4 4 4M7 9h6M7 12h4"/></svg><span><b>Solutions des manuels</b><small>Avec le code enseignant</small></span></a>
         <a href="#guides" id="nav-reference"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9.5 11h6M9.5 15h6"/></svg><span><b>Guides pédagogiques</b><small>Les guides à consulter</small></span></a>
         <a href="#collections" id="nav-collections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16.2 5.8l3.8-1 2 14.2-3.8 1z"/></svg><span><b>Nos collections</b><small>Tous les livres</small></span></a>
-      </div>
-      <button type="button" id="logout" class="hide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Se déconnecter</span></button>
+        </div></div>
     </nav>
   </div>
 </header>

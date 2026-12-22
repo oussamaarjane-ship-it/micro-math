@@ -746,16 +746,15 @@ const V=(()=>{
   $('lock').textContent='Quitter';
   $('gate-fb').setAttribute('role','alert');
   if(features.manual)$('nav-manuel').classList.remove('hide');
-  const menu=$('menu'),menuBtn=$('menu-btn');
-  const setMenu=open=>{menu.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open))};
-  menuBtn.addEventListener('click',()=>setMenu(menu.hidden));
-  menu.addEventListener('click',e=>{if(e.target.closest('a,button'))setMenu(false)});
-  document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#menu,#menu-btn'))setMenu(false)});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);menuBtn.focus()}});
-  document.addEventListener('focusin',e=>{if(!menu.hidden&&!e.target.closest('#menu,#menu-btn'))setMenu(false)});
-  window.addEventListener('hashchange',()=>setMenu(false));
+  const tabs=[...document.querySelectorAll('#menu [aria-controls]')];
+  const openTab=()=>tabs.find(t=>t.getAttribute('aria-expanded')==='true');
+  const setMenu=tab=>{for(const t of tabs){t.setAttribute('aria-expanded',String(t===tab));$(t.getAttribute('aria-controls')).hidden=t!==tab}};
+  for(const t of tabs)t.addEventListener('click',()=>setMenu(t===openTab()?null:t));
+  document.addEventListener('click',e=>{if(openTab()&&(!e.target.closest('#menu .grp')||e.target.closest('.panel a,.panel button')))setMenu(null)});
+  document.addEventListener('keydown',e=>{const t=openTab();if(e.key==='Escape'&&t){setMenu(null);t.focus()}});
+  document.addEventListener('focusin',e=>{const t=openTab();if(t&&!t.parentNode.contains(e.target))setMenu(null)});
+  window.addEventListener('hashchange',()=>setMenu(null));
   if(features.android){
-    $('nav-android').classList.remove('hide');
     document.querySelector('footer a[href="#collections"]').insertAdjacentHTML('afterend',' · <a href="#android">Application Android</a>');
   }
   const opts=l=>`<option value="">Année</option>`+LEVELS.map(x=>`<option value="${x.id}" ${l===x.id?'selected':''}>${esc(x.name)} · ${esc(x.short)} ${esc(x.edition||'')}</option>`).join('');
