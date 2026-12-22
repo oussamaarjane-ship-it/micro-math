@@ -65,7 +65,7 @@ th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line)}th{bord
 <div class="in gate" id="gate"><div>
 <h1>Espace enseignant</h1>
 <p>Les solutions des manuels Micro Math, du CP au CE6, vérifiées et expliquées. Cet espace est réservé aux enseignants.</p>
-<form id="form"><label for="code">Code enseignant</label><div><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX"><button id="go">Ouvrir</button></div><p id="msg" role="status"></p></form>
+<form id="form"><label for="code">Code enseignant</label><div><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Votre code"><button id="go">Ouvrir</button></div><p id="msg" role="status"></p></form>
 <a class="ret" href="/">Retour au site Micro Math</a>
 </div>
 <svg viewBox="0 0 400 400" aria-hidden="true"><path d="M70 60h250a16 16 0 0 1 16 16v272a16 16 0 0 1-16 16H70z" fill="#0f1d70"/><path d="M58 44h250a16 16 0 0 1 16 16v272a16 16 0 0 1-16 16H58z" fill="#fff"/><path d="M110 44v304" stroke="#e0343f" stroke-width="3"/><g stroke="#c9d3f5" stroke-width="2"><path d="M58 92h266M58 132h266M58 172h266M58 212h266M58 252h266M58 292h266"/></g><g fill="#1b2fa6" opacity=".22"><rect x="126" y="106" width="150" height="16" rx="8"/><rect x="126" y="146" width="108" height="16" rx="8"/><rect x="126" y="266" width="164" height="16" rx="8"/><rect x="126" y="306" width="90" height="16" rx="8"/></g><path d="M164 208v-28a42 42 0 0 1 84 0v28" fill="none" stroke="#141a3a" stroke-width="15"/><rect x="142" y="204" width="128" height="98" rx="16" fill="#ffe94d"/><path d="M206 204h48a16 16 0 0 1 16 16v66a16 16 0 0 1-16 16h-48z" fill="#f2cf1d"/><circle cx="206" cy="244" r="13" fill="#141a3a"/><path d="M200 248h12l5 30h-22z" fill="#141a3a"/></svg>
@@ -126,7 +126,7 @@ function niveau(id){
   $('ch').replaceChildren(...l.l.map(x=>{const o=el('option','',x.n+'. '+x.t);o.value=x.n;return o}));$('ch').onchange=e=>lecon(l,l.l.find(x=>x.n===e.target.value));
   lecon(l,l.l.find(x=>x.ok)||l.l[0])}
 $('form').addEventListener('submit',async e=>{e.preventDefault();$('go').disabled=true;$('msg').textContent='Vérification…';
-  try{D=await ouvrir($('code').value);$('msg').textContent=D?'':"Ce code n'est pas valable. Vérifiez les lettres et les chiffres."}catch{$('msg').textContent='Ouverture impossible sur ce navigateur.'}
+  try{D=await ouvrir($('code').value);$('msg').textContent=D?'':"Ce code n'est pas valable. Vérifiez-le, puis réessayez."}catch{$('msg').textContent='Ouverture impossible sur ce navigateur.'}
   $('go').disabled=false;if(!D)return;$('code').value='';
   $('nav').replaceChildren(...D.map(l=>{const n=el('button','',l.court);n.dataset.id=l.id;n.onclick=()=>niveau(l.id);return n}));
   $('gate').hidden=true;$('top').hidden=$('main').hidden=false;niveau((D.find(l=>l.l.some(x=>x.ok))||D[0]).id);scrollTo(0,0)});
