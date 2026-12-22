@@ -61,16 +61,22 @@ const C = (() => {
     }
     draw();
   }
+  /* année à afficher dans une rubrique (compris, mental), ou '' si la page montrée est déjà une autre : pause, manuel caché, année verrouillée */
+  function pick(page, asked, versions){
+    const k = kid();
+    if (k && blockReason(k)){ showPause(); return ''; }
+    const ok = id => id && versions[id] && LEVELS.some(l => l.id === id);
+    if (asked && hiddenBook(asked)){ V.missing(); return ''; }
+    const id = [asked, k && k.level, V.lastLevel].find(ok) || 'cp';
+    if (k && ctrl(k).lock && k.level !== id){ toast('Cette année est verrouillée par un adulte.'); location.hash = ok(k.level) ? page + '/' + k.level : k.level; return ''; }
+    return id;
+  }
   /* #compris, #compris/ce2, #compris/ce2/5 */
   function route(h){
     const m = h.match(/^compris(?:\/([a-z0-9]+)(?:\/(\d{1,2}))?)?$/); if (!m) return false;
-    const k = kid();
-    if (k && blockReason(k)){ showPause(); return true; }
-    const ok = id => id && COMPRIS_V[id] && LEVELS.some(l => l.id === id);
-    if (m[1] && hiddenBook(m[1])){ V.missing(); return true; }
-    let id = [m[1], k && k.level, V.lastLevel].find(ok) || 'cp';
-    if (k && ctrl(k).lock && k.level !== id){ toast('Cette année est verrouillée par un adulte.'); location.hash = ok(k.level) ? 'compris/' + k.level : k.level; return true; }
-    render(id, id === m[1] ? +m[2] || 0 : 0); return true;
+    const id = pick('compris', m[1], COMPRIS_V);
+    if (id) render(id, id === m[1] ? +m[2] || 0 : 0);
+    return true;
   }
-  return {route, hash};
+  return {route, hash, lessons, posOf, shut, pick};
 })();

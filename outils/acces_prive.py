@@ -40,7 +40,8 @@ with tempfile.TemporaryDirectory() as t:
     shutil.copytree(ROOT, site, ignore=shutil.ignore_patterns('.git', 'guides'))
     subprocess.run([sys.executable, str(site / 'source/build.py')], check=True)
     contenu = (site / 'index.html').read_bytes()
-    shutil.copytree(site / 'compris', ROOT / 'compris', dirs_exist_ok=True)
+    for dossier in ('compris', 'mental'):
+        shutil.copytree(site / dossier, ROOT / dossier, dirs_exist_ok=True)
 
 sel, iv = os.urandom(24), os.urandom(12)
 paquet = {'s': b64(sel), 'i': b64(iv), 'k': ancien['k'], 'c': b64(cle(code, sel, ancien['k']).encrypt(iv, contenu, None))}
