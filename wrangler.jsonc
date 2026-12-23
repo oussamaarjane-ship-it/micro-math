@@ -1,0 +1,7 @@
+{
+  // Hébergement Cloudflare : site statique, sans code serveur (visites gratuites et sans limite).
+  // "name" doit être identique au nom du projet dans Cloudflare.
+  "name": "micro-math",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "not_found_handling": "404-page" }
+}
