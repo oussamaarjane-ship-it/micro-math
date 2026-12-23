@@ -19,9 +19,7 @@ Site d'entraînement de la collection **Micro Math** : mathématiques de l'ensei
 
 ## Mise en ligne
 
-Chaque modification de `main` est aussi publiée automatiquement par Cloudflare (réglages : `wrangler.jsonc`, fichiers exclus : `.assetsignore`), à l'adresse https://micro-math.oussamaarjane10.workers.dev. Le domaine passera de GitHub Pages à Cloudflare.
-
-Hébergé avec GitHub Pages. Pour un nom de domaine personnalisé, ajouter un fichier `CNAME` contenant le domaine (ex. `micromath.ma`) et configurer le DNS chez le registraire.
+Le site est servi par Cloudflare (Worker `micro-math`, fichiers statiques seulement) : chaque modification de `main` est publiée automatiquement en une minute environ. Réglages dans `wrangler.jsonc`, fichiers non publiés dans `.assetsignore` (25 Mio maximum par fichier). Le DNS de `micromath.ma` est géré dans Cloudflare ; `www` redirige vers `micromath.ma`.
 
 © 2025 Dar Ouma. Tous droits réservés. Toute reproduction ou diffusion, même partielle, est interdite sans l'autorisation écrite de l'éditeur.
 
