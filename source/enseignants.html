@@ -39,7 +39,7 @@ h2{font-size:clamp(26px,3.6vw,40px);line-height:1.1;margin:0 0 18px;text-wrap:ba
 .tete h2{flex:1 1 320px}
 h3{font-size:22px;margin:44px 0 16px}h3 small{display:block;font-size:14.5px;font-weight:400;color:var(--soft)}
 article{border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;margin-bottom:22px}
-.q{padding:20px 22px}.q.im{background:#fff;color:#141a3a}
+.q{padding:20px 22px}.q.im{background:#fff;color:#141a3a}.corail{filter:url(#corail)}.sauge{filter:url(#sauge)}.prune{filter:url(#prune)}
 .q h4,.r h4{margin:0 0 8px;font-size:15px}
 .q h4{color:#545c84}.q:not(.im) h4{color:var(--soft)}
 .q p{margin:0;max-width:68ch}.q img{display:block;height:auto;max-width:100%}
@@ -74,6 +74,8 @@ th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line)}th{bord
 </header>
 <main class="in" id="main" hidden><aside><div id="li"></div><select id="ch" aria-label="Leçon"></select></aside><div id="zone"></div></main>
 <script id="coffre" type="application/json">__COFFRE__</script>
+<!-- Teintes douces des images dont le manuel n'existe qu'en noir. Les images restent noires dans les fichiers : effacer ces filtres suffit pour revenir au noir. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="corail" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues="0.173 0.408 0.8 0.98 1"/><feFuncG type="table" tableValues="0.149 0.235 0.424 0.745 1"/><feFuncB type="table" tableValues="0.275 0.345 0.314 0.573 1"/></feComponentTransfer></filter><filter id="sauge" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues="0.102 0.173 0.259 0.69 1"/><feFuncG type="table" tableValues="0.18 0.384 0.557 0.855 1"/><feFuncB type="table" tableValues="0.22 0.376 0.431 0.651 1"/></feComponentTransfer></filter><filter id="prune" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues="0.18 0.408 0.565 0.816 1"/><feFuncG type="table" tableValues="0.133 0.298 0.431 0.722 1"/><feFuncB type="table" tableValues="0.298 0.557 0.737 0.91 1"/></feComponentTransfer></filter></svg>
 <script>{
 // Le contenu est chiffré (AES-GCM). La clé est elle-même enfermée une fois par code (PBKDF2-SHA-256) :
 // la page ne contient ni les solutions ni les codes.
@@ -117,7 +119,7 @@ async function lecon(l,x){
   bt.id='cache';bt.onclick=()=>{cache=!cache;maj()};maj();t.append(el('h2','',x.t),bt);z.replaceChildren(t);
   for(const s of L.s){const h=el('h3'),p=s.t.split(' · ');if(p[1])h.append(el('small','',p[0]));h.append(p[1]||p[0]);z.append(h);
     for(const e of s.e){const a=el('article'),q=el('div','q'+(e.i?' im':'')),r=el('div','r');q.append(el('h4','','Exercice '+e.n));
-      if(e.i){const i=new Image(e.i.w,e.i.h);i.src='data:image/webp;base64,'+e.i.s;i.alt="Énoncé de l'exercice "+e.n+' dans le manuel';i.style.width=Math.round(e.i.w*1.12)+'px';q.append(i)}
+      if(e.i){const i=new Image(e.i.w,e.i.h);i.src='data:image/webp;base64,'+e.i.s;i.alt="Énoncé de l'exercice "+e.n+' dans le manuel';if(!e.i.c)i.className=/exerce/.test(s.t)?'sauge':/évalue/.test(s.t)?'prune':'corail';i.style.width=Math.round(e.i.w*1.12)+'px';q.append(i)}
       for(const k of e.q)q.append(riche(el('p'),k));
       r.append(el('h4','','Réponse'),...reponse(e.r));a.append(q,r);z.append(a)}}}
 function niveau(id){
