@@ -755,7 +755,7 @@ const V=(()=>{
   document.addEventListener('focusin',e=>{const t=openTab();if(t&&!t.parentNode.contains(e.target))setMenu(null)});
   window.addEventListener('hashchange',()=>setMenu(null));
   if(features.android){
-    document.querySelector('footer a[href="#collections"]').insertAdjacentHTML('afterend',' · <a href="#android">Application Android</a>');
+    document.querySelector('footer a[href="#collections"]').insertAdjacentHTML('afterend',' <a href="#android">Application Android</a>');
   }
   const opts=l=>`<option value="">Année</option>`+LEVELS.map(x=>`<option value="${x.id}" ${l===x.id?'selected':''}>${esc(x.name)} · ${esc(x.short)} ${esc(x.edition||'')}</option>`).join('');
   let chosen=null,stage='ask',simple=true;

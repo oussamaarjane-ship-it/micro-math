@@ -159,8 +159,13 @@ textarea{width:100%;min-height:300px;font:15px/1.6 ui-monospace,Menlo,monospace;
 .hand{font-family:Caveat,cursive;line-height:1.1}
 .fab{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:8;display:inline-flex;align-items:center;gap:4px;min-height:60px;padding:8px 20px 8px 12px;border-radius:999px;background:var(--hl);color:#141a3a;font:700 18px Lexend,sans-serif;box-shadow:0 4px 0 #b39d00,0 6px 18px #0003}
 .toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:9;max-width:calc(100% - 32px)}
-footer{padding-bottom:96px!important;border-top:3px solid var(--line);margin-top:20px;font-size:13px;color:var(--soft)}
+/* Page courte sur grand écran : le pied de page reste collé en bas de la fenêtre. */
+body{min-height:100vh}
+footer{position:sticky;top:100vh;padding-block:24px 20px!important;border-top:3px solid var(--line);font-size:13px;color:var(--soft)}
 footer p{margin:0 0 6px;max-width:900px}
+footer p:last-child{margin-bottom:0}
+@media(max-width:600px){footer{margin-top:18px}}
+footer .flinks{display:flex;flex-wrap:wrap;column-gap:22px;max-width:none}
 footer b{color:var(--ink)}
 /* adult */
 .gate{max-width:520px;margin:0 auto}
@@ -704,7 +709,7 @@ footer a{color:inherit}
   <div class="fjun"><img src="logo-juniors.png" alt="Les Juniors, Édition et Diffusion" width="480" height="327"></div>
   <p><b>Micro Math</b> · Mathématiques, enseignement primaire de la 1re à la 6e année · Adapté au programme marocain.</p>
   <p>Auteurs : équipe d'inspecteurs pédagogiques et de professeurs. Éditeur : Dar Ouma.</p>
-  <p><a href="#verifier">Vérifier un certificat</a> · <a href="#compris">J’ai compris ! Exercices corrigés</a> · <a href="#mental">Calcul mental</a> · <a href="#guides">Guides pédagogiques</a> · <a href="/enseignants/">Espace enseignant</a> · <a href="#collections">Nos collections</a></p>
+  <p class="flinks"><a href="#verifier">Vérifier un certificat</a> <a href="#compris">J’ai compris ! Exercices corrigés</a> <a href="#mental">Calcul mental</a> <a href="#guides">Guides pédagogiques</a> <a href="/enseignants/">Espace enseignant</a> <a href="#collections">Nos collections</a></p>
   <p>Les profils, résultats et photos restent sur l'appareil utilisé : rien n'est envoyé en ligne.</p>
   <p>© 2025 Dar Ouma. Tous droits réservés. Toute reproduction ou diffusion, même partielle, du contenu de ce site est interdite sans l'autorisation écrite de l'éditeur.</p>
 </div></footer>
