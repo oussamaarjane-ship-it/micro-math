@@ -242,11 +242,18 @@ function makeQs(it, unit, lv){
   return (it.gen.startsWith('eval') ? shuf(out) : out).map(q => ({...adapt(q, d), hint:it.gen.startsWith('eval') ? '' : hint}));
 }
 let curView = '';
+/* Page « Espace élève » (#eleve) : c'est elle qu'ouvre le QR code imprimé (micromath.ma/eleve).
+   Mêmes liens que la liste du menu, plus le chemin des leçons. */
+function renderEleve(){
+  const k = kid(), lv = k && LV(k.level);
+  const lecons = `<a href="#${lv ? (lv.id === '6e' ? 'ce6' : lv.id) : 'accueil'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.7l-5.4 3 1.1-6.1L3.2 9.4l6.1-.8z"/></svg><span><b>Mes leçons</b><small>${lv ? esc(lv.name) : 'Choisis ton année'}</small></span></a>`;
+  $('eleve-box').innerHTML = lecons + [...$('esp-eleve').querySelectorAll('a:not(.hide)')].map(a => `<a href="${a.getAttribute('href')}">${a.innerHTML}</a>`).join('');
+}
 function show(v){
   V.enter(v);
   curView = v;
   $('fab-back').classList.toggle('hide', v === 'accueil' || v === 'pause');
-  for (const k of ['manuel','android','compris','mental','accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference', 'collections', 'moi', 'verifier']) $('v-' + k).classList.toggle('hide', k !== v);
+  for (const k of ['manuel','android','eleve','compris','mental','accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference', 'collections', 'moi', 'verifier']) $('v-' + k).classList.toggle('hide', k !== v);
   for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils' || v === 'moi'], ['nav-reference', v === 'reference'], ['nav-collections', v === 'collections'], ['nav-compris', v === 'compris'], ['nav-mental', v === 'mental']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
 }
 function openLesson(it, unit, lv){
@@ -1114,6 +1121,7 @@ function route(){
   if(h==='profils'){renderKids();show('profils');$('newkid').classList.add('hide');return;}
   const k = kid();
   if (k && blockReason(k)){ showPause(); return; }
+  if (h === 'eleve'){ renderEleve(); show('eleve'); return; }
   if (LV(h)){ if (k && ctrl(k).lock && k.level !== h){ toast('Cette année est verrouillée par un adulte.'); location.hash = k.level; return; } renderLevel(h); show('level'); V.path(); return; }
   renderHome(); show('accueil');
 }

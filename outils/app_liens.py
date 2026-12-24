@@ -1,6 +1,7 @@
 """Liens fixes imprimés dans les manuels (QR codes) : python3 outils/app_liens.py
 
-Crée app/index.html (lien général) et app/<année>/index.html (un par manuel).
+Crée app/index.html (lien général), app/<année>/index.html (un par manuel)
+et eleve/index.html (Espace élève, toujours sur le site).
 Ces adresses ne doivent jamais changer : elles sont imprimées dans les livres.
 Seule la destination change, ici :
 
@@ -8,7 +9,7 @@ Seule la destination change, ici :
 - PLAY_STORE rempli (lien de l'application sur Google Play) : les téléphones Android
   sont envoyés vers l'application, les autres (iPhone, ordinateur) restent sur le site.
 
-Après une modification, relancer le script et publier le dossier app/.
+Après une modification, relancer le script et publier les dossiers app/ et eleve/.
 """
 import pathlib, html
 
@@ -51,3 +52,7 @@ for lid, tag, titre in LIENS:
     site = f'/{tag}/' if tag else '/'
     (dossier / 'index.html').write_text(PAGE.format(titre=titre, titre_html=html.escape(titre), site=site, play=PLAY_STORE))
     print(f'/app/{lid + "/" if lid else ""} -> {site}' + (f' (Android : {PLAY_STORE})' if PLAY_STORE else ''))
+
+(ROOT / 'eleve').mkdir(exist_ok=True)
+(ROOT / 'eleve/index.html').write_text(PAGE.format(titre='Espace élève · Micro Math', titre_html='l’Espace élève', site='/#eleve', play=''))
+print('/eleve/ -> /#eleve')

@@ -484,6 +484,12 @@ footer a{color:inherit}
 #menu .chev{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #menu [aria-expanded=true] .chev{transform:rotate(180deg)}
 #menu .grp{position:relative}
+.el-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.el-grid a{display:flex;align-items:center;gap:18px;min-height:112px;padding:18px 22px;border-radius:20px;background:var(--paper);color:var(--ink);text-decoration:none;line-height:1.35;box-shadow:0 0 0 1px var(--edge),0 6px 18px #0b16601a}
+.el-grid a:hover{background:var(--wash)}
+.el-grid svg{flex:none;width:60px;height:60px;padding:14px;border-radius:16px;background:var(--wash);color:var(--blue2);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.el-grid b,.el-grid small{display:block}.el-grid b{font-size:21px}.el-grid small{font-size:16px;color:var(--soft)}
+@media(max-width:680px){.el-grid{grid-template-columns:1fr;gap:12px}.el-grid a{min-height:92px;padding:14px 16px;gap:14px}}
 #menu .panel{position:absolute;z-index:9;top:calc(100% + 8px);left:0;width:310px;padding:8px;border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--edge),0 12px 34px #0b166047}
 #menu .panel a{display:flex;align-items:center;gap:12px;min-height:56px;padding:7px 12px;border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.35}
 #menu .panel a:hover,#menu .panel a[aria-current=page]{background:var(--wash)}
@@ -526,6 +532,7 @@ footer a{color:inherit}
 
 <main>
 <section id="v-manuel" class="band hide"><div class="wrap mm-narrow" id="book-form"></div></section>
+<section id="v-eleve" class="band hide"><div class="wrap"><h2>Espace élève</h2><p class="sub">Que veux-tu faire aujourd’hui ?</p><div class="el-grid" id="eleve-box"></div></div></section>
 <section id="v-compris" class="band hide"><div class="wrap" id="compris-box"></div></section>
 <section id="v-mental" class="band hide"><div class="wrap" id="mental-box"></div></section>
 <section id="v-android" class="band hide"><div class="wrap mm-narrow" id="app-detail"></div></section>

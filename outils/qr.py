@@ -1,6 +1,6 @@
 """QR codes des manuels : python3 outils/qr.py [domaine] [dossier]
 
-Un QR général + un QR par manuel, vers les liens fixes de app_liens.py
+Un QR général, un QR Espace élève (https://micromath.ma/eleve) + un QR par manuel, vers les liens fixes de app_liens.py
 (https://micromath.ma/app/ce2, ...). Pour chaque QR :
 - .svg : vectoriel, QR seul (pour la mise en page du livre, taille libre) ;
 - .png : 300 dpi, QR + titre et adresse en dessous ;
@@ -18,10 +18,10 @@ from reportlab.lib.utils import ImageReader
 DOM = (sys.argv[1] if len(sys.argv) > 1 else 'micromath.ma').replace('https://', '').rstrip('/')
 OUT = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else 'qr')
 OUT.mkdir(parents=True, exist_ok=True)
-L = [('app', '', 'Micro Math'), ('cp', 'cp', 'Micro Math · 1re année (CP)'),
-     ('ce1', 'ce1', 'Micro Math · 2e année (CE1)'), ('ce2', 'ce2', 'Micro Math · 3e année (CE2)'),
-     ('cm1', 'cm1', 'Micro Math · 4e année (CM1)'), ('cm2', 'cm2', 'Micro Math · 5e année (CM2)'),
-     ('ce6', 'ce6', 'Micro Math · 6e année (CE6)')]
+L = [('app', 'app', 'Micro Math'), ('eleve', 'eleve', 'Micro Math · Espace élève'), ('cp', 'app/cp', 'Micro Math · 1re année (CP)'),
+     ('ce1', 'app/ce1', 'Micro Math · 2e année (CE1)'), ('ce2', 'app/ce2', 'Micro Math · 3e année (CE2)'),
+     ('cm1', 'app/cm1', 'Micro Math · 4e année (CM1)'), ('cm2', 'app/cm2', 'Micro Math · 5e année (CM2)'),
+     ('ce6', 'app/ce6', 'Micro Math · 6e année (CE6)')]
 font = lambda s, b=True: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if b else ''), s)
 
 def qr(data, **kw):
@@ -32,7 +32,7 @@ def qr(data, **kw):
 
 pngs = []
 for name, path, title in L:
-    url = f'https://{DOM}/app' + (f'/{path}' if path else '')
+    url = f'https://{DOM}/{path}'
     q = qr(url, box_size=60)
     qr(url, image_factory=qrcode.image.svg.SvgPathImage).make_image().save(OUT / f'qr-micromath-{name}.svg')
     qi = q.make_image(fill_color='black', back_color='white').convert('RGB')
