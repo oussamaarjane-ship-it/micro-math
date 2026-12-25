@@ -1,0 +1,12 @@
+{
+  "android": {
+    "enabled": false,
+    "storeUrl": "",
+    "badge": "badges/google-play-fr.svg"
+  },
+  "ios": {
+    "enabled": false,
+    "storeUrl": "",
+    "badge": "badges/app-store-fr.svg"
+  }
+}

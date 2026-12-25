@@ -1,0 +1,34 @@
+/* Application mobile : section de l'accueil, page « Télécharge Micro Math » et pages /app/ */
+.ac-tab,.ac-tel{overflow:hidden;background:#0d1230;box-shadow:0 0 0 1px #ffffff30 inset,0 26px 50px #060c3a73}
+.ac-tab{padding:2.6%;border-radius:22px}.ac-tel{padding:6px;border-radius:26px}
+.ac-tab img,.ac-tel img{display:block;width:100%;height:auto;border-radius:12px}.ac-tel img{border-radius:20px}
+.ma-duo{position:relative;margin:0;padding:0 9% 40px 0;perspective:1400px}
+.ma-duo .ac-tab{transform:rotateY(-9deg) rotateX(3deg)}.ma-duo .ac-tel{position:absolute;right:0;bottom:0;width:26%;transform:rotateY(-9deg)}
+.ma-duo figcaption{position:absolute;left:4px;bottom:0;font-size:14px}
+.ma-lieux{display:flex;flex-wrap:wrap;gap:14px;margin:0;padding:0;list-style:none}
+.ma-lieu{flex:1 1 200px;max-width:290px;display:grid;gap:7px;align-content:start}
+.ma-lieu small{font-size:14px;line-height:1.4}
+.ma-bientot{--ma-fond:#fff;display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 16px;border:2px dashed #1b2fa680;border-radius:16px;background:#ffffffb8;color:#1b2fa6}
+.ma-bientot svg{flex:none}.ma-bientot b{font-size:15.5px;line-height:1.3;font-weight:600}
+/* badges officiels : ni déformés, ni inclinés, ni animés ; marge libre d'un quart de leur hauteur */
+.ma-badge{display:block;width:fit-content;padding:14px;margin:-6px 0 -6px -14px;border-radius:12px}
+.ma-badge img{display:block;height:56px;width:auto}
+.ma-legal.ma-legal{max-width:none;margin:14px 0 0;font-size:13px;line-height:1.45}
+.ma-page{--b:#1b2fa6;color:var(--ink)}
+.ma-haut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(26px,5vw,64px);align-items:center;padding:clamp(24px,4vw,52px);border-radius:28px;background:#ffe94d;color:#141a3a}
+.ma-logo{display:flex;align-items:center;gap:10px;width:fit-content;margin:0 0 18px;padding:7px 16px 7px 10px;border-radius:14px;background:#fff;color:#1b2fa6}.ma-logo b{font:700 32px/1 Caveat,cursive}.ma-logo span{padding:0 .1em;background:linear-gradient(transparent 62%,#ffe94d 62% 88%,transparent 88%)}
+.ma-niveau{width:fit-content;margin:0 0 10px;padding:5px 12px;border-radius:9px;background:#1b2fa6;color:#fff;font-weight:600;font-size:15px}
+.ma-page .ma-titre{margin:0 0 12px;font:700 clamp(31px,4vw,50px)/1.1 Lexend,sans-serif;letter-spacing:-.04em;color:#1b2fa6;outline:0}
+.ma-intro{max-width:30em;margin:0 0 22px;font-size:clamp(16px,1.4vw,19px);line-height:1.5}
+.ma-autre{margin:14px 0 0;font-size:15px;line-height:1.5}.ma-page .ma-autre a{color:#1b2fa6;font-weight:600;text-decoration:underline}
+.ma-page .ma-tout{display:inline;min-height:44px;padding:0 2px;border:0;background:none;box-shadow:none;color:#1b2fa6;font:600 15px Lexend,sans-serif;text-decoration:underline;cursor:pointer}
+.ma-page a.ma-suite.ma-suite{display:flex;align-items:center;justify-content:center;width:fit-content;min-height:54px;margin-top:22px;padding:10px 26px;border-radius:15px;background:#1b2fa6;color:#fff;font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 4px 0 #0e1b6b}
+.ma-page a.ma-suite.ma-seconde{background:#ffffffb8;color:#1b2fa6;box-shadow:inset 0 0 0 2px #1b2fa6}
+.ma-page a:focus-visible,.ma-page button:focus-visible,.ma-badge:focus-visible{outline:3px solid #1b2fa6;outline-offset:3px}
+.ma-bas{padding:clamp(24px,3.4vw,44px) clamp(4px,2vw,24px) 10px}.ma-page h2{margin:0 0 14px;font:700 clamp(21px,2.2vw,28px)/1.25 Lexend,sans-serif;letter-spacing:-.025em}
+.ma-qr{display:flex;align-items:center;gap:clamp(18px,3vw,34px);margin-bottom:clamp(26px,3.4vw,44px)}.ma-qr svg{flex:none;width:clamp(150px,18vw,210px);height:auto;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line)}.ma-qr p{max-width:32em;margin:0;font-size:17px;line-height:1.5}.ma-qr h2{margin-bottom:8px}
+.ma-guide>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.ma-guide details{padding:6px 20px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}.ma-guide summary{min-height:44px;display:list-item;padding:9px 0;font-weight:600;font-size:17px;cursor:pointer}.ma-guide p{margin:0 0 8px;color:var(--soft)}.ma-guide ol{margin:0 0 14px;padding-left:22px;line-height:1.6}
+@media(prefers-reduced-motion:no-preference){.ma-duo .ac-tab{animation:ma-flotte 7s ease-in-out infinite alternate}.ma-duo .ac-tel{animation:ma-flotte 7s -3.5s ease-in-out infinite alternate}@keyframes ma-flotte{from{translate:0 -4px}to{translate:0 6px}}}
+@media(max-width:860px){.ma-haut{grid-template-columns:minmax(0,1fr)}.ma-duo{width:min(100%,560px);margin-inline:auto}}
+@media(max-width:640px){.ma-haut{padding:22px 18px 26px;border-radius:22px}.ma-page a.ma-suite.ma-suite{width:100%}.ma-lieu{flex-basis:100%;max-width:none}.ma-guide>div{grid-template-columns:minmax(0,1fr)}.ma-qr{align-items:start}.ma-qr svg{width:128px}.ma-qr p{font-size:16px}}

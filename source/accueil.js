@@ -1,21 +1,18 @@
 /* ---------- page d'accueil : présentation de la collection ----------
-   Hero, démonstration animée, essai sans profil, étapes, application.
+   Hero, démonstration animée, étapes, application.
    Les images de l'interface (accueil/*.jpg) sont de vraies captures du site : node outils/captures_accueil.js */
 const AC = (() => {
-  const TRY = {level: 'cm1', page: 40};
   const shot = (name, alt = '') => `<img src="accueil/${name}.jpg" alt="${alt}" decoding="async">`;
   const book = (id, extra = '') => { const l = LEVELS.find(x => x.id === id), src = l && (l.image || BOOKS[id]); return src ? `<span class="ac-livre ${extra}"><img src="${src}" alt="" decoding="async"></span>` : ''; };
   const tablet = img => `<div class="ac-tab">${img}</div>`, phone = img => `<div class="ac-tel">${img}</div>`;
   const PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>';
   const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const appUrl = 'https://micromath.ma/app';
-  const qr = () => { const q = qrcode(0, 'M'); q.addData(appUrl); q.make(); return q.createSvgTag(4, 8); };
 
   /* « J'ai mon manuel » (form) garde son fonctionnement ; il est seulement placé dans le hero */
   const hero = (signature, form) => `<section class="ac-hero"><div class="ac-in">
     <div class="ac-txt"><h1>${signature}</h1>
       <p>Du manuel papier à l’expérience numérique, Micro Math accompagne chaque élève du CP au CE6 dans l’apprentissage des mathématiques.</p>
-      <div class="ac-cta"><button type="button" class="ac-jaune" data-ac="demo">${PLAY} Découvrir Micro Math</button><button type="button" class="ac-clair" data-ac="essai">Essayer gratuitement</button></div></div>
+      <div class="ac-cta"><button type="button" class="ac-jaune" data-ac="demo">${PLAY} Découvrir Micro Math</button></div></div>
     ${form}
     <div class="ac-scene" aria-hidden="true"><i class="ac-rond"></i>
       <div class="ac-p" style="--z:.5">${tablet(shot('lecon-tablette'))}</div>
@@ -34,12 +31,12 @@ const AC = (() => {
   ];
   const steps = () => `<section class="ac-plein ac-etapes" aria-labelledby="ac-h-etapes"><div class="ac-in"><h2 id="ac-h-etapes">Comment ça marche ?</h2><ol>${STEPS.map(([t, d, art], i) =>
     `<li class="ac-r" style="--i:${i}"><svg viewBox="0 0 240 165" aria-hidden="true">${art}</svg><h3><span>ÉTAPE 0${i + 1}</span> ${t}</h3><p>${d}</p></li>`).join('')}</ol></div></section>`;
-  const store = () => { const u = mmRelease.googlePlay; return /^https:\/\/play\.google\.com\/store\/apps\/details\?id=[\w.]+$/.test(u) ? `<a class="btnlink" href="${u}">Télécharger sur Google Play</a>` : '<b class="ac-bientot">Bientôt disponible</b>'; };
   const app = () => `<section class="ac-plein ac-app" aria-labelledby="ac-h-app"><div class="ac-in">
-    <div class="ac-r"><h2 id="ac-h-app">Micro Math partout avec toi !</h2><p>Retrouve tes mathématiques sur smartphone et tablette et continue à apprendre à ton rythme.</p>
-      <div class="ac-qr">${qr()}<div><b>Scanne ce code</b><span>Il ouvre micromath.ma/app sur ton téléphone.</span></div></div>
-      <div class="ac-apk" id="ac-apk"><span>Application mobile :</span> ${store()} <a href="#android">En savoir plus</a></div></div>
-    <figure class="ac-duo ac-r">${tablet(shot('compris-tablette', 'Un exercice corrigé sur tablette'))}${phone(shot('lecon-telephone', 'Une leçon sur téléphone'))}<figcaption>Captures du site micromath.ma</figcaption></figure></div></section>`;
+    <div><h2 id="ac-h-app">Micro Math partout avec toi !</h2><p>Retrouve ton manuel interactif sur smartphone et tablette. Apprends, joue et progresse où que tu sois.</p>
+      ${MOBILE.stores()}
+      <div class="ac-qr">${MOBILE.qr()}<div><b>Scanne ce code</b><span>Un seul code pour Android, iPhone et iPad.</span></div></div>
+      <a class="ac-plus" href="#application">En savoir plus sur l’application mobile</a>${MOBILE.legal()}</div>
+    ${MOBILE.visual('ac-r')}</div></section>`;
 
   /* ---------- fenêtres ---------- */
   function open(id, label, body, onClose){
@@ -57,19 +54,19 @@ const AC = (() => {
   /* démonstration : toutes les animations CSS partagent la même horloge, d'où pause, retour et curseur */
   const SCENES = [
     [0, 4, 'La collection Micro Math, du CP au CE6', () => `<div class="ac-d-logo ac-m"><img src="logo-micro.svg" alt=""><b>Micro <span>Math</span></b></div><div class="ac-d-six">${LEVELS.map((l, i) => `<div class="ac-m" style="--o:${.5 + i * .15}s">${book(l.id)}</div>`).join('')}</div>`],
-    [4, 4, 'Ouvre ton manuel', () => `<div class="ac-d-livre ac-m"><div class="ac-d-page">${shot('page-manuel')}</div><div class="ac-d-couv"><img src="${BOOKS[TRY.level]}" alt=""></div></div>`],
+    [4, 4, 'Ouvre ton manuel', () => `<div class="ac-d-livre ac-m"><div class="ac-d-page">${shot('page-manuel')}</div><div class="ac-d-couv"><img src="${BOOKS.cm1}" alt=""></div></div>`],
     [8, 4.5, 'Choisis ton niveau et ta page', () => `<div class="ac-d-form ac-m">${shot('formulaire-vide')}<div class="ac-d-puis">${shot('formulaire-rempli')}</div><svg class="ac-d-main" viewBox="0 0 32 40" aria-hidden="true"><path d="M3 2v29l8-7 5 13 6-3-5-12h11z" fill="#fff" stroke="#141a3a" stroke-width="2.6" stroke-linejoin="round"/></svg></div>`],
     [12.5, 3.5, 'La leçon continue à l’écran', () => `<div class="ac-m">${tablet(shot('lecon-tablette'))}</div>`],
     [16, 4, 'Un exercice corrigé, étape par étape', () => `<div class="ac-m">${tablet(shot('compris-tablette'))}</div>`],
     [20, 4.5, 'Le calcul mental, lu à voix haute', () => `<div class="ac-d-duo ac-m">${phone(shot('mental-telephone'))}<div class="ac-m" style="--o:1.5s">${phone(shot('mental-corrige-telephone'))}</div></div>`],
-    [24.5, 3.5, 'Micro Math sur ton téléphone', () => `<div class="ac-d-duo ac-m">${phone(shot('lecon-telephone'))}<div class="ac-m ac-d-qr" style="--o:.7s">${qr()}<b>micromath.ma/app</b><span>Application bientôt disponible</span></div></div>`],
+    [24.5, 3.5, MOBILE.sentence(), () => `<div class="ac-d-duo ac-m">${phone(shot('lecon-telephone'))}<div class="ac-m ac-d-qr" style="--o:.7s">${MOBILE.qr()}<b>micromath.ma/app</b><span>${MOBILE.status()}</span></div></div>`],
     [28, 3.5, '', () => `<div class="ac-d-fin ac-m"><b>Une page, un clic,</b><b class="ac-m" style="--o:.8s"><span>la leçon continue.</span></b></div>`]
   ];
   const END = 31500;
   /* texte dit pendant chaque scène */
   const VOICE = ['Bienvenue dans la collection Micro Math, du CP au CE6.', 'Ouvre ton manuel à la page de ta leçon.', 'Sur le site, choisis ton année et écris le numéro de la page.',
     'La leçon continue à l’écran. Tu lis, tu écoutes, tu comprends.', 'Chaque exercice est corrigé, étape par étape.', 'Entraîne-toi au calcul mental : les questions sont lues à voix haute.',
-    'Bientôt, l’application Micro Math sur ton téléphone.', 'Une page, un clic, la leçon continue.'];
+    MOBILE.sentence(), 'Une page, un clic, la leçon continue.'];
   /* voix française de l'appareil et petites notes ; sans voix française, il reste les notes et les légendes */
   function narrator(){
     const synth = window.speechSynthesis, AC2 = window.AudioContext || window.webkitAudioContext;
@@ -129,61 +126,11 @@ const AC = (() => {
     Promise.race([Promise.allSettled([...d.querySelectorAll('.ac-ecran img')].map(i => i.decode())), new Promise(r => setTimeout(r, 2000))]).then(() => { if (d.open && !now && !playing) set(true); });
   }
 
-  /* essai : la vraie leçon et le vrai moteur, sans rien écrire dans un profil */
-  function essai(){
-    const lv = LEVELS.find(l => l.id === TRY.level), k = kid();
-    if (k && blockReason(k)){ showPause(); return; }
-    const x = lv && !hiddenBook(lv.id) && C.lessons(lv).find(y => y.it.page === TRY.page);
-    if (!x){ V.missing(); return; }
-    if (k && ctrl(k).lock && k.level !== lv.id){ toast('Cette année est verrouillée par un adulte.'); return; }
-    if (C.shut(x.it, lv)){ toast('Cette leçon est verrouillée.'); return; }
-    const {it, u} = x, pos = C.posOf(it, lv), TABS = [['retiens', 'Je retiens'], ['entraine', 'Je m’entraîne'], ['compris', 'J’ai compris !'], ['mental', 'Calcul mental']];
-    const quiet = () => { V.stop(); CM.hush(); };
-    const d = open('ac-essai', 'Essayer Micro Math gratuitement', `<div class="ac-tete"><div><p>${esc(lv.short)} · Manuel p. ${it.page}</p><h2>${esc(it.title)}</h2></div>${X}</div>
-      <div class="ac-onglets" role="group" aria-label="Choisir une activité">${TABS.map(([id, t]) => `<button type="button" data-t="${id}">${t}</button>`).join('')}</div>
-      <div class="ac-corps" style="--lv:${lv.color}"></div><p class="ac-note">C’est un essai : aucun résultat n’est enregistré.</p>`, quiet);
-    const host = d.querySelector('.ac-corps'); let turn = 0;
-    const VIEWS = {
-      retiens(box){
-        box.innerHTML = `<span class="retiens">Je retiens</span> <button type="button" class="say small" aria-label="Écouter « Je retiens »">${SPK}</button><div class="idea">${ideaHtml(it.retiens)}</div><button type="button" data-t="entraine">Je m’entraîne</button>`;
-        box.querySelector('.say').onclick = () => say(it.title + '. ' + String(it.retiens).replace(/\n/g, '. '));
-      },
-      entraine(box){
-        const qs = makeQs(it, u, lv).slice(0, 5); let good = 0;
-        const step = i => {
-          V.stop();
-          if (i === qs.length){
-            box.innerHTML = `<p class="qbig">${good} / ${qs.length} · ${good === qs.length ? 'Parfait !' : good * 2 >= qs.length ? 'Bien joué !' : 'On réessaie ?'}</p><div class="row"><button type="button" data-t="compris">Voir un exercice corrigé</button><button type="button" class="ghost" data-t="entraine">Recommencer</button></div>`;
-            return;
-          }
-          box.innerHTML = `<p class="kicker">Question ${i + 1} sur ${qs.length}</p>${qHtml(qs[i])}<button type="button" class="hide" data-suite>${i + 1 < qs.length ? 'Question suivante' : 'Voir mon score'}</button>`;
-          const next = box.querySelector('[data-suite]'); next.onclick = () => step(i + 1);
-          qWidget(qs[i], box, ok => { if (ok) good++; next.classList.remove('hide'); next.focus(); });
-          V.help(box, qs[i], it, lv); box.removeAttribute('data-done');
-        };
-        step(0);
-      },
-      async compris(box){ box.innerHTML = await C.sheet(lv, pos); },
-      async mental(box){ await CM.trial(box, lv, pos); }
-    };
-    async function tab(id){
-      const mine = ++turn; quiet();
-      d.querySelectorAll('.ac-onglets button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === id));
-      const box = document.createElement('div'); box.innerHTML = '<p role="status">Chargement…</p>';
-      host.replaceChildren(box); host.scrollTop = 0;
-      try { await VIEWS[id](box); }
-      catch (e) { if (mine === turn) box.innerHTML = `<p role="alert">Impossible de charger cette partie. Vérifie ta connexion.</p><button type="button" data-t="${id}">Réessayer</button>`; }
-    }
-    d.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) tab(b.dataset.t); });
-    tab('retiens');
-  }
-
   let seen;
   function home(){
     const root = $('v-accueil');
     root.querySelectorAll('.ac-plein').forEach(e => e.remove());
     $('mm-app').insertAdjacentHTML('afterend', steps() + (features.android ? app() : ''));
-    if ($('ac-apk')) V.mobile($('ac-apk'));
     const scene = root.querySelector('.ac-scene');
     if (scene && matchMedia('(hover:hover)').matches && !still()) scene.closest('.ac-hero').onpointermove = e => {
       scene.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3)); scene.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3)); };
@@ -193,6 +140,6 @@ const AC = (() => {
       root.querySelectorAll('.ac-r,.mm-cover').forEach(e => { if (e.getBoundingClientRect().top > innerHeight){ e.classList.add('ac-attend'); seen.observe(e); } });
     }
   }
-  $('v-accueil').addEventListener('click', e => { const a = e.target.closest('[data-ac]')?.dataset.ac; if (a === 'demo') demo(); if (a === 'essai') essai(); });
+  $('v-accueil').addEventListener('click', e => { if (e.target.closest('[data-ac=demo]')) demo(); });
   return {hero, home};
 })();
