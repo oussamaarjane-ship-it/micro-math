@@ -56,3 +56,9 @@ def pages(racine, config):
         sortie = racine / 'app' / adresse
         sortie.mkdir(parents=True, exist_ok=True)
         (sortie / 'index.html').write_text(page)
+
+def guide_emploi(racine):
+    """Page publique /guide-emploi/, ouverte par le QR code de l'accueil. Ne jamais changer son adresse."""
+    sortie = racine / 'guide-emploi'
+    sortie.mkdir(exist_ok=True)
+    (sortie / 'index.html').write_text((ICI / 'guide-emploi.html').read_text().replace('/*FONTS*/', (racine / 'fonts/fonts.css').read_text()))

@@ -51,7 +51,7 @@ const MOBILE = (() => {
   const legal = () => { const t = [link('ios') && 'App Store, Apple et le logo Apple sont des marques d’Apple Inc.', link('android') && 'Google Play et le logo Google Play sont des marques de Google LLC.'].filter(Boolean); return t.length ? `<p class="ma-legal">${t.join(' ')}</p>` : ''; };
 
   let codes = 0; // plusieurs QR peuvent être sur la même page : un identifiant pour chacun
-  const qr = () => { const q = qrcode(0, 'M'); q.addData(ADDRESS); q.make(); return q.createSvgTag({cellSize: 4, margin: 16, scalable: true, alt: {text: 'QR code de micromath.ma/app', id: 'ma-qr-' + ++codes}}); };
+  const qr = (url = ADDRESS) => { const q = qrcode(0, 'M'); q.addData(url); q.make(); return q.createSvgTag({cellSize: 4, margin: 16, scalable: true, alt: {text: 'QR code de ' + url.replace('https://', ''), id: 'ma-qr-' + ++codes}}); };
   const img = ([src, alt]) => `<img src="${src}" alt="${alt}" decoding="async">`;
   const visual = (extra = '') => `<figure class="ma-duo ${extra}"><div class="ac-tab">${img(SHOTS.tablet)}</div><div class="ac-tel">${img(SHOTS.phone)}</div><figcaption>${SHOTS.legend}</figcaption></figure>`;
 

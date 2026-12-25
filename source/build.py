@@ -19,6 +19,8 @@ for k, f in [('DATA','data.js'),('QR','qrcode.js'),('GEN','gen.js'),('APP','app.
 MOBILE_CONFIG = mobile_app.charge(root)
 s = s.replace('/*MOBILE*/', mobile_app.script(MOBILE_CONFIG)).replace('/*MOBILE_CSS*/', (d/'mobile.css').read_text())
 mobile_app.pages(root, MOBILE_CONFIG)
+mobile_app.guide_emploi(root)
+s = s.replace('/*VISITE*/{}', json.dumps(json.loads((d/'visite.json').read_text()), separators=(',', ':')))
 s = s.replace('/*COMPRIS_CSS*/', lecons.COMPRIS_CSS)
 
 SITE = 'https://micromath.ma'

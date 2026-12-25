@@ -34,6 +34,10 @@ Tout se règle dans `source/mobile-app.json` : boutons, badges, « Bientôt disp
 
 Chaque boutique est indépendante. Un lien qui n'est pas celui de la boutique officielle, ou un badge absent, arrête la fabrication avec une explication. Pas de téléchargement direct d'APK. Test : `node tests/application.js` (il fabrique lui-même les quatre cas).
 
+## Guide d'emploi
+
+Le QR code de l'accueil ouvre `/guide-emploi/`, une page publique faite par `source/build.py` à partir de `source/guide-emploi.html`. Ne jamais changer cette adresse. Ses images viennent de `outils/captures_visite.js`.
+
 ## QR codes des manuels
 
 Les QR imprimés dans les livres pointent vers des liens fixes : `https://micromath.ma/app` (général) et `https://micromath.ma/app/ce2` (un par manuel : cp, ce1, ce2, cm1, cm2, ce6). Ces adresses ne doivent jamais changer.
