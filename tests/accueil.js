@@ -31,6 +31,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     await p.click('[data-c=again]'); await p.waitForTimeout(250); ok(await at() < 2000, n + 'démonstration : recommencer');
     await p.click('#ac-demo [data-fermer]'); await p.waitForTimeout(150); ok(!await p.locator('#ac-demo').count(), n + 'démonstration : fermer');
 
+    ok(await p.locator('.ac-mode[href="guide-emploi/"] svg').isVisible(), n + 'QR code du guide d’emploi');
     await p.selectOption('#quick-book select', 'cm1'); await p.fill('#quick-book input', '40'); await p.click('#quick-book [type=submit]'); await p.waitForTimeout(300);
     ok(/Les multiples et les diviseurs/.test(await p.locator('main').innerText()), n + 'J’ai mon manuel ouvre la leçon ' + p.url().split('#')[1]);
     for (const [lv, page, title] of [['cm1', 41, 'Les multiples et les diviseurs'], ['cp', 16, 'Correspondance terme à terme'], ['6e', 137, 'Évaluation'], ['ce1', 8, 'première leçon'], ['ce2', 300, 'de la page 10 à la page 125']]){

@@ -937,7 +937,7 @@ const V=(()=>{
     show('manuel');
   }
   const clean=t=>String(t).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[\s’'-]+/g,' ').trim();
-  function openPage(id,p){search={year:id,page:String(p),title:'',run:true,openOnce:true};book();}
+  function openPage(id,p){lastKid=cur;search={year:id,page:String(p),title:'',run:true,openOnce:true};book();}
   function book(){
     show('manuel');
     const box=$('book-form'),s=search||{year:kid()?.level||lastLevel||''};
