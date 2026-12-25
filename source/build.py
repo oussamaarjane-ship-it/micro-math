@@ -13,7 +13,7 @@ def cover_version(match):
 s = re.sub(r'"(couvertures/[a-z0-9-]+\.(?:jpg|jpeg|png|webp))"', cover_version, s)
 FONTS = (root/'fonts'/'fonts.css').read_text()
 s = s.replace('/*FONTS*/', FONTS)
-for k, f in [('DATA','data.js'),('QR','qrcode.js'),('GEN','gen.js'),('APP','app.js'),('PLUS','plus.js'),('COMPRIS','compris.js'),('MENTAL','mental.js')]:
+for k, f in [('DATA','data.js'),('QR','qrcode.js'),('GEN','gen.js'),('APP','app.js'),('PLUS','plus.js'),('COMPRIS','compris.js'),('MENTAL','mental.js'),('ACCUEIL','accueil.js'),('ACCUEIL_CSS','accueil.css')]:
     s = s.replace('/*%s*/' % k, (d/f).read_text())
 
 s = s.replace('/*COMPRIS_CSS*/', lecons.COMPRIS_CSS)
