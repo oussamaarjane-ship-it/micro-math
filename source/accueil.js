@@ -52,22 +52,64 @@ const AC = (() => {
   }
   const X = '<button type="button" class="ac-x" data-fermer aria-label="Fermer">Fermer</button>';
 
-  /* démonstration : toutes les animations CSS partagent la même horloge, d'où pause, retour et curseur */
-  const SCENES = [
-    [0, 4, 'La collection Micro Math, du CP au CE6', () => `<div class="ac-d-logo ac-m"><img src="logo-micro.svg" alt=""><b>Micro <span>Math</span></b></div><div class="ac-d-six">${LEVELS.map((l, i) => `<div class="ac-m" style="--o:${.5 + i * .15}s">${book(l.id)}</div>`).join('')}</div>`],
-    [4, 4, 'Ouvre ton manuel', () => `<div class="ac-d-livre ac-m"><div class="ac-d-page">${shot('page-manuel')}</div><div class="ac-d-couv"><img src="${BOOKS.cm1}" alt=""></div></div>`],
-    [8, 4.5, 'Choisis ton niveau et ta page', () => `<div class="ac-d-form ac-m">${shot('formulaire-vide')}<div class="ac-d-puis">${shot('formulaire-rempli')}</div><svg class="ac-d-main" viewBox="0 0 32 40" aria-hidden="true"><path d="M3 2v29l8-7 5 13 6-3-5-12h11z" fill="#fff" stroke="#141a3a" stroke-width="2.6" stroke-linejoin="round"/></svg></div>`],
-    [12.5, 3.5, 'La leçon continue à l’écran', () => `<div class="ac-m">${tablet(shot('lecon-tablette'))}</div>`],
-    [16, 4, 'Un exercice corrigé, étape par étape', () => `<div class="ac-m">${tablet(shot('compris-tablette'))}</div>`],
-    [20, 4.5, 'Le calcul mental, lu à voix haute', () => `<div class="ac-d-duo ac-m">${phone(shot('mental-telephone'))}<div class="ac-m" style="--o:1.5s">${phone(shot('mental-corrige-telephone'))}</div></div>`],
-    [24.5, 3.5, MOBILE.sentence(), () => `<div class="ac-d-duo ac-m">${phone(shot('lecon-telephone'))}<div class="ac-m ac-d-qr" style="--o:.7s">${MOBILE.qr()}<b>micromath.ma/app</b><span>${MOBILE.status()}</span></div></div>`],
-    [28, 3.5, '', () => `<div class="ac-d-fin ac-m"><b>Une page, un clic,</b><b class="ac-m" style="--o:.8s"><span>la leçon continue.</span></b></div>`]
+  /* visite guidée : toutes les animations partagent la même horloge, d'où pause, retour et curseur */
+  const LIEUX = /*VISITE*/{}; // place des boutons sur les captures de accueil/visite/ : node outils/captures_visite.js
+  const vue = nom => pas => `<div class="ac-v" data-vue="${nom}"><div class="ac-v-c"><img src="accueil/visite/${nom}.jpg" alt="" decoding="async">${pas.map(p => { const r = LIEUX[nom][p.ou]; return r ? `<i style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%;--s:${p.s}s;--d:${p.n}s"></i>` : ''; }).join('')}</div></div>`;
+  /* [chapitre, image, [endroit montré, phrase dite et écrite], …] ; un chapitre vide continue le précédent */
+  const PARCOURS = [
+    ['Bienvenue', () => `<div class="ac-d-logo ac-m"><img src="logo-micro.svg" alt=""><b>Micro <span>Math</span></b></div><div class="ac-d-six">${LEVELS.map((l, i) => `<div class="ac-m" style="--o:${.5 + i * .15}s">${book(l.id)}</div>`).join('')}</div>`,
+      ['', 'Bienvenue dans Micro Math, du CP au CE6. Suis la visite, étape par étape.']],
+    ['Mon profil', vue('profils'), ['menu', 'Commence par « Mes profils », en haut à droite.'], ['ajouter', 'Touche « Ajouter un enfant ».']],
+    ['', vue('nouveau-profil'), ['prenom', 'Écris le prénom.'], ['annee', 'Choisis l’année.'], ['creer', 'Touche « Créer le profil ». Tes résultats restent sur cet appareil.']],
+    ['Mon manuel', () => `<div class="ac-d-livre ac-m"><div class="ac-d-page">${shot('page-manuel')}</div><div class="ac-d-couv"><img src="${BOOKS.cm1}" alt=""></div></div>`,
+      ['', 'Ouvre ton manuel à la page de ta leçon.']],
+    ['', () => `<div class="ac-d-form ac-m">${shot('formulaire-vide')}<div class="ac-d-puis">${shot('formulaire-rempli')}</div><svg class="ac-d-main" viewBox="0 0 32 40" aria-hidden="true"><path d="M3 2v29l8-7 5 13 6-3-5-12h11z" fill="#fff" stroke="#141a3a" stroke-width="2.6" stroke-linejoin="round"/></svg></div>`,
+      ['', 'Sur l’accueil, choisis ton année, écris le numéro de la page, puis touche « Ouvrir ma leçon ».']],
+    ['La leçon', vue('lecon'), ['retiens', 'Lis « Je retiens ». C’est l’essentiel de la leçon.'], ['son', 'Le bouton jaune lit le texte à voix haute.'], ['difficulte', 'Choisis la difficulté : facile, normal ou défi.'], ['entraine', 'Touche « Je m’entraîne ». Dix questions t’attendent.']],
+    ['', vue('question'), ['reponses', 'Lis la question et touche ta réponse.'], ['yanis', 'Tu hésites ? Yanis te donne un indice.']],
+    ['', vue('question-corrigee'), ['correction', 'Après ta réponse, Yanis t’explique le résultat.']],
+    ['J’ai compris !', vue('menu-eleve'), ['panneau', 'Dans « Espace élève », tu retrouves toutes tes activités.'], ['compris', '« J’ai compris ! » contient des exercices de ton manuel, corrigés.']],
+    ['', vue('compris'), ['exercice', 'Cherche d’abord l’exercice sur ton cahier.'], ['voir', 'Puis touche « Voir la correction ».']],
+    ['', vue('compris-corrige'), ['correction', 'Compare avec ta réponse, étape par étape.']],
+    ['Calcul mental', vue('menu-eleve'), ['mental', 'Toujours dans « Espace élève », ouvre « Calcul mental ».']],
+    ['', vue('mental'), ['son', 'Écoute le calcul, ou lis-le sur l’ardoise.'], ['reponses', 'Calcule dans ta tête, puis touche la bonne réponse.']],
+    ['Mes progrès', vue('progres'), ['nom', 'Touche ton prénom, en haut à droite, pour ouvrir ton espace.'], ['continuer', 'Ce bouton t’emmène à ta prochaine leçon.']],
+    ['', vue('progres-chiffres'), ['chiffres', 'Ici, tu vois tes leçons terminées, tes points et tes étoiles.']],
+    ['Parents', vue('parents-code'), ['code', 'L’espace parents est protégé par un code à quatre chiffres, choisi par les parents.']],
+    ['', vue('parents-suivi'), ['page', 'Ils suivent le temps passé, les bonnes réponses et les dernières leçons.']],
+    ['', vue('parents-regles'), ['temps', 'Ils peuvent limiter le temps par jour.'], ['heures', 'Ils choisissent aussi les heures autorisées.']],
+    ['', vue('parents-classe'), ['page', 'Le suivi de classe montre tous les élèves de l’appareil.']],
+    ['Enseignants', vue('enseignant-code'), ['code', 'L’espace enseignant s’ouvre avec le code enseignant, remis par l’éditeur.']],
+    ['', vue('enseignant'), ['annees', 'L’enseignant choisit l’année.'], ['lecons', 'Puis il choisit la leçon et trouve les solutions du manuel.'], ['cacher', 'Ce bouton cache ou montre les réponses, pour projeter en classe.']],
+    ['', vue('guides'), ['ouvrir', 'Les guides pédagogiques s’ouvrent en PDF.']],
+    ['Application', () => `<div class="ac-d-duo ac-m">${phone(shot('lecon-telephone'))}<div class="ac-m ac-d-qr" style="--o:.7s">${MOBILE.qr()}<b>micromath.ma/app</b><span>${MOBILE.status()}</span></div></div>`,
+      ['', MOBILE.sentence()]],
+    ['', () => `<div class="ac-d-fin ac-m"><b>Une page, un clic,</b><b class="ac-m" style="--o:.8s"><span>la leçon continue.</span></b></div>`,
+      ['', 'Une page, un clic, la leçon continue.']]
   ];
-  const END = 31500;
-  /* texte dit pendant chaque scène */
-  const VOICE = ['Bienvenue dans la collection Micro Math, du CP au CE6.', 'Ouvre ton manuel à la page de ta leçon.', 'Sur le site, choisis ton année et écris le numéro de la page.',
-    'La leçon continue à l’écran. Tu lis, tu écoutes, tu comprends.', 'Chaque exercice est corrigé, étape par étape.', 'Entraîne-toi au calcul mental : les questions sont lues à voix haute.',
-    MOBILE.sentence(), 'Une page, un clic, la leçon continue.'];
+  /* horloge : chaque phrase (PAS) dure selon sa longueur, une scène réunit les phrases d'une même image */
+  let T = 0;
+  const PAS = [], CHAPITRES = [], SCENES = PARCOURS.map(([titre, html, ...pas], scene) => {
+    if (titre) CHAPITRES.push({titre, s: T});
+    const s = T, liste = pas.map(([ou, phrase]) => { const texte = phrase.replace(/« /g, '«\u00a0').replace(/ ([»?!:])/g, '\u00a0$1'), p = {ou, texte, scene, chapitre: CHAPITRES.length - 1, s: +T.toFixed(1), n: +Math.max(ou ? 3 : 4, 1.3 + texte.length * .062).toFixed(1)}; T += p.n; PAS.push(p); return p; });
+    return {s: +s.toFixed(1), n: +(T - s).toFixed(1), pas: liste, html: () => html(liste)};
+  });
+  const END = Math.round(T * 1000), pasA = t => Math.max(0, PAS.findLastIndex(p => t >= p.s * 1000 - 1));
+  /* la vue s'approche de chaque bouton montré */
+  function camera(d){
+    const petit = innerWidth < 700, max = petit ? 2.2 : 1.6, part = petit ? 90 : 76;
+    d.querySelectorAll('.ac-v').forEach(v => {
+      const sc = SCENES[[...d.querySelectorAll('.ac-s')].indexOf(v.closest('.ac-s'))], cadre = ou => {
+        const r = LIEUX[v.dataset.vue][ou]; if (!r) return 'translate(0%,0%) scale(1)';
+        const z = Math.max(1, Math.min(max, part / r[2], part / r[3])), c = (p, l) => Math.min(0, Math.max(100 - 100 * z, 50 - (p + l / 2) * z)).toFixed(1);
+        return `translate(${c(r[0], r[2])}%,${c(r[1], r[3])}%) scale(${z.toFixed(2)})`; };
+      const cles = [{offset: 0, transform: 'translate(0%,0%) scale(1)'}]; let avant = cles[0].transform;
+      sc.pas.forEach((p, i) => { const t = p.s - sc.s, apres = cadre(p.ou), de = Math.min(.999, (t + (i ? .05 : .7)) / sc.n), va = Math.min(1, (t + (still() ? .06 : i ? .9 : 1.5)) / sc.n);
+        cles.push({offset: de, transform: avant, easing: 'ease-in-out'}, {offset: Math.max(va, de), transform: apres}); avant = apres; });
+      cles.push({offset: 1, transform: avant});
+      v.firstChild.animate(cles, {delay: sc.s * 1000, duration: sc.n * 1000, fill: 'both'});
+    });
+  }
   /* voix française de l'appareil et petites notes ; sans voix française, il reste les notes et les légendes */
   function narrator(){
     const synth = window.speechSynthesis, AC2 = window.AudioContext || window.webkitAudioContext;
@@ -78,13 +120,13 @@ const AC = (() => {
     const note = (f, at) => { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + .02); g.gain.exponentialRampToValueAtTime(.0005, t + .7); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .75); };
     return {
       hush, close(){ hush(); ctx?.close().catch(() => {}); },
-      busy: () => !!cur && performance.now() - since < 9000,
-      scene(i, fresh){
+      busy: () => !!cur && performance.now() - since < 12000,
+      dis(i, fresh){
         hush();
-        if (fresh && ctx?.state === 'running') [[523, 659], [587, 784], [659, 880], [523, 784]][i % 4].forEach((f, j) => note(f, j * .12));
+        if (fresh && PAS[i].s === SCENES[PAS[i].scene].s && ctx?.state === 'running') [[523, 659], [587, 784], [659, 880], [523, 784]][PAS[i].scene % 4].forEach((f, j) => note(f, j * .12));
         if (!synth) return;
         const all = synth.getVoices(), fr = all.filter(v => /^fr([-_]|$)/i.test(v.lang)); if (all.length && !fr.length) return;
-        const u = new SpeechSynthesisUtterance(speakable(VOICE[i])), v = fr.find(x => x.localService) || fr[0];
+        const u = new SpeechSynthesisUtterance(speakable(PAS[i].texte)), v = fr.find(x => x.localService) || fr[0];
         u.lang = v?.lang || 'fr-FR'; if (v) u.voice = v; u.rate = .98;
         u.onend = u.onerror = () => { if (cur === u) cur = null; };
         cur = u; since = performance.now(); try { synth.speak(u); } catch (e) { cur = null; }
@@ -95,29 +137,32 @@ const AC = (() => {
     V.stop();
     const voice = narrator(); let raf = 0, anims = [], playing = false, sound = true, told = -1;
     const away = () => { if (document.hidden) set(false); };
-    const d = open('ac-demo', 'Découvrir Micro Math, démonstration animée', `<div class="ac-lecteur"><div class="ac-ecran">${SCENES.map(([s, n, , html], i) =>
+    const d = open('ac-demo', 'Découvrir Micro Math, visite guidée', `<div class="ac-lecteur"><div class="ac-ecran">${SCENES.map(({s, n, html}, i) =>
       `<div class="ac-s${i === SCENES.length - 1 ? ' ac-der' : ''}" style="--s:${s}s;--d:${n}s">${html()}</div>`).join('')}</div><p class="ac-leg" aria-live="polite"></p>
+      <div class="ac-chap" role="group" aria-label="Choisir une partie de la visite">${CHAPITRES.map((c, i) => `<button type="button" data-chap="${i}">${c.titre}</button>`).join('')}</div>
       <div class="ac-cmd"><button type="button" data-c="play"></button><button type="button" data-c="again">Recommencer</button><button type="button" data-c="son" aria-pressed="true">${SPK} Son</button><input type="range" min="0" max="${END}" step="100" value="0" aria-label="Avancer dans la démonstration">${document.fullscreenEnabled ? '<button type="button" data-c="full">Plein écran</button>' : ''}${X}</div></div>`, () => { cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', away); voice.close(); });
     document.addEventListener('visibilitychange', away);
     const q = s => d.querySelector(s), bar = q('input'), leg = q('.ac-leg'), btn = q('[data-c=play]');
-    anims = q('.ac-ecran').getAnimations({subtree: true});
-    let now = 0, last = 0;
+    camera(d); anims = q('.ac-ecran').getAnimations({subtree: true});
+    let now = 0, last = 0, chap = -1;
     const paint = () => {
       bar.value = now;
-      const sc = SCENES.findLast(x => now >= x[0] * 1000); if (leg.textContent !== sc[2]) leg.textContent = sc[2];
+      const pas = PAS[pasA(now)]; if (leg.textContent !== pas.texte) leg.textContent = pas.texte;
+      if (chap !== pas.chapitre){ chap = pas.chapitre; d.querySelectorAll('[data-chap]').forEach((b, i) => { b.setAttribute('aria-pressed', i === chap); if (i === chap) b.parentNode.scrollTo({left: b.offsetLeft - b.parentNode.clientWidth / 2 + b.offsetWidth / 2}); }); }
       btn.textContent = playing ? 'Pause' : 'Lecture';
     };
     const seek = t => { now = Math.max(0, Math.min(END, t)); anims.forEach(a => { a.currentTime = now; }); paint(); };
-    const tell = fresh => { const i = SCENES.findLastIndex(x => now >= x[0] * 1000); if (i !== told){ told = i; if (sound) voice.scene(i, fresh); } };
+    const tell = fresh => { const i = pasA(now); if (i !== told){ told = i; if (sound) voice.dis(i, fresh); } };
     const set = on => { if (on && now >= END) seek(0); voice.hush(); told = -1; playing = on; if (on) tell(now === 0); last = performance.now(); paint(); cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(tick); };
     const tick = t => { const dt = Math.min(100, Math.max(0, t - last)); last = t;
-      /* la scène attend la fin de la phrase */
-      const [s, n] = SCENES[Math.max(0, told)], hold = told === SCENES.length - 1 ? END - 1 : (s + n * .88) * 1000;
+      /* l'image attend la fin de la phrase */
+      const {s, n} = PAS[Math.max(0, told)], hold = told === PAS.length - 1 ? END - 1 : (s + n * .88) * 1000;
       seek(voice.busy() ? Math.max(now, Math.min(now + dt, hold)) : now + dt); tell(true);
       if (now >= END) set(false); else if (playing) raf = requestAnimationFrame(tick); };
     anims.forEach(a => a.pause());
     bar.oninput = () => { voice.hush(); seek(+bar.value); told = -1; };
-    d.addEventListener('click', e => { const c = e.target.closest('[data-c]')?.dataset.c;
+    d.addEventListener('click', e => { const c = e.target.closest('[data-c]')?.dataset.c, i = e.target.closest('[data-chap]')?.dataset.chap;
+      if (i){ seek(CHAPITRES[i].s * 1000); set(true); }
       if (c === 'play') set(!playing);
       if (c === 'again'){ seek(0); set(true); }
       if (c === 'son'){ sound = !sound; e.target.closest('button').setAttribute('aria-pressed', sound); voice.hush(); told = -1; if (sound && playing) tell(false); }
