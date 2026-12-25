@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>__TITRE__</title>
+<link rel="icon" href="logo-micro.svg" type="image/svg+xml">
+<script>
+/*MOBILE*/
+{ const vers = MOBILE.target(); if (vers) location.replace(vers); }
+</script>
+<style>
+/*FONTS*/
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1129);--paper:light-dark(#fff,#161d3f);--ink:light-dark(#141a3a,#e9ecff);--soft:light-dark(#515c7d,#c3cbea);--line:light-dark(#c9d3f5,#2a3468)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Lexend,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:clamp(12px,2.5vw,30px)}
+/*MOBILE_CSS*/
+</style>
+</head>
+<body>
+<main id="application" data-niveau="__NIVEAU__"><noscript><h1>Télécharge Micro Math</h1><p>__STATUTS__</p><p><a href="__SITE__">Continuer sur le site</a></p></noscript></main>
+<script>
+/*QR*/
+</script>
+<script>
+MOBILE.render(document.getElementById('application'), {next: '__SITE__', level: '__ANNEE__'});
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 import pathlib, json, re, hashlib, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import lecons
+import lecons, mobile_app
 d = pathlib.Path(__file__).parent
 root = d.parent
 s = (d/'shell.html').read_text()
@@ -16,6 +16,9 @@ s = s.replace('/*FONTS*/', FONTS)
 for k, f in [('DATA','data.js'),('QR','qrcode.js'),('GEN','gen.js'),('APP','app.js'),('PLUS','plus.js'),('COMPRIS','compris.js'),('MENTAL','mental.js'),('ACCUEIL','accueil.js'),('ACCUEIL_CSS','accueil.css')]:
     s = s.replace('/*%s*/' % k, (d/f).read_text())
 
+MOBILE_CONFIG = mobile_app.charge(root)
+s = s.replace('/*MOBILE*/', mobile_app.script(MOBILE_CONFIG)).replace('/*MOBILE_CSS*/', (d/'mobile.css').read_text())
+mobile_app.pages(root, MOBILE_CONFIG)
 s = s.replace('/*COMPRIS_CSS*/', lecons.COMPRIS_CSS)
 
 SITE = 'https://micromath.ma'

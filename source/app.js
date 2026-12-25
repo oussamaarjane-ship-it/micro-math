@@ -246,7 +246,7 @@ function show(v){
   V.enter(v);
   curView = v;
   $('fab-back').classList.toggle('hide', v === 'accueil' || v === 'pause');
-  for (const k of ['manuel','android','compris','mental','accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference', 'collections', 'moi', 'verifier']) $('v-' + k).classList.toggle('hide', k !== v);
+  for (const k of ['manuel','application','compris','mental','accueil', 'level', 'lesson', 'profils', 'adulte', 'pause', 'reference', 'collections', 'moi', 'verifier']) $('v-' + k).classList.toggle('hide', k !== v);
   for (const [n, on] of [['nav-accueil', v === 'accueil'], ['nav-adulte', v === 'adulte'], ['chip', v === 'profils' || v === 'moi'], ['nav-reference', v === 'reference'], ['nav-collections', v === 'collections'], ['nav-compris', v === 'compris'], ['nav-mental', v === 'mental']]) { if (on) $(n).setAttribute('aria-current', 'page'); else $(n).removeAttribute('aria-current'); }
 }
 function openLesson(it, unit, lv){
@@ -601,6 +601,7 @@ function renderRef(){
 /*PLUS*/
 /*COMPRIS*/
 /*MENTAL*/
+/*MOBILE*/
 /*ACCUEIL*/
 
 // Explications indépendantes de la validation de la série.
@@ -710,7 +711,6 @@ function mmQuestion(gen){
 
 // Interface d’essai, entièrement en français et sans service distant.
 const MM_EMPTY_COVER='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="300" height="400" fill="#1b2fa6"/><text x="150" y="205" font-size="35" fill="white" text-anchor="middle">Micro Math</text></svg>');
-const mmRelease={"enabled": false, "approved": false, "url": "", "version": "", "bytes": 0, "sha256": "", "appId": "", "android": "", "googlePlay": ""};
 const V=(()=>{
   const all=l=>units(l).flatMap(u=>u.items.map(it=>({it,u,lv:l})));
   const mark=(it,l)=>it&&l?`<span class="mm-tag" data-lesson="${esc(it.key)}">${esc(l.short)}${it.page?' · Manuel p. '+it.page:''}</span>`:'';
@@ -756,7 +756,7 @@ const V=(()=>{
   document.addEventListener('focusin',e=>{const t=openTab();if(t&&!t.parentNode.contains(e.target))setMenu(null)});
   window.addEventListener('hashchange',()=>setMenu(null));
   if(features.android){
-    document.querySelector('footer a[href="#collections"]').insertAdjacentHTML('afterend',' <a href="#android">Application Android</a>');
+    document.querySelector('footer a[href="#collections"]').insertAdjacentHTML('afterend',' <a href="#application">Application mobile</a>');
   }
   const opts=l=>`<option value="">Année</option>`+LEVELS.map(x=>`<option value="${x.id}" ${l===x.id?'selected':''}>${esc(x.name)} · ${esc(x.short)} ${esc(x.edition||'')}</option>`).join('');
   let chosen=null,stage='ask',simple=true;
@@ -836,7 +836,7 @@ const V=(()=>{
     stop();
     document.body.dataset.view=v;
     if(!kid())$('chip-name').textContent='Mes profils';
-    for(const n of ['manuel','android']){
+    for(const n of ['manuel']){
       const a=$('nav-'+n);if(a){if(v===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
     }
     if(lastKid!==cur){search=null;lastLevel=curLevel&&v==='level'?curLevel.id:'';lastKid=cur}
@@ -1038,32 +1038,10 @@ const V=(()=>{
   }
   function answer(box,ok){stop();const f=handlers.get(box);handlers.delete(box);if(f)f(ok)}
   const daily=mmQuestion;
-  const isAndroid=()=>/Android/i.test(navigator.userAgent);
-  const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
-  const publicPage='https://micromath.ma/#android';
-  async function download(el,mini=false){
-    const r=mmRelease;
-    if(!r.enabled||isIOS())return;
-    if(!/^https:\/\/micromath\.ma\/applications\/micro-math-[0-9]+(?:\.[0-9]+){1,3}\.apk$/.test(r.url)||!r.url.endsWith('-'+r.version+'.apk')||!Number.isSafeInteger(r.bytes)||r.bytes<1||!r.approved||!/^[a-f0-9]{64}$/.test(r.sha256)||!r.appId||!r.android)return;
-    try{
-      const meta=await fetch(r.url,{method:'HEAD',redirect:'error',cache:'no-store',credentials:'omit'});
-      if(!meta.ok||Number(meta.headers.get('content-length'))!==r.bytes||meta.headers.get('content-type')?.split(';')[0]!=='application/vnd.android.package-archive'||!/^attachment/i.test(meta.headers.get('content-disposition')||''))throw Error();
-      const link=`<a class="btnlink" download href="${r.url}">Télécharger l’application Android</a>`;
-      if(mini){el.innerHTML=link+' <a href="#android">Comment installer ?</a>';return}
-      el.innerHTML=`<p>Fichier APK · Version ${esc(r.version)} · ${r.bytes.toLocaleString('fr-FR')} octets · ${esc(r.android)}</p>`;
-      if(isAndroid()){el.insertAdjacentHTML('afterbegin',link);return}
-      const qr=qrcode(0,'M');qr.addData(publicPage);qr.make();
-      el.insertAdjacentHTML('beforeend',`<div class="mm-qr">${qr.createSvgTag(5,20)}</div><p>Scanne ce code avec ton téléphone Android</p><a href="${publicPage}">${publicPage}</a>`);
-    }catch{if(!mini)el.textContent='Le fichier est momentanément indisponible. Tu peux continuer les exercices sur le site.'}
+  function application(){
+    MOBILE.render($('app-detail'),{next:'#accueil',tag:'h2'});show('application');
   }
-  function android(){
-    const box=$('app-detail');
-    box.innerHTML=`<article class="mm-family"><p class="mm-label">Application Android</p><h2>Micro Math sur ton téléphone</h2><p>Retrouve Micro Math sur ta tablette ou ton téléphone Android.</p><div id="mm-release" role="status">${isIOS()?'Le fichier APK est réservé aux appareils Android. ':''}Le téléchargement sera bientôt disponible.</div>
-      <a class="btnlink" href="#accueil">Continuer sur le site</a><details><summary>Comment installer l’application ?</summary><ol><li>Demande l’aide d’un adulte.</li><li>Télécharge le fichier depuis micromath.ma lorsqu’il sera disponible.</li><li>Ouvre le fichier et confirme l’installation sur Android si tu reconnais l’application.</li></ol><p>Le téléphone peut demander une autorisation pour cette source. En cas d’avertissement, arrête-toi et demande à un adulte.</p></details></article>`;
-    show('android');download($('mm-release'));
-  }
-  const mobile=el=>{if(features.android&&isAndroid())download(el,true)};
-  return {mobile,enter,home,path,book,openPage,android,missing:unavailableView,resetFamily,family,stop,read,beforeLesson,lesson,help,answer,daily,
+  return {enter,home,path,book,openPage,application,missing:unavailableView,resetFamily,family,stop,read,beforeLesson,lesson,help,answer,daily,
     get lastLevel(){return lastLevel},set lastLevel(id){lastLevel=id}};
 })();
 
@@ -1074,7 +1052,8 @@ function route(){
   if (shown !== location.hash.slice(1)) try { history.replaceState(null, '', '#' + shown); } catch (e) {}
   renderChip();
   if (h !== 'adulte'){adultOpen=false; V.resetFamily(true);}
-  if(h==='android' && features.android){V.android();return;}
+  /* #android est l'ancienne adresse de cette page */
+  if((h==='application' || h==='android') && features.android){if(h==='android')try{history.replaceState(null,'','#application')}catch(e){}V.application();return;}
   if(h==='manuel' && features.manual && !blockReason(kid())){V.book();return;}
   { const m = h.match(/^manuel\/(cp|ce1|ce2|cm1|cm2|6e)\/(\d{1,4})$/); if (m && features.manual && !blockReason(kid()) && !hiddenBook(m[1])){ V.openPage(m[1], m[2]); return; } }
   if(hiddenBook(h)){V.missing();return;}

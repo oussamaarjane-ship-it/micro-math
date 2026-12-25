@@ -40,7 +40,7 @@ with tempfile.TemporaryDirectory() as t:
     shutil.copytree(ROOT, site, ignore=shutil.ignore_patterns('.git', 'guides'))
     subprocess.run([sys.executable, str(site / 'source/build.py')], check=True)
     contenu = (site / 'index.html').read_bytes()
-    for dossier in ('compris', 'mental'):
+    for dossier in ('compris', 'mental', 'app'):
         shutil.copytree(site / dossier, ROOT / dossier, dirs_exist_ok=True)
 
 sel, iv = os.urandom(24), os.urandom(12)

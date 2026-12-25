@@ -8,8 +8,6 @@ const AC = (() => {
   const tablet = img => `<div class="ac-tab">${img}</div>`, phone = img => `<div class="ac-tel">${img}</div>`;
   const PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>';
   const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const appUrl = 'https://micromath.ma/app';
-  const qr = () => { const q = qrcode(0, 'M'); q.addData(appUrl); q.make(); return q.createSvgTag(4, 8); };
 
   /* « J'ai mon manuel » (form) garde son fonctionnement ; il est seulement placé dans le hero */
   const hero = (signature, form) => `<section class="ac-hero"><div class="ac-in">
@@ -34,12 +32,12 @@ const AC = (() => {
   ];
   const steps = () => `<section class="ac-plein ac-etapes" aria-labelledby="ac-h-etapes"><div class="ac-in"><h2 id="ac-h-etapes">Comment ça marche ?</h2><ol>${STEPS.map(([t, d, art], i) =>
     `<li class="ac-r" style="--i:${i}"><svg viewBox="0 0 240 165" aria-hidden="true">${art}</svg><h3><span>ÉTAPE 0${i + 1}</span> ${t}</h3><p>${d}</p></li>`).join('')}</ol></div></section>`;
-  const store = () => { const u = mmRelease.googlePlay; return /^https:\/\/play\.google\.com\/store\/apps\/details\?id=[\w.]+$/.test(u) ? `<a class="btnlink" href="${u}">Télécharger sur Google Play</a>` : '<b class="ac-bientot">Bientôt disponible</b>'; };
   const app = () => `<section class="ac-plein ac-app" aria-labelledby="ac-h-app"><div class="ac-in">
-    <div class="ac-r"><h2 id="ac-h-app">Micro Math partout avec toi !</h2><p>Retrouve tes mathématiques sur smartphone et tablette et continue à apprendre à ton rythme.</p>
-      <div class="ac-qr">${qr()}<div><b>Scanne ce code</b><span>Il ouvre micromath.ma/app sur ton téléphone.</span></div></div>
-      <div class="ac-apk" id="ac-apk"><span>Application mobile :</span> ${store()} <a href="#android">En savoir plus</a></div></div>
-    <figure class="ac-duo ac-r">${tablet(shot('compris-tablette', 'Un exercice corrigé sur tablette'))}${phone(shot('lecon-telephone', 'Une leçon sur téléphone'))}<figcaption>Captures du site micromath.ma</figcaption></figure></div></section>`;
+    <div><h2 id="ac-h-app">Micro Math partout avec toi !</h2><p>Retrouve ton manuel interactif sur smartphone et tablette. Apprends, joue et progresse où que tu sois.</p>
+      ${MOBILE.stores()}
+      <div class="ac-qr">${MOBILE.qr()}<div><b>Scanne ce code</b><span>Un seul code pour Android, iPhone et iPad.</span></div></div>
+      <a class="ac-plus" href="#application">En savoir plus sur l’application mobile</a>${MOBILE.legal()}</div>
+    ${MOBILE.visual('ac-r')}</div></section>`;
 
   /* ---------- fenêtres ---------- */
   function open(id, label, body, onClose){
@@ -62,14 +60,14 @@ const AC = (() => {
     [12.5, 3.5, 'La leçon continue à l’écran', () => `<div class="ac-m">${tablet(shot('lecon-tablette'))}</div>`],
     [16, 4, 'Un exercice corrigé, étape par étape', () => `<div class="ac-m">${tablet(shot('compris-tablette'))}</div>`],
     [20, 4.5, 'Le calcul mental, lu à voix haute', () => `<div class="ac-d-duo ac-m">${phone(shot('mental-telephone'))}<div class="ac-m" style="--o:1.5s">${phone(shot('mental-corrige-telephone'))}</div></div>`],
-    [24.5, 3.5, 'Micro Math sur ton téléphone', () => `<div class="ac-d-duo ac-m">${phone(shot('lecon-telephone'))}<div class="ac-m ac-d-qr" style="--o:.7s">${qr()}<b>micromath.ma/app</b><span>Application bientôt disponible</span></div></div>`],
+    [24.5, 3.5, 'Micro Math sur ton téléphone', () => `<div class="ac-d-duo ac-m">${phone(shot('lecon-telephone'))}<div class="ac-m ac-d-qr" style="--o:.7s">${MOBILE.qr()}<b>micromath.ma/app</b><span>${MOBILE.status()}</span></div></div>`],
     [28, 3.5, '', () => `<div class="ac-d-fin ac-m"><b>Une page, un clic,</b><b class="ac-m" style="--o:.8s"><span>la leçon continue.</span></b></div>`]
   ];
   const END = 31500;
   /* texte dit pendant chaque scène */
   const VOICE = ['Bienvenue dans la collection Micro Math, du CP au CE6.', 'Ouvre ton manuel à la page de ta leçon.', 'Sur le site, choisis ton année et écris le numéro de la page.',
     'La leçon continue à l’écran. Tu lis, tu écoutes, tu comprends.', 'Chaque exercice est corrigé, étape par étape.', 'Entraîne-toi au calcul mental : les questions sont lues à voix haute.',
-    'Bientôt, l’application Micro Math sur ton téléphone.', 'Une page, un clic, la leçon continue.'];
+    MOBILE.sentence(), 'Une page, un clic, la leçon continue.'];
   /* voix française de l'appareil et petites notes ; sans voix française, il reste les notes et les légendes */
   function narrator(){
     const synth = window.speechSynthesis, AC2 = window.AudioContext || window.webkitAudioContext;
@@ -183,7 +181,6 @@ const AC = (() => {
     const root = $('v-accueil');
     root.querySelectorAll('.ac-plein').forEach(e => e.remove());
     $('mm-app').insertAdjacentHTML('afterend', steps() + (features.android ? app() : ''));
-    if ($('ac-apk')) V.mobile($('ac-apk'));
     const scene = root.querySelector('.ac-scene');
     if (scene && matchMedia('(hover:hover)').matches && !still()) scene.closest('.ac-hero').onpointermove = e => {
       scene.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3)); scene.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3)); };
