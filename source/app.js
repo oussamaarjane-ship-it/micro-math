@@ -156,6 +156,8 @@ function speakable(t){
   for (const [u, w] of UNITS_SAY) s = s.split(new RegExp('(?<=\\d|\\s)' + u.replace(/[/]/g, '\\/') + '(?![\\wÀ-ÿ])')).join(' ' + w);
   s = s.replace(/(\d+)\/(\d+)/g, '$1 sur $2').replace(/×/g, ' fois ').replace(/÷/g, ' divisé par ').replace(/−/g, ' moins ').replace(/\+/g, ' plus ').replace(/=/g, ' égale ')
     .replace(/</g, ' plus petit que ').replace(/>/g, ' plus grand que ').replace(/…/g, ' ... ').replace(/²/g, ' au carré').replace(/³/g, ' au cube').replace(/%/g, ' pour cent').replace(/°/g, ' degrés').replace(/π/g, 'pi');
+  /* les années se disent lettre par lettre : sans cela, certaines voix lisent « C6 » pour CE6 */
+  s = s.replace(/\bCP\b/g, 'cé pé').replace(/\bCE ?([126])\b/g, 'cé eu $1').replace(/\bCM ?([12])\b/g, 'cé èm $1');
   return s.replace(/(\d+) h\b/g, '$1 heures').replace(/\s+/g, ' ');
 }
 function say(text){ V.read(text); }
