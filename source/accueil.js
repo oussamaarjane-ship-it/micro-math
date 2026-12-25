@@ -88,7 +88,9 @@ const AC = (() => {
       if (c === 'play') set(!playing);
       if (c === 'again'){ seek(0); set(true); }
       if (c === 'full') (document.fullscreenElement ? document.exitFullscreen() : q('.ac-lecteur').requestFullscreen()).catch(() => toast('Le plein écran n’est pas possible ici.')); });
-    seek(0); btn.focus(); set(true);
+    seek(0); btn.focus();
+    /* les images d'abord, sans attendre plus de deux secondes */
+    Promise.race([Promise.allSettled([...d.querySelectorAll('.ac-ecran img')].map(i => i.decode())), new Promise(r => setTimeout(r, 2000))]).then(() => { if (d.open && !now && !playing) set(true); });
   }
 
   /* essai : la vraie leçon et le vrai moteur, sans rien écrire dans un profil */

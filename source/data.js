@@ -331,6 +331,14 @@ function mmPrintPages(l,it){
   const row=mmPrintIndex[it.key];
   return !l.edition&&row&&row[0]===it.gen&&row[1]===it.page?row.slice(1):[it.page];
 }
+// Dernière page de chaque manuel imprimé.
+const mmLastPage={cp:160,ce1:176,ce2:125,cm1:143,cm2:137,'6e':137};
+// Une leçon va de sa première page jusqu'à la page qui précède la leçon suivante.
+function mmFindPage(l,rows,p){
+  const starts=rows.flatMap(({it})=>mmPrintPages(l,it)),first=Math.min(...starts),last=Math.max(...starts,l.edition?0:mmLastPage[l.id]||0);
+  const start=p>last?0:Math.max(0,...starts.filter(n=>n<=p));
+  return {first,last,matches:rows.filter(({it})=>mmPrintPages(l,it).includes(start))};
+}
 
 // Les clés historiques sont fixées avant toute opération de classement.
 const initialCatalog = LEVELS.map(l => ({...l, state:'visible',edition:'',units:l.units.map((u,j)=>({...u,

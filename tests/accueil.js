@@ -17,7 +17,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     ok(/Bientôt disponible/.test(await p.textContent('.ac-app')) && !await p.locator('a[href*="play.google"],a[href*="apple.com"]').count(), n + 'application : bientôt disponible, aucun faux lien');
     await shot('accueil'); await shot('manuels', '#covers'); await shot('application', '.ac-app');
 
-    await p.click('[data-ac=demo]'); await p.waitForTimeout(600);
+    await p.click('[data-ac=demo]'); await p.waitForFunction(() => +document.querySelector('.ac-cmd input').value > 200);
     const at = () => p.evaluate(() => +document.querySelector('.ac-cmd input').value), t1 = await at();
     await p.click('[data-c=play]'); const t2 = await at(); await p.waitForTimeout(300);
     ok(t1 > 200 && await at() === t2, n + 'démonstration : lecture puis pause');
@@ -44,6 +44,10 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
 
     await p.selectOption('#quick-book select', 'cm1'); await p.fill('#quick-book input', '40'); await p.click('#quick-book [type=submit]'); await p.waitForTimeout(300);
     ok(/Les multiples et les diviseurs/.test(await p.locator('main').innerText()), n + 'J’ai mon manuel ouvre la leçon ' + p.url().split('#')[1]);
+    for (const [lv, page, title] of [['cm1', 41, 'Les multiples et les diviseurs'], ['cp', 16, 'Correspondance terme à terme'], ['6e', 137, 'Évaluation'], ['ce1', 8, 'première leçon'], ['ce2', 300, 'de la page 10 à la page 125']]){
+      await p.goto(B + '#accueil'); await p.waitForTimeout(150); await p.selectOption('#quick-book select', lv); await p.fill('#quick-book input', String(page)); await p.click('#quick-book [type=submit]'); await p.waitForTimeout(250);
+      ok((await p.locator('main').innerText()).includes(title), n + 'manuel ' + lv + ' page ' + page);
+    }
     for (const lv of ['cp', 'ce1', 'ce2', 'cm1', 'cm2', '6e']){ await p.goto(B + '#accueil'); await p.waitForTimeout(150); await p.locator(`#covers [data-lv="${lv}"]`).click(); await p.waitForTimeout(200); const a = p.url(); ok(a !== B + '#accueil' && await p.locator('section.view:visible, main > section:visible').count() === 1, n + 'manuel ' + lv + ' → ' + a.split('#')[1]); }
 
     await p.goto(B + '#profils'); await p.click('#add-kid'); await p.fill('#kid-name', 'Lina'); await p.selectOption('#kid-level', 'ce2'); await p.click('#newkid button[type=submit]'); await p.waitForTimeout(300);
