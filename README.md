@@ -15,6 +15,7 @@ Site d'entraînement de la collection **Micro Math** : mathématiques de l'ensei
 - « Calcul mental » : les bandeaux « Calcul Mental » des manuels, en séries de 6 questions sur une ardoise, avec 3 choix (2 quand la question n'a que 2 réponses possibles) et la lecture à voix haute. Données dans `source/mental/<année>.json` (même ordre que les leçons de `data.js`), affichage dans `source/mental.js`. Adresses : `/#mental`, `/#mental/ce2`, `/#mental/ce2/5`, `/#mental/ce2/5/2` (deuxième série). `build.py` vérifie les données et les copie dans `/mental/`.
 - « Espace enseignant » : `/enseignants/`, les solutions des manuels, ouvertes par un code. Tout est chiffré (`enseignants/p/*.bin`) ; ni les solutions ni les codes ne sont dans ce dépôt. Page dans `source/enseignants.html`, codes gérés par `outils/enseignants.py` avec un dossier secret gardé hors du dépôt.
 - Menu du haut : « Accueil », « Espace élève », « Espace parents » et « Espace enseignant » (`#menu` dans `source/shell.html`, ouverture des listes dans `source/app.js`). Test : `node tests/menu.js`.
+- Page d'accueil : `source/accueil.js` et `source/accueil.css` (hero, démonstration « Découvrir », « Essayer gratuitement », étapes, application). Les images de `accueil/` sont de vraies captures du site : `node outils/captures_accueil.js` les refait. Test : `node tests/accueil.js`.
 - `og-image.jpg` : image de partage (WhatsApp, Facebook), 1200 × 630.
 
 ## Mise en ligne

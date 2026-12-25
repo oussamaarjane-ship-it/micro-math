@@ -78,5 +78,7 @@ const C = (() => {
     if (id) render(id, id === m[1] ? +m[2] || 0 : 0);
     return true;
   }
-  return {route, hash, lessons, posOf, shut, pick};
+  /* fiche d'une leçon pour l'essai de la page d'accueil */
+  const sheet = async (lv, pos) => card((await load(lv.id))[pos - 1], lessons(lv)[pos - 1], lv, pos, true);
+  return {sheet, route, hash, lessons, posOf, shut, pick};
 })();

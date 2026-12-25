@@ -119,7 +119,7 @@ function renderHome(){
   $('s-bar').style.width = (p.xp % 100) + '%';
   $('s-streak').textContent = streakNow(p);
   $('s-stars').textContent = LEVELS.reduce((s, lv) => s + starsOf(lv, p), 0);
-  renderDaily(); if(!k || LV(k.level))renderStrip();else $('mystrip').classList.remove('hide'); V.home(k);
+  renderDaily(); if(!k || LV(k.level))renderStrip();else $('mystrip').classList.remove('hide'); V.home(k); AC.home();
 }
 $('covers').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; if (b.classList.contains('locked')){ toast('Cette année est verrouillée par un adulte.'); return; } location.hash = b.dataset.lv; });
 
@@ -601,6 +601,7 @@ function renderRef(){
 /*PLUS*/
 /*COMPRIS*/
 /*MENTAL*/
+/*ACCUEIL*/
 
 // Explications indépendantes de la validation de la série.
 function mmMath(m,cp=false){
@@ -844,49 +845,21 @@ const V=(()=>{
   // Le dessin utilise le numéro saisi, jamais une page supposée.
   const signature=`Une page, un clic, <span>la leçon continue.</span>`;
   const bookIcon=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q6 2 2 4v15q5-2 10 1 5-3 10-1V4q-4-2-10 2v14"/></svg>`;
-  const printArt=`<svg class="mm-print-art" viewBox="0 0 320 210" aria-hidden="true">
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M45 115C-2 102 29 44 74 66c62 30 157 23 173-14 15-35-27-31-23-8 6 36 85 11 77 63" stroke="#719af0" stroke-width="2.4" stroke-dasharray="5 7"/>
-      <path d="M28 66l-10-6m19-8-4-12m19 5 5-10M278 135l17 5m-24 8 10 13" stroke="#f6af0b" stroke-width="4"/>
-      <g transform="rotate(-9 156 112)">
-        <path d="M41 63q54-18 105 3 55-20 112-3v118q-61-18-112 0-51-18-105-3Z" fill="#163480" stroke="#102c78" stroke-width="7"/>
-        <path d="M44 55q52-18 102 4 54-22 109-4v117q-57-17-109 0-49-20-102-3Z" fill="#d2e3ff" stroke="#3873de" stroke-width="3"/>
-        <path d="M51 47q44-15 95 9 44-25 102-8v113q-54-16-102 8-45-24-95-11Z" fill="#fffdf7" stroke="#1942a4" stroke-width="3"/>
-        <path d="M146 56v112" stroke="#96aed7" stroke-width="3"/><path d="M66 51v97" stroke="#fa9a9f" stroke-width="1.7"/>
-        <path d="M75 66q28-3 54 7M75 83q28-3 54 7M75 100q28-3 54 7M75 117q28-3 54 7M75 134q28-3 54 7" stroke="#aac4f0" stroke-width="3"/>
-        <path d="M73 87q24-2 44 5" stroke="#ffe54c" stroke-width="11"/><path d="M75 87q22-2 40 4" stroke="#3558ae" stroke-width="2.4"/>
-        <path d="M206 42q11-1 22 1v42l-12-9-10 8z" stroke="#c99000" stroke-width="1.6" fill="#ffe346"/>
-        <text data-art-page x="196" y="126" text-anchor="middle" fill="#193da2" font-family="Caveat, cursive" font-weight="700" font-size="46">?</text>
-        <path d="M174 134q20-6 44-4" stroke="#f7be1b" stroke-width="4"/>
-      </g>
-      <path d="m222 134 14 55 10-16 15 18 10-9-15-17 20-6Z" fill="#fff" stroke="#132662" stroke-width="4"/>
-      <path d="M221 123v-10m-9 13-9-8m6 18-13 3" stroke="#ed5466" stroke-width="3.6"/>
-    </g></svg>`;
   function paperHome(hero,k){
     if(!features.manual){hero.replaceChildren();return}
     const selected=k?.level||lastLevel||'';
     const sample=LEVELS.find(l=>l.id==='cm1'&&!l.edition);
     const demo=!k&&sample&&all(sample).some(x=>x.it.key==='cm1:1:2'&&x.it.page===40&&!x.it.locked);
-    hero.innerHTML=`<section class="mm-print" aria-label="J’ai mon manuel">
-      <div class="mm-print-text"><div class="mm-ribbon">${bookIcon} J’ai mon manuel</div>
-      <h1>${signature}</h1>
-      <p>Choisis ton année et saisis la page de ton livre pour retrouver ta leçon et ses exercices.</p>
+    hero.innerHTML=AC.hero(signature,`<section class="mm-print" aria-label="J’ai mon manuel">
+      <div class="mm-ribbon">${bookIcon} J’ai mon manuel</div>
       <form id="quick-book" novalidate>
         <label>Mon année<select aria-label="Année du manuel">${opts(selected)}</select></label>
         <label>Page<input type="text" aria-label="Page du manuel" inputmode="numeric" placeholder="Ex. 40" maxlength="4" autocomplete="off"></label>
         <button type="submit">Ouvrir ma leçon <span aria-hidden="true">→</span></button>
       </form>
       <div class="mm-print-links"><a href="#manuel" id="by-title">Chercher par titre</a>${demo?'<button id="mm-example" type="button">Essayer avec le CM1, page 40 <span aria-hidden="true">→</span></button>':''}</div>
-      <div class="mm-issue" role="status"></div></div>
-      <div class="mm-print-drawing">${printArt}</div></section>`;
+      <div class="mm-issue" role="status"></div></section>`);
     const f=$('quick-book'),year=f.querySelector('select'),page=f.querySelector('input'),issue=hero.querySelector('.mm-issue');
-    function previewPage(){
-      issue.textContent='';
-      const num=page.value.trim();
-      const svgLabel=hero.querySelector('[data-art-page]');
-      svgLabel.textContent=/^[1-9]\d{0,3}$/.test(num)?num:'?';
-      svgLabel.setAttribute('font-size',num.length>3?31:42);
-    }
     const follow=(id,p)=>{
       search={year:id,page:p,title:'',run:true,openOnce:true};
       location.hash='manuel';
@@ -897,10 +870,10 @@ const V=(()=>{
         page.disabled=true;page.value='';f.querySelector('button').textContent='Chercher par titre';
         issue.textContent='Ce manuel se consulte par titre ou par unité.';
       }else{
-        page.disabled=false;f.querySelector('button').innerHTML='Ouvrir ma leçon <span aria-hidden="true">→</span>';previewPage();
+        page.disabled=false;f.querySelector('button').innerHTML='Ouvrir ma leçon <span aria-hidden="true">→</span>';issue.textContent='';
       }
     };
-    year.onchange();page.oninput=previewPage;
+    year.onchange();page.oninput=()=>{issue.textContent=''};
     f.onsubmit=e=>{
       e.preventDefault();const p=page.value.trim();
       if(!year.value){issue.textContent='Choisis ton année pour retrouver la bonne édition.';year.focus();return}
@@ -914,10 +887,9 @@ const V=(()=>{
 
   function home(k){
     const hero=$('mm-hero');
-    $('hello').innerHTML=k?`Bonjour ${esc(k.name)} !`:'Quelle leçon veux-tu <span>travailler ?</span>';
-    $('hello').nextElementSibling.textContent=features.manual?'Choisis ton année ou retrouve la page de ton manuel.':'Choisis ton année pour commencer.';
+    $('hello').innerHTML=k?`Bonjour ${esc(k.name)} !`:'Nos manuels interactifs';
+    $('hello').nextElementSibling.textContent=k?'Choisis ton année ou retrouve la page de ton manuel.':'Les six manuels de la collection, du CP au CE6. Choisis ton année pour commencer.';
     paperHome(hero,k);
-    $('hello').nextElementSibling.hidden=features.manual;
     if(features.manual){
       const wrap=hero.parentNode;
       wrap.insertBefore(hero,$('hello'));
@@ -927,8 +899,8 @@ const V=(()=>{
       const locked=k&&ctrl(k).lock&&l.id!==k.level,src=l.image||BOOKS[l.id],total=lessonCount(l);
       const stars=k?starsOf(l,P()):0;
       return `<button type="button" class="mm-cover ${locked?'locked':''}" data-lv="${l.id}" style="--c:${l.color}" aria-disabled="${!!locked}">
-        ${src?`<img src="${src}" width="72" height="96" alt="">`:`<i>${esc(l.short)}</i>`}
-        <span><b>${esc(l.short)}</b><strong>${esc(l.name)}</strong><small>${locked?'Année verrouillée':esc(l.edition||l.units.length+' unités')+' · '+total+' étapes'}</small>${stars?`<small>${stars} étoiles</small>`:''}</span><em aria-hidden="true">${locked?LOCK:'→'}</em></button>`;
+        ${src?`<span class="ac-livre"><img src="${src}" width="600" height="800" alt="" loading="lazy" decoding="async"></span>`:`<i>${esc(l.short)}</i>`}
+        <span><b>${esc(l.short)}</b><strong>${esc(l.name)}</strong><small>${locked?'Année verrouillée':esc(l.edition||l.units.length+' unités')+' · '+total+' étapes'}</small>${stars?`<small>${stars} étoiles</small>`:''}<span class="ac-voir">${locked?'Verrouillé':'Explorer le manuel'}</span></span></button>`;
     }).join('');
     if(k){
       let next=nextLesson(k);
@@ -943,8 +915,7 @@ const V=(()=>{
     const stats=$('daily').nextElementSibling;
     stats.hidden=!k||!P().hist.length&&!P().xp;
     $('daily').parentNode.classList.toggle('mm-single',stats.hidden);
-    $('mm-app').innerHTML=`<p class="mm-save">${k?'Tes résultats restent sur cet appareil.':'Tu peux essayer sans profil. Tes résultats ne seront pas enregistrés.'}</p>`+(features.android?`<div class="mm-promo"><span>Micro Math sur ton téléphone</span><a href="#android">Application Android →</a></div>`:'');
-    if(features.android&&isAndroid())download($('mm-app').lastElementChild,true);
+    $('mm-app').innerHTML=`<p class="mm-save">${k?'Tes résultats restent sur cet appareil.':'Tu peux essayer sans profil. Tes résultats ne seront pas enregistrés.'}</p>`;
   }
   function path(){
     const view=$('mm-view');
@@ -1090,7 +1061,8 @@ const V=(()=>{
       <a class="btnlink" href="#accueil">Continuer sur le site</a><details><summary>Comment installer l’application ?</summary><ol><li>Demande l’aide d’un adulte.</li><li>Télécharge le fichier depuis micromath.ma lorsqu’il sera disponible.</li><li>Ouvre le fichier et confirme l’installation sur Android si tu reconnais l’application.</li></ol><p>Le téléphone peut demander une autorisation pour cette source. En cas d’avertissement, arrête-toi et demande à un adulte.</p></details></article>`;
     show('android');download($('mm-release'));
   }
-  return {enter,home,path,book,openPage,android,missing:unavailableView,resetFamily,family,stop,read,beforeLesson,lesson,help,answer,daily,
+  const mobile=el=>{if(features.android&&isAndroid())download(el,true)};
+  return {mobile,enter,home,path,book,openPage,android,missing:unavailableView,resetFamily,family,stop,read,beforeLesson,lesson,help,answer,daily,
     get lastLevel(){return lastLevel},set lastLevel(id){lastLevel=id}};
 })();
 
