@@ -66,11 +66,11 @@ const CM = (() => {
   const head = sub => `<h2>Calcul mental</h2><p class="sub">${sub}</p>`;
 
   /* une série sur l'ardoise */
-  function play(box, id, pos, no, data, lv, openIt, trial){
+  function play(box, id, pos, no, data, lv, openIt){
     const d = data[pos - 1], serie = d.series[no - 1], total = serie.q.length, res = [];
     const stars = () => `<span class="cm-st" role="img" aria-label="${res.filter(Boolean).length} bonnes réponses">${res.map(x => x ? '★' : '☆').join('')}</span>`;
     let next = no < d.series.length ? [pos, no + 1] : null;
-    if (trial) next = null; else if (!next){ const list = C.lessons(lv); for (let i = pos; i < data.length; i++) if (data[i].series.length && !C.shut(list[i].it, lv)){ next = [i + 1, 1]; break; } }
+    if (!next){ const list = C.lessons(lv); for (let i = pos; i < data.length; i++) if (data[i].series.length && !C.shut(list[i].it, lv)){ next = [i + 1, 1]; break; } }
     box.innerHTML = head(`${esc(lv.short)} · Unité ${esc(d.unite)} · Leçon ${esc(d.lecon)} : ${esc(d.titre)}`) +
       `<div class="cm-bd"></div><div class="cm-led" aria-hidden="true"><i></i><i></i><i></i>${MONSTER}</div>` +
       `<p class="cm-links"><button type="button" class="ghost" data-open>Ouvrir la leçon</button><a class="btnlink" href="#mental/${id}">Toutes les séries ${esc(lv.short)}</a></p>`;
@@ -115,7 +115,7 @@ const CM = (() => {
       auto(q.q);
     }
     function end(){
-      const n = res.filter(Boolean).length; if (!trial) keep(`${id}/${pos}/${no}`, n);
+      const n = res.filter(Boolean).length; keep(`${id}/${pos}/${no}`, n);
       paint(`<div class="cm-end" tabindex="-1"><b>${n} / ${total}</b><p>${n === total ? 'Parfait, tout est juste !' : n * 2 >= total ? 'Bien joué ! Recommence pour tout réussir.' : 'Continue, tu vas y arriver. Relis l’astuce et recommence.'}</p>${n === total ? '' : `<div class="cm-c">${sp(serie.a, 'Écouter l’astuce')}<p>${esc(serie.a)}</p></div>`}` +
         `<p class="cm-go"><button type="button" class="cm-nx${n === total && next ? ' alt' : ''}" data-again>Recommencer</button>${next ? `<a class="cm-nx${n === total ? '' : ' alt'}" href="#mental/${id}/${next.join('/')}">Série suivante</a>` : ''}</p></div>`, true);
       bd.querySelector('[data-again]').onclick = () => { res.length = 0; ask(true); };
@@ -163,7 +163,5 @@ const CM = (() => {
     if (id) render(id, id === m[1] ? +m[2] || 0 : 0, +m[3] || 1);
     return true;
   }
-  /* une série dans la page d'accueil : rien n'est enregistré */
-  const trial = async (box, lv, pos) => play(box, lv.id, pos, 1, await load(lv.id), lv, null, true);
-  return {route, hash, trial, hush};
+  return {route, hash};
 })();

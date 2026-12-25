@@ -15,7 +15,7 @@ Site d'entraînement de la collection **Micro Math** : mathématiques de l'ensei
 - « Calcul mental » : les bandeaux « Calcul Mental » des manuels, en séries de 6 questions sur une ardoise, avec 3 choix (2 quand la question n'a que 2 réponses possibles) et la lecture à voix haute. Données dans `source/mental/<année>.json` (même ordre que les leçons de `data.js`), affichage dans `source/mental.js`. Adresses : `/#mental`, `/#mental/ce2`, `/#mental/ce2/5`, `/#mental/ce2/5/2` (deuxième série). `build.py` vérifie les données et les copie dans `/mental/`.
 - « Espace enseignant » : `/enseignants/`, les solutions des manuels, ouvertes par un code. Tout est chiffré (`enseignants/p/*.bin`) ; ni les solutions ni les codes ne sont dans ce dépôt. Page dans `source/enseignants.html`, codes gérés par `outils/enseignants.py` avec un dossier secret gardé hors du dépôt.
 - Menu du haut : « Accueil », « Espace élève », « Espace parents » et « Espace enseignant » (`#menu` dans `source/shell.html`, ouverture des listes dans `source/app.js`). Test : `node tests/menu.js`.
-- Page d'accueil : `source/accueil.js` et `source/accueil.css` (hero, démonstration « Découvrir », « Essayer gratuitement », étapes, application). Les images de `accueil/` sont de vraies captures du site : `node outils/captures_accueil.js` les refait. Test : `node tests/accueil.js`.
+- Page d'accueil : `source/accueil.js` et `source/accueil.css` (hero, démonstration « Découvrir », étapes, application). Les images de `accueil/` sont de vraies captures du site : `node outils/captures_accueil.js` les refait. Test : `node tests/accueil.js`.
 - `og-image.jpg` : image de partage (WhatsApp, Facebook), 1200 × 630.
 
 ## Mise en ligne
@@ -24,9 +24,20 @@ Le site est servi par Cloudflare (Worker `micro-math`, fichiers statiques seulem
 
 © 2025 Dar Ouma. Tous droits réservés. Toute reproduction ou diffusion, même partielle, est interdite sans l'autorisation écrite de l'éditeur.
 
+## Application mobile
+
+Tout se règle dans `source/mobile-app.json` : boutons, badges, « Bientôt disponible », QR codes, page `#application` (l'ancienne adresse `#android` marche aussi), section jaune de l'accueil, démonstration et voix. Pour activer une boutique :
+
+1. mettre le badge officiel français dans `badges/` (voir `badges/LISEZMOI.md`) ;
+2. mettre le lien officiel dans `storeUrl` et `enabled` à `true` ;
+3. refaire le site (`source/build.py`, ou `outils/acces_prive.py` tant que l'accès est privé) et publier.
+
+Chaque boutique est indépendante. Un lien qui n'est pas celui de la boutique officielle, ou un badge absent, arrête la fabrication avec une explication. Pas de téléchargement direct d'APK. Test : `node tests/application.js` (il fabrique lui-même les quatre cas).
+
 ## QR codes des manuels
 
 Les QR imprimés dans les livres pointent vers des liens fixes : `https://micromath.ma/app` (général) et `https://micromath.ma/app/ce2` (un par manuel : cp, ce1, ce2, cm1, cm2, ce6). Ces adresses ne doivent jamais changer.
 
-- `python3 outils/app_liens.py` crée les pages `app/`. Aujourd'hui elles mènent au site, dans la bonne année. Quand l'application sera sur Google Play, mettre son lien dans `PLAY_STORE` en haut du script et le relancer : les téléphones Android iront vers l'application, les autres resteront sur le site. Les livres déjà imprimés n'ont rien à changer.
+- `source/build.py` crée les pages `app/` (`python3 outils/app_liens.py` les refait seules) à partir de `source/application.html`, `source/mobile.js` et `source/mobile.css`.
+- Un téléphone ou une tablette Android va vers Google Play, un iPhone ou un iPad vers l'App Store, seulement si l'application y est activée. Sinon, et sur ordinateur, la page « Télécharge Micro Math » s'affiche, avec « Continuer sur le site » vers la bonne année. `?choix` montre toujours la page. Un iPad récent se présente comme un Mac : il choisit lui-même.
 - `python3 outils/qr.py micromath.ma qr/` génère les QR (SVG vectoriel, PNG 300 dpi avec titre, planche PDF A4). Dépendances : `pip install qrcode pillow reportlab`.

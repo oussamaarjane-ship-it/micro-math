@@ -12,7 +12,6 @@
 .ac-cta{display:flex;flex-wrap:wrap;gap:12px}
 .mm4 .ac-cta button{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:12px 24px;border-radius:15px;font-size:17px}
 .mm4 .ac-cta .ac-jaune{background:#ffe94d;color:#141a3a;box-shadow:0 4px 0 #c4ab00}
-.mm4 .ac-cta .ac-clair{background:#ffffff14;color:#fff;box-shadow:inset 0 0 0 2px #ffffffa8}
 .mm4 .ac-hero .mm-print{display:block;align-self:start;max-width:none;margin:0;padding:16px 22px 8px;border:0;border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 18px 44px #0a145255}
 .mm4 .ac-hero .mm-print #quick-book{max-width:none;margin-top:10px}.mm4 .ac-hero .mm-ribbon{margin:0}
 .ac-hero .mm-issue:empty{display:none}
@@ -57,15 +56,6 @@
 .ac-fen{width:min(960px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:24px;background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:0 30px 80px #040a3480}
 .ac-fen::backdrop{background:#0a1240c7}
 .mm4 .ac-x{flex:none;padding:8px 14px;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-size:15px}
-#ac-essai[open]{display:flex;flex-direction:column}
-.ac-tete{display:flex;justify-content:space-between;align-items:start;gap:14px;padding:18px clamp(16px,3vw,28px);background:#1b2fa6;color:#fff}
-.ac-tete p{margin:0;font-size:15px}.mm4 .ac-tete h2{margin:2px 0 0;font:700 clamp(20px,2.6vw,28px)/1.2 Lexend,sans-serif;letter-spacing:-.03em;color:#fff}
-.ac-onglets{display:flex;gap:8px;padding:14px clamp(16px,3vw,28px);overflow-x:auto;scrollbar-width:thin}
-.mm4 .ac-onglets button{flex:none;padding:8px 16px;border-radius:99px;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-size:15px}
-.mm4 .ac-onglets button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:none}
-.ac-corps{flex:1;min-height:min(430px,50dvh);overflow-y:auto;padding:6px clamp(16px,3vw,28px) 18px}
-.ac-corps .cp-card{margin:0;box-shadow:none}.ac-corps .cp-go,.ac-corps .cm-links,.ac-corps>div>h2,.ac-corps>div>.sub{display:none}
-.ac-note{margin:0;padding:11px clamp(16px,3vw,28px);border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 #ac-demo{background:#0f1a66;color:#fff}
 .ac-lecteur{display:flex;flex-direction:column;background:#0f1a66;color:#fff;height:100%}
 .ac-ecran{position:relative;aspect-ratio:16/9;max-height:calc(100dvh - 170px);overflow:hidden;container-type:size;background:radial-gradient(70% 80% at 50% 45%,#4a66ea,#1b2fa6)}
