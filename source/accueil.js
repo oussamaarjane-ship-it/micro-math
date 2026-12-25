@@ -18,6 +18,7 @@ const AC = (() => {
       <div class="ac-p" style="--z:.5">${tablet(shot('lecon-tablette'))}</div>
       <div class="ac-p" style="--z:1"><div class="ac-pile">${book('6e')}${book('ce1')}${book('cm1')}</div></div>
       <div class="ac-p" style="--z:1.7">${phone(shot('mental-telephone'))}</div></div>
+    <a class="ac-mode" href="mode-emploi/">${MOBILE.qr('https://micromath.ma/mode-emploi')}<span><b>Mode d’emploi</b>Scanne ce code pour apprendre à utiliser le site, étape par étape.<i>Ouvrir le mode d’emploi</i></span></a>
   </div></section>`;
 
   /* ---------- sections sous les manuels ---------- */
