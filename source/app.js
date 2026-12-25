@@ -964,8 +964,9 @@ const V=(()=>{
       lastLevel=l.id;
       if(p&&!/^[1-9]\d{0,3}$/.test(p)){out.textContent='Indique un numéro de page entier, supérieur à zéro.';return}
       if(!p&&!t){if(live){out.replaceChildren();return}out.textContent='Écris une page, un titre ou le nom d’une unité.';return}
-      const matches=all(l).filter(({it,u})=>p?mmPrintPages(l,it).includes(Number(p)):clean(it.title).includes(t)||clean('unité '+u.u)===t||clean(u.u)===t);
-      if(!matches.length){if(live&&p){out.replaceChildren();return}out.textContent=p?'Je ne trouve pas cette page. Cherche le titre de ta leçon.':'Aucun titre trouvé. Essaie un autre mot.';return}
+      const rows=all(l),found=p?mmFindPage(l,rows,Number(p)):null;
+      const matches=found?found.matches:rows.filter(({it,u})=>clean(it.title).includes(t)||clean('unité '+u.u)===t||clean(u.u)===t);
+      if(!matches.length){if(live&&p){out.replaceChildren();return}out.textContent=found&&Number(p)<found.first?`La page ${p} est avant la première leçon, qui commence à la page ${found.first}.`:found?`Les leçons de ce manuel vont de la page ${found.first} à la page ${found.last}.`:'Aucun titre trouvé. Essaie un autre mot.';return}
       const locks=seqLocked(l,kid());
       const display=it=>p&&it.page!==Number(p)?{...it,page:Number(p)}:it;
       out.innerHTML=(matches.length>1?'<p>Plusieurs leçons correspondent. Choisis la tienne.</p>':'')+matches.map(({it,u},i)=>{
