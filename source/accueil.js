@@ -66,11 +66,41 @@ const AC = (() => {
     [28, 3.5, '', () => `<div class="ac-d-fin ac-m"><b>Une page, un clic,</b><b class="ac-m" style="--o:.8s"><span>la leçon continue.</span></b></div>`]
   ];
   const END = 31500;
+  /* texte dit pendant chaque scène */
+  const VOICE = ['Bienvenue dans la collection Micro Math, du CP au CE6.', 'Ouvre ton manuel à la page de ta leçon.', 'Sur le site, choisis ton année et écris le numéro de la page.',
+    'La leçon continue à l’écran. Tu lis, tu écoutes, tu comprends.', 'Chaque exercice est corrigé, étape par étape.', 'Entraîne-toi au calcul mental : les questions sont lues à voix haute.',
+    'Bientôt, l’application Micro Math sur ton téléphone.', 'Une page, un clic, la leçon continue.'];
+  /* voix française de l'appareil et petites notes ; sans voix française, il reste les notes et les légendes */
+  function narrator(){
+    const synth = window.speechSynthesis, AC2 = window.AudioContext || window.webkitAudioContext;
+    let ctx = null, cur = null, since = 0;
+    try { ctx = AC2 && new AC2(); ctx?.resume(); } catch (e) {}
+    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch (e) {} /* iPhone : la voix doit être lancée pendant le toucher */
+    const hush = () => { if (cur) try { synth.cancel(); } catch (e) {} cur = null; };
+    const note = (f, at) => { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + .02); g.gain.exponentialRampToValueAtTime(.0005, t + .7); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .75); };
+    return {
+      hush, close(){ hush(); ctx?.close().catch(() => {}); },
+      busy: () => !!cur && performance.now() - since < 9000,
+      scene(i, fresh){
+        hush();
+        if (fresh && ctx?.state === 'running') [[523, 659], [587, 784], [659, 880], [523, 784]][i % 4].forEach((f, j) => note(f, j * .12));
+        if (!synth) return;
+        const all = synth.getVoices(), fr = all.filter(v => /^fr([-_]|$)/i.test(v.lang)); if (all.length && !fr.length) return;
+        const u = new SpeechSynthesisUtterance(speakable(VOICE[i])), v = fr.find(x => x.localService) || fr[0];
+        u.lang = v?.lang || 'fr-FR'; if (v) u.voice = v; u.rate = .98;
+        u.onend = u.onerror = () => { if (cur === u) cur = null; };
+        cur = u; since = performance.now(); try { synth.speak(u); } catch (e) { cur = null; }
+      }
+    };
+  }
   function demo(){
-    let raf = 0, anims = [], playing = false;
+    V.stop();
+    const voice = narrator(); let raf = 0, anims = [], playing = false, sound = true, told = -1;
+    const away = () => { if (document.hidden) set(false); };
     const d = open('ac-demo', 'Découvrir Micro Math, démonstration animée', `<div class="ac-lecteur"><div class="ac-ecran">${SCENES.map(([s, n, , html], i) =>
       `<div class="ac-s${i === SCENES.length - 1 ? ' ac-der' : ''}" style="--s:${s}s;--d:${n}s">${html()}</div>`).join('')}</div><p class="ac-leg" aria-live="polite"></p>
-      <div class="ac-cmd"><button type="button" data-c="play"></button><button type="button" data-c="again">Recommencer</button><input type="range" min="0" max="${END}" step="100" value="0" aria-label="Avancer dans la démonstration">${document.fullscreenEnabled ? '<button type="button" data-c="full">Plein écran</button>' : ''}${X}</div></div>`, () => { cancelAnimationFrame(raf); V.stop(); });
+      <div class="ac-cmd"><button type="button" data-c="play"></button><button type="button" data-c="again">Recommencer</button><button type="button" data-c="son" aria-pressed="true">${SPK} Son</button><input type="range" min="0" max="${END}" step="100" value="0" aria-label="Avancer dans la démonstration">${document.fullscreenEnabled ? '<button type="button" data-c="full">Plein écran</button>' : ''}${X}</div></div>`, () => { cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', away); voice.close(); });
+    document.addEventListener('visibilitychange', away);
     const q = s => d.querySelector(s), bar = q('input'), leg = q('.ac-leg'), btn = q('[data-c=play]');
     anims = q('.ac-ecran').getAnimations({subtree: true});
     let now = 0, last = 0;
@@ -80,13 +110,19 @@ const AC = (() => {
       btn.textContent = playing ? 'Pause' : 'Lecture';
     };
     const seek = t => { now = Math.max(0, Math.min(END, t)); anims.forEach(a => { a.currentTime = now; }); paint(); };
-    const set = on => { if (on && now >= END) seek(0); playing = on; last = performance.now(); paint(); cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(tick); };
-    const tick = t => { const dt = Math.min(100, Math.max(0, t - last)); last = t; seek(now + dt); if (now >= END) set(false); else if (playing) raf = requestAnimationFrame(tick); };
+    const tell = fresh => { const i = SCENES.findLastIndex(x => now >= x[0] * 1000); if (i !== told){ told = i; if (sound) voice.scene(i, fresh); } };
+    const set = on => { if (on && now >= END) seek(0); voice.hush(); told = -1; playing = on; if (on) tell(now === 0); last = performance.now(); paint(); cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(tick); };
+    const tick = t => { const dt = Math.min(100, Math.max(0, t - last)); last = t;
+      /* la scène attend la fin de la phrase */
+      const [s, n] = SCENES[Math.max(0, told)], hold = told === SCENES.length - 1 ? END - 1 : (s + n * .88) * 1000;
+      seek(voice.busy() ? Math.max(now, Math.min(now + dt, hold)) : now + dt); tell(true);
+      if (now >= END) set(false); else if (playing) raf = requestAnimationFrame(tick); };
     anims.forEach(a => a.pause());
-    bar.oninput = () => seek(+bar.value);
+    bar.oninput = () => { voice.hush(); seek(+bar.value); told = -1; };
     d.addEventListener('click', e => { const c = e.target.closest('[data-c]')?.dataset.c;
       if (c === 'play') set(!playing);
       if (c === 'again'){ seek(0); set(true); }
+      if (c === 'son'){ sound = !sound; e.target.closest('button').setAttribute('aria-pressed', sound); voice.hush(); told = -1; if (sound && playing) tell(false); }
       if (c === 'full') (document.fullscreenElement ? document.exitFullscreen() : q('.ac-lecteur').requestFullscreen()).catch(() => toast('Le plein écran n’est pas possible ici.')); });
     seek(0); btn.focus();
     /* les images d'abord, sans attendre plus de deux secondes */

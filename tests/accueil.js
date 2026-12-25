@@ -17,6 +17,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     ok(/Bientôt disponible/.test(await p.textContent('.ac-app')) && !await p.locator('a[href*="play.google"],a[href*="apple.com"]').count(), n + 'application : bientôt disponible, aucun faux lien');
     await shot('accueil'); await shot('manuels', '#covers'); await shot('application', '.ac-app');
 
+    await p.evaluate(() => { window.dits = []; const F = function(t){ this.text = t; }; window.SpeechSynthesisUtterance = F; Object.defineProperty(window, 'speechSynthesis', {configurable: true, value: {getVoices: () => [{lang: 'fr-FR', localService: true}], cancel(){ clearTimeout(this.t); }, speak(u){ if (u.text.trim()) dits.push(u.text); this.t = setTimeout(() => u.onend?.(), 700); }}}); });
     await p.click('[data-ac=demo]'); await p.waitForFunction(() => +document.querySelector('.ac-cmd input').value > 200);
     const at = () => p.evaluate(() => +document.querySelector('.ac-cmd input').value), t1 = await at();
     await p.click('[data-c=play]'); const t2 = await at(); await p.waitForTimeout(300);
@@ -24,6 +25,9 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     ok(await p.evaluate(async () => { const x = document.querySelector('.ac-cmd input'), d = document.querySelector('#ac-demo'); for (const [t, i] of [[2500, 0], [6900, 1], [11000, 2], [14000, 3], [18000, 4], [22800, 5], [26500, 6], [31500, 7]]){ x.value = t; x.oninput(); if ([...d.querySelectorAll('.ac-s')].some((s, j) => (getComputedStyle(s).opacity > .5) !== (j === i))) return false; } return true; }), n + 'démonstration : une scène à la fois, slogan à la fin');
     ok(await p.evaluate(() => { const d = document.querySelector('#ac-demo').getBoundingClientRect(); return d.left >= 0 && d.right <= innerWidth && d.bottom <= innerHeight; }), n + 'démonstration entière dans l’écran');
     await p.evaluate(() => { const x = document.querySelector('.ac-cmd input'); x.value = 14000; x.oninput(); }); await shot('decouvrir');
+    ok(await p.evaluate(async () => { const x = document.querySelector('.ac-cmd input'), go = document.querySelector('[data-c=play]'); dits.length = 0; for (const t of [500, 4500, 8500, 13000, 16500, 20500, 25000, 28500]){ x.value = t; x.oninput(); go.click(); await new Promise(r => setTimeout(r, 60)); go.click(); } return new Set(dits).size === 8; }), n + 'démonstration : une phrase dite par scène');
+    ok(await p.evaluate(async () => { const x = document.querySelector('.ac-cmd input'), go = document.querySelector('[data-c=play]'); x.value = 7300; x.oninput(); go.click(); await new Promise(r => setTimeout(r, 450)); const held = +x.value; await new Promise(r => setTimeout(r, 1400)); go.click(); return held <= 7600 && +x.value > 8000; }), n + 'démonstration : la scène attend la fin de la phrase');
+    ok(await p.evaluate(async () => { const go = document.querySelector('[data-c=play]'), son = document.querySelector('[data-c=son]'); son.click(); dits.length = 0; go.click(); await new Promise(r => setTimeout(r, 100)); go.click(); const muet = !dits.length; son.click(); return muet && son.getAttribute('aria-pressed') === 'true'; }), n + 'démonstration : couper le son');
     await p.click('[data-c=again]'); await p.waitForTimeout(250); ok(await at() < 2000, n + 'démonstration : recommencer');
     await p.click('#ac-demo [data-fermer]'); await p.waitForTimeout(150); ok(!await p.locator('#ac-demo').count(), n + 'démonstration : fermer');
 
