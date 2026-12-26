@@ -36,7 +36,7 @@ const sert = d => new Promise(r => { const s = http.createServer((q, a) => { let
   const d0 = site('refus'), base = config(1, 1), avec = (os, x) => ({...base, [os]: {...base[os], ...x}});
   for (const [nom, c, attendu] of [
     ['Google sans lien', avec('android', {storeUrl: ''}), /storeUrl est vide/], ['Apple sans lien', avec('ios', {storeUrl: ''}), /storeUrl est vide/],
-    ['fichier APK', avec('android', {storeUrl: 'https://micromath.ma/micro-math.apk'}), /pas un lien officiel/], ['http', avec('android', {storeUrl: PLAY.replace('https', 'http')}), /pas un lien officiel/],
+    ['fichier APK', avec('android', {storeUrl: 'https://micro-math.com/micro-math.apk'}), /pas un lien officiel/], ['http', avec('android', {storeUrl: PLAY.replace('https', 'http')}), /pas un lien officiel/],
     ['faux domaine', avec('android', {storeUrl: 'https://play.google.com.exemple.ma/store/apps/details?id=a.b'}), /pas un lien officiel/], ['liens inversés', avec('ios', {storeUrl: PLAY}), /pas un lien officiel/],
     ['script dans le lien', avec('ios', {storeUrl: APPLE + '"><script>'}), /pas un lien officiel/], ['enabled en texte', avec('ios', {enabled: 'true'}), /true ou false/],
     ['boutique absente', {android: base.android}, /android.*ios/], ['clé en trop', avec('ios', {apk: 'x'}), /exactement/], ['JSON cassé', '{', /Application mobile/], ['badge absent', avec('ios', {badge: 'badges/rien.svg'}), /badge officiel/]

@@ -12,8 +12,8 @@ const MOBILE = (() => {
     ios: {on: 'sur l’App Store', soon: 'Bientôt disponible sur l’App Store', devices: 'iPhone et iPad', mine: 'iPhone et iPad', alt: 'Télécharger dans l’App Store'}
   };
   /* À remplacer ensemble quand les captures officielles de l'application seront fournies. */
-  const SHOTS = {tablet: ['accueil/compris-tablette.jpg', 'Un exercice corrigé sur tablette'], phone: ['accueil/lecon-telephone.jpg', 'Une leçon sur téléphone'], legend: 'Captures du site micromath.ma'};
-  const ADDRESS = 'https://micromath.ma/app';
+  const SHOTS = {tablet: ['accueil/compris-tablette.jpg', 'Un exercice corrigé sur tablette'], phone: ['accueil/lecon-telephone.jpg', 'Une leçon sur téléphone'], legend: 'Captures du site micro-math.com'};
+  const ADDRESS = 'https://micro-math.com/app';
 
   /* lien officiel, ou rien : une adresse absente, désactivée ou étrangère laisse « Bientôt disponible » */
   const link = os => { const c = MOBILE_APP[os]; return c?.enabled === true && OFFICIAL[os].test(c.storeUrl) ? c.storeUrl : ''; };
@@ -69,7 +69,7 @@ const MOBILE = (() => {
         ${stores(mine ? [mine] : list)}
         ${mine ? `<p class="ma-autre">${link(other) ? `Aussi <a href="${link(other)}" rel="noopener">${STORES[other].on}</a>` : `${STORES[other].soon}`} pour ${STORES[other].mine}. <button type="button" class="ma-tout">Ce n’est pas ton appareil ?</button></p>` : ''}
         <a class="ma-suite${mine && link(mine) ? ' ma-seconde' : ''}" href="${next}">Continuer sur le site</a></div>${visual()}</div>
-      <div class="ma-bas">${mine ? '' : `<section class="ma-qr">${qr()}<div><h2>Scanne ce code</h2><p>Un seul code pour Android, iPhone et iPad. Il ouvre micromath.ma/app sur ton téléphone ou ta tablette.</p></div></section>`}
+      <div class="ma-bas">${mine ? '' : `<section class="ma-qr">${qr()}<div><h2>Scanne ce code</h2><p>Un seul code pour Android, iPhone et iPad. Il ouvre micro-math.com/app sur ton téléphone ou ta tablette.</p></div></section>`}
         <section class="ma-guide"><h2>Comment installer l’application ?</h2><div>${list.map(os => `<details${os === mine || !mine ? ' open' : ''}><summary>${GUIDE[os][0]}</summary>${link(os) ? '' : `<p>${STORES[os].soon}. Quand elle sera prête :</p>`}<ol>${GUIDE[os][1].map(t => `<li>${t}</li>`).join('')}</ol></details>`).join('')}</div></section>${legal()}</div></article>`;
     const more = box.querySelector('.ma-tout'); if (more) more.onclick = () => { render(box, {next, level, tag}, true); const t = box.querySelector('.ma-titre'); t.tabIndex = -1; t.focus(); };
   }

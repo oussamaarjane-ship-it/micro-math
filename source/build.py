@@ -23,7 +23,7 @@ mobile_app.guide_emploi(root)
 s = s.replace('/*VISITE*/{}', json.dumps(json.loads((d/'visite.json').read_text()), separators=(',', ':')))
 s = s.replace('/*COMPRIS_CSS*/', lecons.COMPRIS_CSS)
 
-SITE = 'https://micromath.ma'
+SITE = 'https://micro-math.com'
 # Image de partage (WhatsApp, Facebook…) : 1200 × 630, versionnée pour forcer la mise à jour des aperçus.
 OG_VER = hashlib.sha256((root / 'og-image.jpg').read_bytes()).hexdigest()[:12]
 OG_IMAGE = (f'<meta property="og:image" content="{SITE}/og-image.jpg?v={OG_VER}">\n'

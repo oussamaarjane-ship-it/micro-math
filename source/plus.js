@@ -3,7 +3,7 @@
    rapports parents, suivi de classe, réglages.
    Tout reste sur l'appareil (localStorage) : aucun serveur.
    =================================================================== */
-const SITE = 'https://micromath.ma';
+const SITE = 'https://micro-math.com';
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const dateFr = iso => { const [y, m, d] = String(iso).split('-').map(Number); return `${d} ${MOIS[m - 1]} ${y}`; };
 
@@ -144,7 +144,7 @@ async function certCanvas(c){
   for (let r = 0; r < n; r++) for (let q = 0; q < n; q++) if (qr.isDark(r, q)) g.fillRect(qx + q * cell, qy + r * cell, Math.ceil(cell), Math.ceil(cell));
   g.textAlign = 'left'; g.fillStyle = '#141a3a'; g.font = '600 26px Lexend'; g.fillText('N° ' + c.num, qx + size + 40, qy + 70);
   g.font = '400 24px Lexend'; g.fillStyle = '#5a628a'; g.fillText('Code de contrôle : ' + c.chk, qx + size + 40, qy + 112);
-  g.fillText('Vérifier : micromath.ma, rubrique', qx + size + 40, qy + 160); g.fillText('« Vérifier un certificat »', qx + size + 40, qy + 192);
+  g.fillText('Vérifier : micro-math.com, rubrique', qx + size + 40, qy + 160); g.fillText('« Vérifier un certificat »', qx + size + 40, qy + 192);
   if (jun){ const w = 230, h = w * jun.height / jun.width; g.drawImage(jun, W - 150 - w, qy + size - h, w, h); }
   return cv;
 }
@@ -159,7 +159,7 @@ function jpegPdf(jpg, wPx, hPx){
   obj(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
   obj(4, `<< /Type /XObject /Subtype /Image /Width ${wPx} /Height ${hPx} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>`, jpg);
   obj(5, `<< /Length ${content.length} >>`, content);
-  obj(6, '<< /Title (Certificat de reussite Micro Math) /Producer (micromath.ma) >>');
+  obj(6, '<< /Title (Certificat de reussite Micro Math) /Producer (micro-math.com) >>');
   const x = len; let t = 'xref\n0 7\n0000000000 65535 f \n'; for (let i = 1; i <= 6; i++) t += String(off[i]).padStart(10, '0') + ' 00000 n \n';
   push(t + `trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n${x}\n%%EOF\n`);
   return new Blob(parts, {type:'application/pdf'});
@@ -228,7 +228,7 @@ function renderVerif(q){
   const out = $('vf-out'); if (!n){ out.innerHTML = ''; return; }
   const info = parseNum(n);
   if (info && c === sig(n + '|' + i)){
-    out.className = 'box vf ok'; out.innerHTML = `<h3>✓ Certificat reconnu</h3><ul class="list"><li><span>Numéro</span><b>${esc(n)}</b></li><li><span>Élève (initiales)</span><b>${esc(i)}</b></li><li><span>Niveau</span><b>${esc(info.lv.name)} (${esc(info.lv.short)})</b></li><li><span>Date d'obtention</span><b>${dateFr(info.date)}</b></li></ul><p class="note">Le numéro, les initiales et le code de contrôle correspondent à un certificat émis par micromath.ma. Le certificat a été délivré sur l'appareil de l'élève : cette page confirme qu'il n'a pas été modifié.</p>`;
+    out.className = 'box vf ok'; out.innerHTML = `<h3>✓ Certificat reconnu</h3><ul class="list"><li><span>Numéro</span><b>${esc(n)}</b></li><li><span>Élève (initiales)</span><b>${esc(i)}</b></li><li><span>Niveau</span><b>${esc(info.lv.name)} (${esc(info.lv.short)})</b></li><li><span>Date d'obtention</span><b>${dateFr(info.date)}</b></li></ul><p class="note">Le numéro, les initiales et le code de contrôle correspondent à un certificat émis par micro-math.com. Le certificat a été délivré sur l'appareil de l'élève : cette page confirme qu'il n'a pas été modifié.</p>`;
   } else {
     out.className = 'box vf no'; out.innerHTML = '<h3>✗ Certificat non reconnu</h3><p>Le numéro, les initiales ou le code de contrôle ne correspondent pas. Vérifie la saisie, ou scanne le QR code imprimé sur le certificat.</p>';
   }

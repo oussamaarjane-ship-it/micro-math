@@ -20,7 +20,7 @@ Site d'entraînement de la collection **Micro Math** : mathématiques de l'ensei
 
 ## Mise en ligne
 
-Le site est servi par Cloudflare (Worker `micro-math`, fichiers statiques seulement) : chaque modification de `main` est publiée automatiquement en une minute environ. Réglages dans `wrangler.jsonc`, fichiers non publiés dans `.assetsignore` (25 Mio maximum par fichier). Le DNS de `micromath.ma` est géré dans Cloudflare ; `www` redirige vers `micromath.ma`.
+Le site est servi par Cloudflare (Worker `micro-math`, fichiers statiques seulement) : chaque modification de `main` est publiée automatiquement en une minute environ. Réglages dans `wrangler.jsonc`, fichiers non publiés dans `.assetsignore` (25 Mio maximum par fichier). Adresse principale : `micro-math.com` ; `micromath.ma` ouvre le même site. Le DNS des deux est géré dans Cloudflare ; `www` redirige vers l'adresse sans `www`.
 
 © 2025 Dar Ouma. Tous droits réservés. Toute reproduction ou diffusion, même partielle, est interdite sans l'autorisation écrite de l'éditeur.
 
@@ -40,8 +40,8 @@ Le QR code de l'accueil ouvre `/guide-emploi/`, une page publique faite par `sou
 
 ## QR codes des manuels
 
-Les QR imprimés dans les livres pointent vers des liens fixes : `https://micromath.ma/app` (général) et `https://micromath.ma/app/ce2` (un par manuel : cp, ce1, ce2, cm1, cm2, ce6). Ces adresses ne doivent jamais changer.
+Les QR imprimés dans les livres pointent vers des liens fixes : `https://micro-math.com/app` (général) et `https://micro-math.com/app/ce2` (un par manuel : cp, ce1, ce2, cm1, cm2, ce6). Ces adresses ne doivent jamais changer.
 
 - `source/build.py` crée les pages `app/` (`python3 outils/app_liens.py` les refait seules) à partir de `source/application.html`, `source/mobile.js` et `source/mobile.css`.
 - Un téléphone ou une tablette Android va vers Google Play, un iPhone ou un iPad vers l'App Store, seulement si l'application y est activée. Sinon, et sur ordinateur, la page « Télécharge Micro Math » s'affiche, avec « Continuer sur le site » vers la bonne année. `?choix` montre toujours la page. Un iPad récent se présente comme un Mac : il choisit lui-même.
-- `python3 outils/qr.py micromath.ma qr/` génère les QR (SVG vectoriel, PNG 300 dpi avec titre, planche PDF A4). Dépendances : `pip install qrcode pillow reportlab`.
+- `python3 outils/qr.py micro-math.com qr/` génère les QR (SVG vectoriel, PNG 300 dpi avec titre, planche PDF A4). Dépendances : `pip install qrcode pillow reportlab`.

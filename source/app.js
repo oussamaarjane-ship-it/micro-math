@@ -589,14 +589,14 @@ function renderCollections(){
     <img src="${esc(l.image || BOOKS[l.id] || MM_EMPTY_COVER)}" alt="Couverture Micro Maths ${esc(l.name)} (${esc(l.short)})" width="600" height="800" loading="lazy">
     <h3>${esc(l.name)} · ${esc(l.short)}</h3>
     <a class="btnlink" href="#${l.id}">Voir les leçons</a>
-    ${(l.guide || REF_PDF[l.id]) ? `<a class="btnlink ghost" href="${l.guide || ('https://micromath.ma/guides/'+REF_PDF[l.id])}" target="_blank" rel="noopener">Guide pédagogique</a>` : ''}</div>`).join('');
+    ${(l.guide || REF_PDF[l.id]) ? `<a class="btnlink ghost" href="${l.guide || ('/guides/'+REF_PDF[l.id])}" target="_blank" rel="noopener">Guide pédagogique</a>` : ''}</div>`).join('');
 }
 function renderRef(){
   $('refgrid').innerHTML = LEVELS.map(l => {
     const f = l.guide || REF_PDF[l.id];
     const n = l.units.reduce((a, u) => a + u.items.length, 0);
     return `<div class="refcard" style="--c:${l.color}"><h3>${esc(l.name)}</h3><p>${esc(l.short)} · ${l.units.length} unités · ${n} leçons</p>`
-      + (f ? `<a class="btnlink" href="${l.guide || ('https://micromath.ma/guides/'+f)}" target="_blank" rel="noopener">Ouvrir le guide (PDF)</a>` : `<p class="soon">PDF bientôt disponible</p>`)
+      + (f ? `<a class="btnlink" href="${l.guide || ('/guides/'+f)}" target="_blank" rel="noopener">Ouvrir le guide (PDF)</a>` : `<p class="soon">PDF bientôt disponible</p>`)
       + `<a class="btnlink ghost" href="#${l.id}">Voir les leçons</a></div>`;
   }).join('');
 }

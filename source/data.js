@@ -361,7 +361,7 @@ function validateCatalog(data){
     check(txt(l.name,60)&&txt(l.short,14)&&/^[A-Za-z0-9]+$/.test(l.short)&&!shorts.has(l.short.trim().toUpperCase())&&initialCatalog.every(x=>x.id!==l.id||x.short===l.short) && (!l.edition||txt(l.edition,60)),'Vérifiez le nom et l’abréviation unique, en lettres et chiffres. Les abréviations historiques sont fixes.');
     shorts.add(l.short.trim().toUpperCase());
     check(typeof l.color==='string'&&/^#[0-9a-f]{6}$/i.test(l.color) && coverValid(l.image),'Couleur ou couverture invalide.');
-    check(!l.guide || typeof l.guide==='string'&&/^https:\/\/micromath\.ma\/guides\/[a-zA-Z0-9_-]+\.pdf$/.test(l.guide),'Utilisez un PDF du dossier guides de micromath.ma.');
+    check(!l.guide || typeof l.guide==='string'&&/^https:\/\/(?:micro-math\.com|micromath\.ma)\/guides\/[a-zA-Z0-9_-]+\.pdf$/.test(l.guide),'Utilisez un PDF du dossier guides de micro-math.com.');
     check(Array.isArray(l.units)&&(!live||l.units.length),'Ajoutez une unité avant affichage.');
     let fam=false; const names=new Set();
     for(const u of l.units){

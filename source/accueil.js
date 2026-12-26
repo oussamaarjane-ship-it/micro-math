@@ -18,7 +18,7 @@ const AC = (() => {
       <div class="ac-p" style="--z:.5">${tablet(shot('lecon-tablette'))}</div>
       <div class="ac-p" style="--z:1"><div class="ac-pile">${book('6e')}${book('ce1')}${book('cm1')}</div></div>
       <div class="ac-p" style="--z:1.7">${phone(shot('mental-telephone'))}</div></div>
-    <a class="ac-mode" href="guide-emploi/">${MOBILE.qr('https://micromath.ma/guide-emploi')}<span><b>Guide d’emploi</b>Scanne ce code pour apprendre à utiliser le site, étape par étape.<i>Ouvrir ici</i></span></a>
+    <a class="ac-mode" href="guide-emploi/">${MOBILE.qr('https://micro-math.com/guide-emploi')}<span><b>Guide d’emploi</b>Scanne ce code pour apprendre à utiliser le site, étape par étape.<i>Ouvrir ici</i></span></a>
   </div></section>`;
 
   /* ---------- sections sous les manuels ---------- */
@@ -82,7 +82,7 @@ const AC = (() => {
     ['Enseignants', vue('enseignant-code'), ['code', 'L’espace enseignant s’ouvre avec le code enseignant, remis par l’éditeur.']],
     ['', vue('enseignant'), ['annees', 'L’enseignant choisit l’année.'], ['lecons', 'Puis il choisit la leçon et trouve les solutions du manuel.'], ['cacher', 'Ce bouton cache ou montre les réponses, pour projeter en classe.']],
     ['', vue('guides'), ['ouvrir', 'Les guides pédagogiques s’ouvrent en PDF.']],
-    ['Application', () => `<div class="ac-d-duo ac-m">${phone(shot('lecon-telephone'))}<div class="ac-m ac-d-qr" style="--o:.7s">${MOBILE.qr()}<b>micromath.ma/app</b><span>${MOBILE.status()}</span></div></div>`,
+    ['Application', () => `<div class="ac-d-duo ac-m">${phone(shot('lecon-telephone'))}<div class="ac-m ac-d-qr" style="--o:.7s">${MOBILE.qr()}<b>micro-math.com/app</b><span>${MOBILE.status()}</span></div></div>`,
       ['', MOBILE.sentence()]],
     ['', () => `<div class="ac-d-fin ac-m"><b>Une page, un clic,</b><b class="ac-m" style="--o:.8s"><span>la leçon continue.</span></b></div>`,
       ['', 'Une page, un clic, la leçon continue.']]

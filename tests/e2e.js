@@ -38,7 +38,7 @@ await p.evaluate(()=>__mm.issueCert(__mm.kid(),'ce2'));ok((await p.evaluate(()=>
 ok(await p.evaluate(()=>__mm.issueCert(__mm.kid(),'cm1'))===null,'pas de certificat sans validation (CM1)');
 ok(await p.evaluate(()=>!!__mm.P().badges.certif),'badge Diplômé');
 const url=await p.evaluate(()=>__mm.certUrl(__mm.P().certs[0]));log('URL QR',url);
-const local=url.replace('https://micromath.ma/',B);await p.goto(local);await p.waitForTimeout(400);
+const local=url.replace('https://micro-math.com/',B);await p.goto(local);await p.waitForTimeout(400);
 ok((await p.textContent('#vf-out')).includes('Certificat reconnu'),'vérification QR: reconnu');
 await p.goto(local.replace(/c=\w+/,'c=AAAAA'));await p.waitForTimeout(300);
 ok((await p.textContent('#vf-out')).includes('non reconnu'),'vérification: code falsifié rejeté');
