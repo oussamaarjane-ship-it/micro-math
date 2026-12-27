@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Micro Math</title>
+<link rel="icon" href="/logo-micro.svg" type="image/svg+xml">
+<style>body{font:18px/1.5 system-ui,sans-serif;color:#172f9e;text-align:center;margin:0;padding:22vh 20px}a{color:#172f9e;font-weight:700}</style>
+</head>
+<body>
+<p>Ouverture de Micro Math…</p>
+<p><a href="https://micromathma.com/">Continuer</a></p>
+<script>
+/* Reprend sur micromathma.com les profils enregistrés dans ce navigateur sous micromath.ma.
+   1. micromathma.com reçoit #demande=<page>, retient la page et un numéro au hasard, puis ouvre micromath.ma/transfert/#<numéro> ;
+   2. micromath.ma lit ses profils et revient avec #<numéro>.<profils> ;
+   3. micromathma.com vérifie le numéro, ajoute les profils qui manquent et ouvre la page.
+   Les données restent dans le navigateur : ce qui suit # n'est jamais envoyé au serveur.
+   Rien n'est remplacé sur micromathma.com, et un profil déjà repris n'est pas repris deux fois. */
+(async () => {
+  'use strict';
+  const NEUF = 'https://micromathma.com', ANCIEN = 'https://micromath.ma', MAX = 900000;
+  const FIN = Date.UTC(2027, 11, 1);   // micromath.ma est payé jusqu'au 12/12/2027 : ne plus rien accepter de cette adresse ensuite
+  const REGLAGES = ['mm-pin', 'mm-cur', 'mm-unlock', 'mm-cert-rules', 'mm-diff', 'mm-draft2'];
+  const recu = location.hash.slice(1), ici = location.origin;
+  history.replaceState(null, '', location.pathname);
+  const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const ecrire = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  const objet = o => !!o && typeof o === 'object' && !Array.isArray(o);
+  const liste = v => Array.isArray(v) ? v.filter(objet) : [];
+  const flux = async (octets, f) => new Uint8Array(await new Response(new Blob([octets]).stream().pipeThrough(f)).arrayBuffer());
+  const code = async o => {
+    let b = new TextEncoder().encode(JSON.stringify(o)), z = '0';
+    if (window.CompressionStream && window.DecompressionStream){ b = await flux(b, new CompressionStream('gzip')); z = '1'; }
+    let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));
+    return z + btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  };
+  const decode = async t => {
+    let b = Uint8Array.from(atob(t.slice(1).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    if (t[0] === '1') b = await flux(b, new DecompressionStream('gzip'));
+    return JSON.parse(new TextDecoder().decode(b));
+  };
+
+  if (ici === ANCIEN){
+    if (!/^[0-9a-f]{32}$/.test(recu)) return location.replace(NEUF + '/');
+    let envoi = '';
+    try {
+      const o = {profils: liste(lire('mm-profiles', [])), progres: {}, lecons: liste(lire('mm-mine2', [])), reglages: {}};
+      for (const k of o.profils) o.progres[k.id] = lire('mm-p-' + k.id, null);
+      for (const r of REGLAGES){ const v = lire(r, null); if (v !== null) o.reglages[r] = v; }
+      if (o.profils.length || o.lecons.length || Object.keys(o.reglages).length){
+        envoi = await code(o);
+        if (envoi.length > MAX){ o.profils = o.profils.map(({photo, ...k}) => k); envoi = await code(o); }   // adresse trop longue : sans les photos
+        if (envoi.length > MAX) envoi = '';
+      }
+    } catch (e) { envoi = ''; }
+    return location.replace(NEUF + '/transfert/#' + recu + '.' + envoi);
+  }
+  if (ici !== NEUF) return location.replace('/');
+
+  const demande = recu.match(/^demande=(.*)$/);
+  if (demande){
+    let page = '/';
+    try { const u = new URL(decodeURIComponent(demande[1]), NEUF); if (u.origin === NEUF && !u.pathname.startsWith('/transfert')) page = u.pathname + u.search + u.hash; } catch (e) {}
+    try {
+      if (Date.now() > FIN) return location.replace(page);
+      const n = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
+      sessionStorage.setItem('mm-transfert', JSON.stringify([n, page]));
+      return location.replace(ANCIEN + '/transfert/#' + n);
+    } catch (e) { return location.replace(page); }
+  }
+
+  let page = '/';
+  try {
+    const [n, p] = JSON.parse(sessionStorage.getItem('mm-transfert')) || [];
+    sessionStorage.removeItem('mm-transfert');
+    if (n && recu.startsWith(n + '.')){
+      page = p;
+      if (recu.length > n.length + 1){
+        const o = await decode(recu.slice(n.length + 1));
+        const profils = lire('mm-profiles', []), lecons = lire('mm-mine2', []), repris = lire('mm-repris', []);
+        const vide = !profils.length, bon = id => typeof id === 'string' && /^[\w-]{1,40}$/.test(id);
+        for (const k of liste(o.profils)){
+          if (!bon(k.id) || typeof k.name !== 'string' || !k.name.trim() || repris.includes(k.id) || profils.some(x => x.id === k.id)) continue;
+          if (objet(o.progres?.[k.id])) ecrire('mm-p-' + k.id, o.progres[k.id]);
+          profils.push(k); repris.push(k.id);
+        }
+        for (const l of liste(o.lecons)){
+          if (!bon(l.id) || typeof l.src !== 'string' || repris.includes('m:' + l.id) || lecons.some(x => x.id === l.id)) continue;
+          lecons.push(l); repris.push('m:' + l.id);
+        }
+        ecrire('mm-profiles', profils); ecrire('mm-mine2', lecons); ecrire('mm-repris', repris);
+        for (const r of REGLAGES){
+          if (objet(o.reglages) && r in o.reglages && localStorage.getItem(r) === null && (r !== 'mm-cur' || (vide && profils.some(x => x.id === o.reglages[r])))) ecrire(r, o.reglages[r]);
+        }
+      }
+    }
+  } catch (e) {}
+  location.replace(page);
+})();
+</script>
+</body>
+</html>

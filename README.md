@@ -20,7 +20,7 @@ Site d'entraînement de la collection **Micro Math** : mathématiques de l'ensei
 
 ## Mise en ligne
 
-Le site est servi par Cloudflare (Worker `micro-math`, fichiers statiques seulement) : chaque modification de `main` est publiée automatiquement en une minute environ. Réglages dans `wrangler.jsonc`, fichiers non publiés dans `.assetsignore` (25 Mio maximum par fichier). Adresse principale : `micromathma.com` ; `micromath.ma` doit y rediriger dès qu'il sera débloqué. Le DNS des deux est géré dans Cloudflare ; `www` redirige vers l'adresse sans `www`.
+Le site est servi par Cloudflare (Worker `micro-math`, fichiers statiques seulement) : chaque modification de `main` est publiée automatiquement en une minute environ. Réglages dans `wrangler.jsonc`, fichiers non publiés dans `.assetsignore` (25 Mio maximum par fichier). Adresse principale : `micromathma.com` ; `micromath.ma` y passe sur la même page, avec les profils de l'appareil (`transfert.js` et `transfert/`, test : `node tests/transfert.js`). Le DNS des deux est géré dans Cloudflare ; `www` redirige vers l'adresse sans `www`.
 
 © 2025 Dar Ouma. Tous droits réservés. Toute reproduction ou diffusion, même partielle, est interdite sans l'autorisation écrite de l'éditeur.
 
