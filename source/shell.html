@@ -36,7 +36,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-
 .logo{font:700 clamp(36px,5vw,52px)/1.05 Caveat,cursive;margin:0;color:#fff;text-decoration:none}
 .logo span{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 88%,transparent 88%);padding:0 4px}
 .brand{display:flex;align-items:center;gap:14px}
-.mlogo{height:clamp(64px,8vw,92px);width:auto;flex:none}
+.mlink{display:block;flex:none;border-radius:10px}
+.mlogo{display:block;height:clamp(64px,8vw,92px);width:auto;flex:none}
 .fjun{display:inline-block;margin-bottom:10px}
 .fjun img{height:90px;width:auto;display:block}
 .edlogo{height:clamp(56px,7vw,84px);width:auto;border-radius:12px;border:2px solid #ffffff55;flex:none}
@@ -502,7 +503,7 @@ footer a{color:inherit}
 <body class="mm4">
 <header class="top band">
   <div class="wrap bar">
-    <div class="brand"><img src="logo-micro-blanc.svg" alt="Collection Micro" class="mlogo" width="120" height="120"><div><a href="#accueil" class="logo">Micro <span>Math</span></a><p class="pub">Mathématiques · enseignement primaire · Les Juniors, Édition et Diffusion</p></div></div>
+    <div class="brand"><a href="#accueil" class="mlink"><img src="logo-micro-blanc.svg" alt="Collection Micro, page d’accueil" class="mlogo" width="120" height="120"></a><div><a href="#accueil" class="logo">Micro <span>Math</span></a><p class="pub">Mathématiques · enseignement primaire · Les Juniors, Édition et Diffusion</p></div></div>
     <div class="acct">
       <a href="#profils" id="chip"><span class="av" id="chip-av">?</span><span id="chip-name">Se connecter</span><span class="xpchip" id="chip-xp"></span></a>
     </div>

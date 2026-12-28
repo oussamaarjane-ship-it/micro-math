@@ -63,7 +63,7 @@ const MOBILE = (() => {
   function render(box, {next, level = '', tag = 'h1'}, all = false){
     const d = device(), mine = !all && d.sure && STORES[d.os] ? d.os : '', other = mine === 'ios' ? 'android' : 'ios', list = mine ? [mine, other] : order();
     box.innerHTML = `<article class="ma-page"${mine ? ` data-appareil="${mine}"` : ''}>
-      <div class="ma-haut"><div class="ma-texte"><p class="ma-logo"><img src="logo-micro.svg" alt="" width="46" height="46"><b>Micro <span>Math</span></b></p>
+      <div class="ma-haut"><div class="ma-texte"><a class="ma-logo" href="/#accueil"><img src="logo-micro.svg" alt="" width="46" height="46"><b>Micro <span>Math</span></b></a>
         ${level ? `<p class="ma-niveau">Ton manuel : ${level}</p>` : ''}<${tag} class="ma-titre">Télécharge Micro Math</${tag}>
         <p class="ma-intro">Une seule application pour prolonger l’apprentissage des mathématiques, du CP au CE6.</p>
         ${stores(mine ? [mine] : list)}

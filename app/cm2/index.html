@@ -73,7 +73,7 @@ const MOBILE = (() => {
   function render(box, {next, level = '', tag = 'h1'}, all = false){
     const d = device(), mine = !all && d.sure && STORES[d.os] ? d.os : '', other = mine === 'ios' ? 'android' : 'ios', list = mine ? [mine, other] : order();
     box.innerHTML = `<article class="ma-page"${mine ? ` data-appareil="${mine}"` : ''}>
-      <div class="ma-haut"><div class="ma-texte"><p class="ma-logo"><img src="logo-micro.svg" alt="" width="46" height="46"><b>Micro <span>Math</span></b></p>
+      <div class="ma-haut"><div class="ma-texte"><a class="ma-logo" href="/#accueil"><img src="logo-micro.svg" alt="" width="46" height="46"><b>Micro <span>Math</span></b></a>
         ${level ? `<p class="ma-niveau">Ton manuel : ${level}</p>` : ''}<${tag} class="ma-titre">Télécharge Micro Math</${tag}>
         <p class="ma-intro">Une seule application pour prolonger l’apprentissage des mathématiques, du CP au CE6.</p>
         ${stores(mine ? [mine] : list)}
@@ -125,7 +125,7 @@ main{max-width:1180px;margin:0 auto;padding:clamp(12px,2.5vw,30px)}
 .ma-legal.ma-legal{max-width:none;margin:14px 0 0;font-size:13px;line-height:1.45}
 .ma-page{--b:#1b2fa6;color:var(--ink)}
 .ma-haut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(26px,5vw,64px);align-items:center;padding:clamp(24px,4vw,52px);border-radius:28px;background:#ffe94d;color:#141a3a}
-.ma-logo{display:flex;align-items:center;gap:10px;width:fit-content;margin:0 0 18px;padding:7px 16px 7px 10px;border-radius:14px;background:#fff;color:#1b2fa6}.ma-logo b{font:700 32px/1 Caveat,cursive}.ma-logo span{padding:0 .1em;background:linear-gradient(transparent 62%,#ffe94d 62% 88%,transparent 88%)}
+.ma-logo{display:flex;text-decoration:none;align-items:center;gap:10px;width:fit-content;margin:0 0 18px;padding:7px 16px 7px 10px;border-radius:14px;background:#fff;color:#1b2fa6}.ma-logo b{font:700 32px/1 Caveat,cursive}.ma-logo span{padding:0 .1em;background:linear-gradient(transparent 62%,#ffe94d 62% 88%,transparent 88%)}
 .ma-niveau{width:fit-content;margin:0 0 10px;padding:5px 12px;border-radius:9px;background:#1b2fa6;color:#fff;font-weight:600;font-size:15px}
 .ma-page .ma-titre{margin:0 0 12px;font:700 clamp(31px,4vw,50px)/1.1 Lexend,sans-serif;letter-spacing:-.04em;color:#1b2fa6;outline:0}
 .ma-intro{max-width:30em;margin:0 0 22px;font-size:clamp(16px,1.4vw,19px);line-height:1.5}

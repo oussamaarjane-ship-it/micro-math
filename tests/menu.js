@@ -15,6 +15,10 @@ const EL = '[aria-controls=esp-eleve]', PR = '[aria-controls=esp-prof]';
       if (t) await p.click(t); await p.click(`#menu a[href="#${l}"]`); await p.waitForTimeout(200);
       ok(p.url().endsWith('#' + l) && !await open() && await p.locator('#menu [aria-current=page]').count() === 1, n + 'lien ' + l);
     }
+    for (const [s, d] of [['.mlink', '#ce2'], ['.mlink', '#mental'], ['.logo', '#guides'], ['.ma-logo', '#application']]){
+      await p.evaluate(x => { location.hash = x; }, d); await p.waitForTimeout(200); await p.click(s); await p.waitForTimeout(200);
+      ok(p.url().endsWith('#accueil') && await p.locator('#v-accueil').isVisible(), n + `logo ${s} vers l’accueil depuis ${d}`);
+    }
     ok(await p.getAttribute('#nav-prof', 'href') === '/enseignants/', n + 'lien des solutions');
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), n + 'pas de défilement horizontal');
     ok(await p.evaluate(() => { const r = [...document.querySelectorAll('.logo,#menu .tab,#menu .grp>button,#chip')].map(e => e.getBoundingClientRect()); return r.every((a, i) => a.left >= 0 && a.right <= innerWidth && a.height < 60 && r.every((b, j) => i === j || a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1)); }), n + 'rien ne se chevauche');
