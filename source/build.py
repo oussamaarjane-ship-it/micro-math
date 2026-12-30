@@ -20,6 +20,8 @@ MOBILE_CONFIG = mobile_app.charge(root)
 s = s.replace('/*MOBILE*/', mobile_app.script(MOBILE_CONFIG)).replace('/*MOBILE_CSS*/', (d/'mobile.css').read_text())
 mobile_app.pages(root, MOBILE_CONFIG)
 mobile_app.guide_emploi(root)
+# Politique de confidentialité, donnée à Google Play : ne jamais changer son adresse (/confidentialite).
+(root/'confidentialite.html').write_text((d/'confidentialite.html').read_text().replace('/*FONTS*/', FONTS.replace('url(fonts/', 'url(/fonts/')))
 s = s.replace('/*VISITE*/{}', json.dumps(json.loads((d/'visite.json').read_text()), separators=(',', ':')))
 s = s.replace('/*COMPRIS_CSS*/', lecons.COMPRIS_CSS)
 
@@ -107,6 +109,7 @@ for tag, name, lid in YEARS:
 <script>location.replace('/CE6/' + location.hash)</script></head>
 <body><p><a href="/CE6/">Micro Math CE6</a></p></body></html>
 ''')
+urls.append(SITE + '/confidentialite')
 (root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 (root/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')

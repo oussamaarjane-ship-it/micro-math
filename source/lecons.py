@@ -139,7 +139,7 @@ def lesson_page(site, tag, lv, unit, it, slug, siblings, prev, nxt, og_image, fo
 <section class="card list"><h2>Les leçons de l’unité {esc(unit['u'])}</h2>{sib}<a href="/{tag}/">Toutes les leçons {esc(short)} →<span></span></a></section>
 {pn}
 </main>
-<footer>Micro Math · Mathématiques du primaire de la 1re à la 6e année, adapté au programme marocain.<br>© 2025 Dar Ouma. Tous droits réservés.</footer>
+<footer>Micro Math · Mathématiques du primaire de la 1re à la 6e année, adapté au programme marocain.<br>© 2025 Dar Ouma. Tous droits réservés. · <a href="/confidentialite" style="color:#1942a4">Politique de confidentialité</a></footer>
 </body>
 </html>
 """

@@ -30,13 +30,17 @@ Tout se règle dans `source/mobile-app.json` : boutons, badges, « Bientôt disp
 
 1. mettre le badge officiel français dans `badges/` (voir `badges/LISEZMOI.md`) ;
 2. mettre le lien officiel dans `storeUrl` et `enabled` à `true` ;
-3. refaire le site (`source/build.py`, ou `outils/acces_prive.py` tant que l'accès est privé) et publier.
+3. refaire le site (`python3 source/build.py`) et publier.
 
 Chaque boutique est indépendante. Un lien qui n'est pas celui de la boutique officielle, ou un badge absent, arrête la fabrication avec une explication. Pas de téléchargement direct d'APK. Test : `node tests/application.js` (il fabrique lui-même les quatre cas).
 
 ## Guide d'emploi
 
 Le QR code de l'accueil ouvre `/guide-emploi/`, une page publique faite par `source/build.py` à partir de `source/guide-emploi.html`. Ne jamais changer cette adresse. Ses images viennent de `outils/captures_visite.js`.
+
+## Politique de confidentialité
+
+`/confidentialite`, donnée à Google Play, est faite par `source/build.py` à partir de `source/confidentialite.html`. Ne jamais changer cette adresse. À relire à chaque nouvelle version de l'application.
 
 ## QR codes des manuels
 
