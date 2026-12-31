@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Politique de confidentialité – MicroMath</title>
-<meta name="description" content="Politique de confidentialité de l’application Android Micro Maths et du site micromathma.com : données des enfants, caméra, code parental, conservation, suppression et contact.">
+<meta name="description" content="Politique de confidentialité de l’application Android Micro Maths et du site micromathma.com : données des enfants, scanner, lecture vocale, code parental, conservation, suppression et contact.">
 <link rel="canonical" href="https://micromathma.com/confidentialite">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#1b2fa6">
@@ -42,7 +42,7 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
 </style>
 </head>
 <body>
-<header><div class="in"><a href="/" aria-label="Micro Math, page d’accueil"><img src="/logo-micro-blanc.svg" alt="" width="62" height="62"></a><div><h1>Politique de confidentialité – MicroMath</h1><p>En vigueur le 30 décembre 2026 · Application Android Micro Maths, version 2.1.3 (11), et site micromathma.com</p></div></div></header>
+<header><div class="in"><a href="/" aria-label="Micro Math, page d’accueil"><img src="/logo-micro-blanc.svg" alt="" width="62" height="62"></a><div><h1>Politique de confidentialité – MicroMath</h1><p>En vigueur le 31 décembre 2026 · Application Android Micro Maths, version 2.1.5 (13), et site micromathma.com</p></div></div></header>
 <main class="in">
 
 <section class="bref"><h2>En bref</h2>
@@ -50,17 +50,19 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
 <li>L’application fonctionne <b>sans Internet</b>. Les prénoms, les classes et les progrès restent <b>sur l’appareil</b> : nous ne les recevons pas.</li>
 <li><b>Pas de publicité, pas d’achat intégré</b>, pas de compte en ligne, pas de suivi publicitaire.</li>
 <li>La caméra sert uniquement à lire le numéro de page du manuel. <b>Aucune photo n’est enregistrée ni envoyée.</b></li>
+<li>Les consignes sont lues à voix haute <b>sans Internet</b>. L’application <b>n’utilise pas le micro</b> et n’enregistre jamais la voix de l’enfant.</li>
 <li>Les parents peuvent effacer les données à tout moment, sans rien nous demander.</li>
-</ul></section>
+</ul>
+<p>Cette page décrit la version 2.1.5 (13). La version 2.1.3 (11), si vous l’avez encore, diffère sur deux points : <a href="#version11" style="color:inherit">voir la version 11</a>.</p></section>
 
 <nav class="som" aria-label="Sommaire"><b>Sommaire</b><ol>
 <li><a href="#qui">Qui sommes-nous ?</a></li>
 <li><a href="#enfants">Protection des enfants</a></li>
 <li><a href="#donnees">Données enregistrées sur l’appareil</a></li>
-<li><a href="#camera">Caméra</a></li>
+<li><a href="#camera">Caméra, scanner et autorisations</a></li>
 <li><a href="#code">Code parental</a></li>
 <li><a href="#partage">Collecte, utilisation et partage</a></li>
-<li><a href="#tiers">Services tiers et SDK</a></li>
+<li><a href="#tiers">Lecture vocale, services tiers et SDK</a></li>
 <li><a href="#securite">Sécurité</a></li>
 <li><a href="#conservation">Conservation et suppression</a></li>
 <li><a href="#site">Le site micromathma.com</a></li>
@@ -79,8 +81,10 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
 <li>aucun compte en ligne n’est demandé ; un enfant peut jouer sans rien écrire ;</li>
 <li>le prénom est facultatif et un surnom suffit : sans prénom, le profil s’appelle « Champion » ;</li>
 <li>l’application ne demande ni nom de famille, ni adresse e-mail, ni numéro de téléphone, ni date de naissance, ni école, ni photo, ni position ;</li>
+<li>elle n’utilise pas le micro et n’enregistre jamais la voix de l’enfant ;</li>
 <li>il n’y a ni publicité, ni achat intégré, ni notification, ni messagerie, ni profil ou classement public.</li>
 </ul>
+<p>Le suivi des progrès sert seulement à proposer des exercices adaptés et à informer les parents. Il reste sur l’appareil.</p>
 <p>Nous conseillons aux parents d’écrire un prénom seul ou un surnom, jamais un nom complet.</p>
 
 <h2 id="donnees">3. Données enregistrées sur l’appareil</h2>
@@ -94,13 +98,19 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
 </tbody></table></div>
 <p>Si une ancienne version de l’application a servi à créer un profil avec identifiant et mot de passe, l’identifiant et une empreinte du mot de passe (jamais le mot de passe lui-même) peuvent rester sur l’appareil.</p>
 
-<h2 id="camera">4. Caméra</h2>
-<p>La caméra est la seule autorisation que l’application demande à l’utilisateur. Elle sert à reconnaître le numéro de page du manuel pour ouvrir la bonne leçon.</p>
+<h2 id="camera">4. Caméra, scanner et autorisations</h2>
+<h3>Scanner de page</h3>
+<p>La caméra sert à reconnaître le numéro de page du manuel pour ouvrir la bonne leçon.</p>
 <ul>
 <li>Elle ne s’allume que lorsque l’enfant ouvre le scanner, et s’arrête lorsqu’il le quitte.</li>
-<li>Les images sont analysées sur l’appareil, dans la mémoire, puis oubliées. Aucune photo ni vidéo n’est enregistrée ou envoyée, et aucun son n’est capté.</li>
+<li>Un moteur de lecture inclus dans l’application analyse les images sur l’appareil, dans la mémoire, puis elles sont oubliées. Il fonctionne sans Internet et sans les services Google. Aucune photo ni vidéo n’est enregistrée ou envoyée, et aucun son n’est capté.</li>
 <li>Seul le numéro de page trouvé est utilisé. L’application ne fait aucune reconnaissance de visage.</li>
-<li>L’autorisation est facultative : on peut la refuser, ou la retirer dans les réglages d’Android, et taper le numéro de page à la main.</li>
+</ul>
+<h3>Autorisations Android</h3>
+<ul>
+<li><b>Caméra :</b> c’est la seule autorisation demandée à l’utilisateur. Elle est facultative : on peut la refuser, ou la retirer dans les réglages d’Android, et taper le numéro de page à la main.</li>
+<li><b>Autorisation technique interne :</b> Android ajoute une autorisation qui empêche les autres applications d’envoyer des messages à Micro Maths (<span style="word-break:break-all">DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</span>). Elle ne donne accès à aucune donnée.</li>
+<li><b>Ce que l’application ne demande pas :</b> l’accès à Internet, au micro, à la position, aux contacts, aux photos et fichiers, aux notifications ou à l’identifiant publicitaire.</li>
 </ul>
 
 <h2 id="code">5. Code parental</h2>
@@ -120,16 +130,28 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
 <li><b>Résumé de la semaine :</b> dans l’Espace Parents, « Copier le résumé » place un texte (prénom, classe, activités) dans le presse-papiers de l’appareil. Rien n’est envoyé : c’est le parent qui décide de le coller ailleurs.</li>
 </ul>
 
-<h2 id="tiers">7. Services tiers et SDK</h2>
-<p>L’application ne contient aucun SDK de publicité, de statistiques d’audience, de réseau social, de paiement ou de rapport de plantage. Elle utilise les composants suivants :</p>
-<h3>Google ML Kit (reconnaissance de texte)</h3>
-<p>Ce composant lit le numéro de page. Son modèle est inclus dans l’application et l’analyse se fait sur l’appareil : l’image et le texte lu ne sont pas envoyés à Google. ML Kit contient aussi un outil de mesure de son propre fonctionnement. L’application n’ayant pas accès à Internet, il ne peut rien envoyer directement. Il peut toutefois transmettre aux services Google Play installés sur l’appareil des mesures techniques, comme le type d’opération, sa durée et sa réussite ou son échec. Ces mesures ne contiennent ni image, ni prénom, ni progression. Voir les <a href="https://developers.google.com/ml-kit/android-data-disclosure?hl=fr">informations de Google sur ML Kit</a> et ses <a href="https://policies.google.com/privacy?hl=fr">règles de confidentialité</a>.</p>
-<h3>Synthèse vocale de l’appareil</h3>
-<p>Les consignes sont lues par la voix installée sur l’appareil, fournie par Google, le fabricant ou un autre éditeur. L’application lui confie le texte de l’exercice à lire, jamais le prénom de l’enfant. Selon ses réglages, ce service peut utiliser Internet, selon les règles de son fournisseur. La lecture audio peut être coupée dans l’Espace Parents.</p>
+<h2 id="tiers">7. Lecture vocale, services tiers et SDK</h2>
+<p>La version 2.1.5 (13) ne contient aucun SDK de publicité, de statistiques d’audience, de réseau social, de paiement ou de rapport de plantage. Elle ne contient plus Google ML Kit. Elle utilise les composants suivants :</p>
+<h3>Lecture du numéro de page</h3>
+<p>Un moteur inclus dans l’application (ONNX Runtime et modèles PP-OCRv3) lit le numéro sur l’appareil. Il n’envoie ni image, ni texte, ni statistique.</p>
+<h3>Lecture vocale des consignes</h3>
+<p>Les consignes et les exercices sont lus sur l’appareil, sans Internet :</p>
+<ul>
+<li><b>Voix de l’appareil :</b> l’application utilise d’abord une voix française installée sur l’appareil et prévue pour fonctionner hors connexion. Elle ne choisit jamais une voix en ligne. Cette voix est fournie par Google, le fabricant ou un autre éditeur, dont les propres règles s’appliquent.</li>
+<li><b>Voix incluse :</b> si aucune voix de ce type n’est disponible, une voix incluse dans l’application lit le texte. Elle n’envoie rien.</li>
+</ul>
+<p>Seul le texte à lire est confié à la voix, jamais le prénom de l’enfant. La lecture audio peut être coupée dans l’Espace Parents.</p>
 <h3>Composants techniques</h3>
 <p>Flutter, CameraX (affichage de la caméra), le stockage de préférences d’Android et une bibliothèque de calcul d’empreintes fonctionnent sur l’appareil. Nous ne nous en servons pour envoyer aucune donnée.</p>
 <h3>Google Play</h3>
 <p>Le téléchargement et les mises à jour passent par Google Play, qui traite des données selon les règles de Google. Google peut nous fournir des statistiques générales, comme le nombre d’installations ou de plantages, sans les prénoms ni les progrès enregistrés dans l’application.</p>
+<h3 id="version11" style="scroll-margin-top:16px">Si vous avez encore la version 2.1.3 (11)</h3>
+<p>Cette version peut rester installée ou distribuée pendant le passage à la version 2.1.5 (13). Tout le reste de cette page s’applique à elle aussi, sauf ces deux points :</p>
+<ul>
+<li><b>Lecture du numéro de page :</b> elle utilise Google ML Kit. L’analyse se fait sur l’appareil : l’image et le texte lu ne sont pas envoyés à Google. ML Kit contient aussi un outil de mesure de son propre fonctionnement. L’application n’ayant pas accès à Internet, il ne peut rien envoyer directement. Il peut toutefois transmettre aux services Google Play installés sur l’appareil des mesures techniques, comme le type d’opération, sa durée et sa réussite ou son échec. Ces mesures ne contiennent ni image, ni prénom, ni progression. Voir les <a href="https://developers.google.com/ml-kit/android-data-disclosure?hl=fr">informations de Google sur ML Kit</a> et ses <a href="https://policies.google.com/privacy?hl=fr">règles de confidentialité</a>.</li>
+<li><b>Lecture vocale :</b> elle utilise la voix choisie par l’appareil. Selon les réglages de l’appareil, cette voix peut utiliser Internet et envoyer à son fournisseur le texte de l’exercice, jamais le prénom de l’enfant. Cette version ne contient pas la voix incluse.</li>
+</ul>
+<p>Pour ne plus être concerné par ces deux points, installez la version 2.1.5 (13) dès qu’elle est disponible.</p>
 
 <h2 id="securite">8. Sécurité</h2>
 <ul>
@@ -162,6 +184,7 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
 
 <h2 id="modifications">12. Modifications</h2>
 <p>Si l’application ou le site change sa façon de traiter les données, cette page sera mise à jour avec une nouvelle date. Son adresse reste la même : micromathma.com/confidentialite.</p>
+<p><b>31 décembre 2026 :</b> version 2.1.5 (13) de l’application. Le scanner n’utilise plus Google ML Kit et les consignes sont lues sans Internet.</p>
 
 <h2 id="contact">13. Contact</h2>
 <div class="carte"><p>Pour toute question sur la confidentialité ou sur les données d’un enfant :</p>
